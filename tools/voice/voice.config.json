@@ -44,13 +44,30 @@
       "Take your time.",
       "Which word goes with the picture?",
       "cat",
-      "You found a treasure chest!"
+      "You found a treasure chest!",
+      "Well done! You built the whole word all by yourself."
     ],
     "voices": {
-      "1-sarah": "EXAVITQu4vr4xnJW7xu4",
-      "2-matilda": "XrExE9yKIg1WjnnlVkGX",
-      "3-lily": "pFZP5JQG7iQjIQuC4Bku",
-      "4-jessica-softer": "cgSgspJ2msm6clMCkdW9"
+      "A-jessica-touch-softer": {
+        "id": "cgSgspJ2msm6clMCkdW9",
+        "settings": {
+          "stability": 0.52,
+          "similarity_boost": 0.88,
+          "style": 0.3,
+          "use_speaker_boost": true,
+          "speed": 0.93
+        }
+      },
+      "B-jessica-softer-warmer": {
+        "id": "cgSgspJ2msm6clMCkdW9",
+        "settings": {
+          "stability": 0.58,
+          "similarity_boost": 0.9,
+          "style": 0.25,
+          "use_speaker_boost": false,
+          "speed": 0.9
+        }
+      }
     }
   }
 }
