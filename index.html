@@ -79,6 +79,7 @@ h1,h2,h3,.f{font-family:Fredoka,"Trebuchet MS",sans-serif;line-height:1.05;margi
 .pipline svg{width:80px;height:80px;flex:none}
 .pipline .bub{flex:1}
 .askb svg{width:22px!important;height:22px!important}
+.locked{pointer-events:none}.locked .opt,.locked button.tile{opacity:.55;transition:opacity .2s}.mqmsg{margin:8px 0 0;font-weight:600;color:#0b5d66;text-align:center}
 .askb.how{margin-left:8px;background:#0b5d66;color:#fff}.pipline{flex-wrap:wrap}
 .walk{position:fixed;inset:0;z-index:60;background:rgba(18,52,58,.55);display:flex;align-items:center;justify-content:center;padding:14px}
 .walk .win{background:#fffaf0;border-radius:24px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:18px;box-shadow:0 10px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;gap:12px}
@@ -316,6 +317,7 @@ button.tile.wig{animation:shake .35s}
 .mhelp .hh{display:flex;align-items:center;gap:10px}.mhelp .hh svg{width:56px;height:56px}.mhelp .hh b{flex:1;font:600 20px Fredoka,sans-serif}
 .mhelp .hstep{font:600 clamp(18px,4vw,24px)/1.35 Fredoka,sans-serif;margin:0}
 .mhelp .hbtns{display:flex;gap:10px}.mhelp .hbtns .btn{flex:1}
+.mans.locked .opts,.mans.locked .pad{pointer-events:none;opacity:.3;filter:grayscale(1)}
 #mxend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
 #mxend svg.big{width:min(220px,50vw)}
 #mxend h2{font-size:clamp(34px,8vw,50px);color:var(--deep)}
@@ -927,7 +929,7 @@ function blank(s){return esc(s).replace('___','<span class="gap"></span>')}
 const sentences=p=>p.match(/[^.!?]+[.!?]+["'”’]?\s*/g)||[p];
 let idleT=0;
 function render(){
-  const q=S.qs[S.i],tt=t();S.tried=false;S.done=false;S.hint=0;S.wrong=0;
+  const q=S.qs[S.i],tt=t();S.walked=false;S.tried=false;S.done=false;S.hint=0;S.wrong=0;
   $('prog').style.width=(S.i/S.total*100)+'%';$('rs').textContent=S.rs;
   let h='';
   if(q.k==='story')h+=`<div class="story" id="story"><h2>${esc(q.story.t)}</h2>${sentences(q.story.p).map((x,i)=>`<span id="ss${i}">${esc(x)}</span>`).join('')}</div>`;
@@ -967,16 +969,37 @@ function help(){
   else{if(n===1){msg=(k==='vmean'?H.ex:'')+q.hint;hintBox(k==='vmean'?q.hint:q.hint)}else msg=wrongOne(q)?H.fifty:H.again}
   bub(msg,'help');say(speak||msg);
 }
+/* ---------- control of error ----------
+   A wrong choice is never just crossed off: the choices lock for a moment and Rees asks the child to check their work.
+   After 2 misses the order changes and "Show me how" is offered; after 3 misses a fresh item comes (a story question opens the walkthrough).
+   Stars come only for a first try or a self-correction (one miss), never for clicking through. */
+const CHECK={pic:"Say the picture's name slowly. Does your word start with the same sound?",build:'Say the word slowly. Which sound comes next?',
+  sent:'Read the whole sentence with that word in it. Does it make sense?',hear:'Listen again. Does your word start and end with the same sounds?',
+  vfill:'Read the sentence with that word in the gap. Do the clue words agree?',vmean:'Put that meaning in place of the word. Does the sentence still make sense?',
+  story:'Look back in the story. Does it really say that?',mc:'Think about the rule again, then read every answer once more.'};
+function lockFor(root,ms){if(!root)return;root.classList.add('locked');clearTimeout(root._lk);root._lk=setTimeout(()=>root.classList.remove('locked'),ms||1700)}
+function shake(b){b.classList.remove('no','wig');void b.offsetWidth;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),1500)}
+function reshuffleOpts(q){const box=document.querySelector('#card .opts');if(!box)return;const bs=[...box.querySelectorAll('.opt')];shuffle(bs).forEach(b=>box.appendChild(b))}
+function missed(q){
+  const k=q.k;S.tried=true;S.wrong++;
+  if(S.wrong>=3&&k==='story'&&S.wrong<5){bub("Let's work it out together.",'help');lockFor($('card'),900);setTimeout(()=>$('howbtn').click(),700);return}
+  if(S.wrong>=5&&k==='story'){S.done=true;document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.opts[+b.dataset.i]===q.a)b.classList.add('ok')});finishItem(q,'Here is the answer. Read that part of the story again, then we go on.');return}
+  if(S.wrong>=3){S.done=true;bub("Let's try a fresh one. Mistakes help us learn!",'help');lockFor($('card'),1800);
+    setTimeout(()=>{S.qs[S.i]=genItem();render()},1800);return}
+  lockFor($('card'),1700);bub(CHECK[k]||rnd(C[L()].retry),'think');say(CHECK[k]||'');
+  if(S.wrong===2){reshuffleOpts(q);offer()}
+}
 function answer(btn){
   const q=S.qs[S.i],c=C[L()];if(S.done||!q)return;
   const o=q.opts[+btn.dataset.i];
   if(o===q.a){S.done=true;btn.classList.add('ok');document.querySelectorAll('.opt').forEach(b=>b.disabled=true);finishItem(q,S.tried?t().yes:rnd(c.praise))}
-  else{S.tried=true;S.wrong++;btn.classList.add('no');btn.disabled=true;
-    if(S.test){bub(t().h.testWrong,'think')}else if(S.wrong>=2&&!S.hint)offer();else bub(rnd(c.retry),'think')}
+  else if(S.test){S.tried=true;S.done=true;btn.classList.add('no');document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.opts[+b.dataset.i]===q.a)b.classList.add('ok')});
+    finishItem(q,"Not this time. The green one is right. Let's go on.")}
+  else{shake(btn);missed(q)}
 }
 function finishItem(q,msg){
   const tt=t(),first=!S.tried;clearTimeout(idleT);
-  S.rs++;P().stars++;if(S.test&&first)S.score++;
+  const earn=S.test?first:(S.wrong<=1&&!S.walked);if(earn){S.rs++;P().stars++}if(S.test&&first)S.score++;
   const lvMsg=S.test?'':adapt(first);save();$('rs').textContent=S.rs;
   bub(lvMsg||msg,'happy');
   if(q.sayAfter)say(q.sayAfter);
@@ -990,8 +1013,9 @@ function tileTap(btn){
   if(ch===q.word[q.pos]){
     btn.disabled=true;$('sl'+q.pos).innerHTML=`<span class="tile ${'aeiou'.includes(ch)?'v':'c'}">${esc(ch)}</span>`;q.pos++;
     if(q.pos===q.word.length){S.done=true;finishItem(q,rnd(C[L()].praise))}
-  }else{S.tried=true;S.wrong++;btn.classList.remove('wig');void btn.offsetWidth;btn.classList.add('wig');
-    if(S.test)bub(t().h.testWrong,'think');else if(S.wrong>=2&&!S.hint)offer();else bub(rnd(C[L()].retry),'think')}
+  }else{btn.classList.remove('wig');void btn.offsetWidth;btn.classList.add('wig');
+    if(S.test){S.tried=true;S.done=true;q.word.split('').forEach((c2,i)=>$('sl'+i).innerHTML=`<span class="tile ${'aeiou'.includes(c2)?'v':'c'}">${esc(c2)}</span>`);document.querySelectorAll('button.tile').forEach(b=>b.disabled=true);finishItem(q,"Not this time. Here is the word. Let's go on.")}
+    else missed(q)}
 }
 function next(){S.i++;if(S.i>=S.total)return end();if(S.i>=S.qs.length)S.qs.push(genItem());render()}
 function end(){
@@ -1020,7 +1044,7 @@ function end(){
 const GIFTS=['babydragon','unicorn','castle','pinklion','wizard','golddragon','wheel','pinkdragon','tower'];
 $('card').addEventListener('click',e=>{const tb=e.target.closest('button.tile');if(tb&&!tb.disabled){tileTap(tb);return}const b=e.target.closest('.opt');if(b&&!b.disabled)answer(b)});
 $('askbtn').onclick=help;
-$('howbtn').onclick=()=>{const q=S.qs[S.i];if(!q||S.done||S.test)return;S.tried=true;$('howbtn').classList.remove('pulse');
+$('howbtn').onclick=()=>{const q=S.qs[S.i];if(!q||S.done||S.test)return;S.tried=true;S.walked=true;$('howbtn').classList.remove('pulse');
   reesWalk({title:'Let me show you how',steps:walkFor(q),onDone:()=>{bub('Your turn now. Take your time, you can do it!','happy')}})};
 
 /* ---------- Rees walkthrough: step-by-step help with a worked example ----------
@@ -1933,7 +1957,10 @@ function miniQ(box,onOk){
   box.innerHTML=`<p class="ask">${esc(q.ask||tt.ask[q.k])}</p>${q.pic?`<div class="pic sm">${q.pic}</div>`:''}${q.k==='sent'||q.k==='vfill'?`<div class="sent sm">${blank(q.show)}</div>`:''}${q.k==='vmean'?`<div class="big sm">${esc(q.word)}</div>`:''}<div class="opts${q.k==='vmean'||q.k==='mc'?' long':''}">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
   box.onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
     if(q.opts[+b.dataset.i]===q.a){b.classList.add('ok');box.querySelectorAll('.opt').forEach(x=>x.disabled=true);adapt(!tried);if(q.sayAfter)say(q.sayAfter);mood('happy');setTimeout(onOk,650)}
-    else{tried=true;b.classList.add('no');b.disabled=true;mood('think')}};
+    else{const miss=(box._miss=(box._miss||0)+1);tried=true;shake(b);mood('think');lockFor(box,1500);
+      let m=box.querySelector('.mqmsg');if(!m){m=document.createElement('p');m.className='mqmsg';box.appendChild(m)}
+      if(miss>=2){m.textContent="Let's try a different one.";say(m.textContent);setTimeout(()=>{box._miss=0;miniQ(box,onOk)},1500)}
+      else{m.textContent=CHECK[q.k]||'Look again.';say(m.textContent)}}};
 }
 
 /* learning games and rewards live on the reading shelf: no play without learning */
@@ -2112,7 +2139,7 @@ function smashNext(){
   const tt=g(),it=rnd(smashWords()),w=it.w,lvd=Math.min(3,1+Math.floor(SM.n/2));
   const dec=pick('bcdfghklmnprstw'.split('').filter(x=>!w.includes(x)),lvd);
   const letters=shuffle([...w.split('').map(l=>({l,real:1})),...dec.map(l=>({l}))]);
-  SM={...SM,w,tray:[],pos:0};
+  SM={...SM,w,tray:[],pos:0,miss:0};
   gShow(`<section class="gs">${gTop(tt.smash[0])}
    <div class="card"><p class="ask">${esc(tt.clue)}</p>${it.pic?`<div class="pic sm">${it.pic}</div>`:`<div class="sent sm">${esc(tt.means)} “${esc(it.clue)}”</div>`}
    <div class="slots">${w.split('').map((_,i)=>`<span class="slot" id="ss${i}"></span>`).join('')}</div></div>
@@ -2161,7 +2188,9 @@ function smashNext(){
   $('tray').onclick=e=>{const b=e.target.closest('button.tile');if(!b||b.disabled)return;const ch=b.dataset.l;
     if(ch===SM.w[SM.pos]){b.disabled=true;$('ss'+SM.pos).innerHTML=`<span class="tile ${'aeiou'.includes(ch)?'v':'c'}">${esc(ch)}</span>`;SM.pos++;
       if(SM.pos===SM.w.length){SM.n++;gStar(1);say(SM.w);mood('happy');$('gsb').textContent=rnd(C[L()].praise)+' +1';setTimeout(()=>{Ph.alive=false;smashNext()},1600)}}
-    else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');mood('think')}};
+    else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');mood('think');SM.miss=(SM.miss||0)+1;lockFor($('tray'),1300);
+      const want=SM.w[SM.pos];$('gsb').textContent=SM.miss>=3?`Listen: ${SM.w}. The next sound is ${want}.`:CHECK.build;say($('gsb').textContent);
+      if(SM.miss>=3){const g2=[...$('tray').querySelectorAll('button.tile:not(:disabled)')].find(x=>x.dataset.l===want);if(g2){g2.classList.remove('glow');void g2.offsetWidth;g2.classList.add('glow')}}}};
 }
 
 /* car crusher: a car of welded parts; the press pushes down one notch per right answer and the welds break */
@@ -2228,7 +2257,7 @@ const MT={
   build:'Yes! Watch me build the tower.',aim:'Pull the ball back, aim at the tower, and let go.',aimBig:'Pull back, aim, and let go.',
   short:'Almost! Pull back a bit further.',high:'Too high! Try a little softer.',low:'Aim a little higher.',held:'The tower wobbled but stayed up. Throw a bit harder!',
   fell:v=>`You knocked off ${v}. How much is left on the crate?`,
-  count:'Count with me',countOK:'Count them again',help:'Show me how',retry:['Let\'s count them together.','Have another look.','Tap Show me how and I\'ll help.'],retryLeft:'Count the blocks that are still on the crate.',
+  count:'Count with me',countOK:'Count them again',help:'Show me how',retry:['Let\'s count them together.','Have another look.','Tap Show me how and I\'ll help.'],retryLeft:'Count the blocks that are still on the crate.',check:'Stop and check with the blocks first. Count them, then try again.',showHow:'Let me show you how.',newOne:'Let\'s look at the answer together, then try a new one.',reveal:v=>`It is ${v}. Let\'s count them together.`,noStar:'You finished it! Check with the blocks before you answer next time, and you earn a star.',testMiss:v=>`The answer is ${v}. Let\'s go on.`,
   praise:['Yes, that is it.','You worked it out.','That\'s right, well done.','Yes! You found it.'],
   next:'Next tower',nextQ:'Next',finish:'Finish',fin:'You finished your math work.',endp:(n,b)=>`You earned ${n} stars. You have ${b} stars to spend in your world.`,again:'Do it again',home:'Choose other work',toworld:'Go to my world',
   testGo:'Show me what you know. Take your time.',pass:n=>`You passed! Level ${n} is open now.`,passLast:'You passed the last level. You are a math hero!',passp:'You earned 3 extra stars.',notyet:'Not quite yet. Practise with the block towers, then try again.',notyetp:'Every try makes your brain stronger.',
@@ -2244,7 +2273,7 @@ const MT={
   build:'Ja! Kijk, ik bouw de toren.',aim:'Trek de bal naar achteren, mik op de toren en laat los.',aimBig:'Trek naar achteren, mik en laat los.',
   short:'Bijna! Trek iets verder naar achteren.',high:'Te hoog! Probeer het iets zachter.',low:'Mik iets hoger.',held:'De toren wiebelde maar bleef staan. Gooi iets harder!',
   fell:v=>`Je hebt ${v} eraf gegooid. Hoeveel staat er nog op de kist?`,
-  count:'Tel met mij',countOK:'Tel nog een keer',help:'Laat zien hoe',retry:['Laten we samen tellen.','Kijk nog eens goed.','Tik op Laat zien hoe, dan help ik je.'],retryLeft:'Tel de blokken die nog op de kist staan.',
+  count:'Tel met mij',countOK:'Tel nog een keer',help:'Laat zien hoe',retry:['Laten we samen tellen.','Kijk nog eens goed.','Tik op Laat zien hoe, dan help ik je.'],retryLeft:'Tel de blokken die nog op de kist staan.',check:'Stop even en controleer het eerst met de blokken. Tel ze, en probeer het dan opnieuw.',showHow:'Ik laat je zien hoe het moet.',newOne:'We kijken samen naar het antwoord, en dan probeer je een nieuwe.',reveal:v=>`Het is ${v}. Laten we ze samen tellen.`,noStar:'Je hebt hem af! Controleer het de volgende keer eerst met de blokken, dan verdien je een ster.',testMiss:v=>`Het antwoord is ${v}. We gaan verder.`,
   praise:['Ja, dat klopt.','Je hebt het uitgerekend.','Goed gedaan.','Ja! Je hebt het gevonden.'],
   next:'Volgende toren',nextQ:'Volgende',finish:'Klaar',fin:'Je rekenwerkje is af.',endp:(n,b)=>`Je hebt ${n} sterren verdiend. Je hebt ${b} sterren om uit te geven in je wereld.`,again:'Nog een keer',home:'Ander werkje kiezen',toworld:'Naar mijn wereld',
   testGo:'Laat maar zien wat je kunt. Neem je tijd.',pass:n=>`Je bent geslaagd! Niveau ${n} is nu open.`,passLast:'Je hebt het laatste niveau gehaald. Je bent een rekenheld!',passp:'Je krijgt 3 extra sterren.',notyet:'Nog niet helemaal. Oefen met de blokkentorens en probeer het daarna opnieuw.',notyetp:'Elke poging maakt je brein sterker.',
@@ -2357,7 +2386,7 @@ const spokenQ=q=>{const s=mt().say[q.op];return q.op==='of'?s(`${q.num} ${L()===
 
 function newRound(){
   let q,k=0;do{q=lv().make(X.test);k++}while(q.op+q.a+q.b===X.last&&k<20);X.last=q.op+q.a+q.b;
-  X.q=q;X.knocked=0;X.left=X.total=q.ans;X.typed='';X.phase='add';X.tried=false;countHi=null;closeHelp();
+  X.q=q;X.knocked=0;X.left=X.total=q.ans;X.typed='';X.phase='add';X.tried=false;X.miss=0;X.clean=true;clearTimeout(X.lockT);countHi=null;closeHelp();
   progress();eqQ(false);answerUI();
   const tt=mt(),ask=q.op==='÷'?tt.ask['÷'](fv(q.b)):tt.ask[q.op];bub(X.round===0&&X.test?tt.testGo+' '+ask:ask);mood('idle');
   layout();buildWorld();layPile();
@@ -2474,7 +2503,7 @@ function watchShot(now){
   // blocks left hanging on the edge drop to the grass, so the picture is as clear as the sum
   blocks.forEach(b=>{if(!onTable(b)&&b.position.y<ground-bs*.75){b.collisionFilter={group:0,category:2,mask:4};M.Sleeping.set(b,false);M.Body.setVelocity(b,{x:b.position.x>tableX+tableW/2?1.5:-1.5,y:0})}});
   setTimeout(()=>{if(ball){M.Composite.remove(engine.world,ball);ball=null}},1500);
-  shot=null;X.phase='ask';X.tried=false;X.typed='';eqSub();bub(mt().fell(fv(knocked)));say(mt().fell(fv(knocked)));answerUI();
+  shot=null;X.phase='ask';X.tried=false;X.miss=0;X.typed='';eqSub();bub(mt().fell(fv(knocked)));say(mt().fell(fv(knocked)));answerUI();
 }
 
 /* ---------- answers ---------- */
@@ -2494,7 +2523,7 @@ $('mxans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(b.id==='mxcount'){countAlong();return}
   if(b.id==='mxhelp'){openHelp();return}
   if(b.id==='mxnext'){X.round++;progress();if(X.round>=rounds())mathEnd();else newRound();return}
-  if(X.phase!=='ask'&&X.phase!=='add')return;
+  if(X.phase!=='ask'&&X.phase!=='add'||X.locked)return;
   if(b.dataset.n!=null){if(+b.dataset.n===target()){b.classList.add('ok');right()}else{b.classList.add('no');b.disabled=true;wrong()}return}
   const k=b.dataset.k;if(!k)return;
   if(k==='del')X.typed=X.typed.slice(0,-1);
@@ -2503,19 +2532,35 @@ $('mxans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   else if(X.typed.replace(/\D/g,'').length<6){X.typed+=k;tone(400+ +k*30,.06,'sine',.06)}
   if(X.phase==='add')eqQ(false);else eqSub();
 });
-function wrong(){X.tried=true;sfx.soft();const rt=X.test?mt().retry.slice(0,2):mt().retry,m=X.phase==='add'?rnd(rt):rnd([...rt,mt().retryLeft]);bub(m,'think');say(m);if(!countHi&&!X.q.stamp&&target()<=40)setTimeout(countAlong,500)}
+// control of error: after a miss the answers lock and Rees sends the child back to the blocks; 2 misses: Rees shows how; 3: she shows the answer and moves on
+function lockAnswers(ms){X.locked=true;$('mxans').classList.add('locked');clearTimeout(X.lockT);X.lockT=setTimeout(()=>{X.locked=false;$('mxans').classList.remove('locked');if(X.phase==='add'||X.phase==='ask'){X.typed='';answerUI();if(X.phase==='add')eqQ(false);else eqSub()}},ms)}
+function wrong(){
+  X.tried=true;X.miss=(X.miss||0)+1;sfx.soft();const tt=mt();
+  if(X.test&&X.miss>=2){const v=fv(target());X.phase='done';const gp=$('mxeq').querySelector('.gap');if(gp)gp.textContent=v;bub(tt.testMiss(v),'think');say(tt.testMiss(v));nextBtn(X.round+1>=rounds()?tt.finish:tt.nextQ);return}
+  if(X.miss>=3){giveUp();return}
+  if(X.miss===2&&!X.test){X.clean=false;lockAnswers(1500);bub(tt.showHow,'help');say(tt.showHow);setTimeout(()=>{if(X.phase==='add'||X.phase==='ask')openHelp()},900);return}
+  lockAnswers(X.test?1800:2600);bub(tt.check,'think');say(tt.check);
+  if(!countHi&&!X.q.stamp&&target()<=40&&!X.test)setTimeout(countAlong,700);
+}
+function giveUp(){
+  const tt=mt(),v=fv(target());X.clean=false;closeHelp();clearTimeout(X.lockT);X.locked=false;$('mxans').classList.remove('locked');
+  if(X.phase==='add'){X.phase='done';eqQ(true);bub(tt.newOne,'think');say(tt.newOne);$('mxans').innerHTML='';setTimeout(()=>{if(X.phase==='done'&&!$('math').classList.contains('hide'))newRound()},3200);return}
+  X.phase='done';eqSub(X.left);bub(tt.reveal(v),'think');say(tt.reveal(v));if(!X.q.stamp&&X.left<=40)countAlong();
+  nextBtn(X.round+1>=rounds()?tt.finish:tt.next);
+}
 function nextBtn(label){$('mxans').innerHTML=`<button class="btn b1 nextb" id="mxnext">${esc(label)}</button>`}
 function right(){
-  sfx.ok();X.typed='';closeHelp();const tt=mt(),q=X.q;
+  sfx.ok();X.typed='';closeHelp();clearTimeout(X.lockT);X.locked=false;$('mxans').classList.remove('locked');const tt=mt(),q=X.q;
+  if(X.miss>=2)X.clean=false;
   if(X.phase==='add'){
     eqQ(true);say(q.op==='of'?tt.sayAns.of(`${q.num} ${L()==='nl'?'van de':'out of'} ${q.den}`,q.b,q.ans):tt.sayAns[q.op](fv(q.a),fv(q.b),fv(q.ans)));
     if(X.test){X.phase='done';countHi=null;if(!X.tried)X.first++;bub(rnd(tt.praise),'happy');nextBtn(X.round+1>=rounds()?tt.finish:tt.nextQ);return}
     if(!window.Matter){X.phase='done';P().stars=(+P().stars||0)+1;save();X.earned++;progress();bub(rnd(tt.praise),'happy');nextBtn(X.round+1>=rounds()?tt.finish:tt.nextQ);return}
     setTimeout(buildTower,600);return}
-  X.phase='done';countHi=null;P().stars=(+P().stars||0)+1;save();X.earned++;eqSub(X.left);progress();
-  bub(rnd(tt.praise),'happy');say(tt.sayAns['-'](fv(X.total),fv(X.knocked),fv(X.left)));
+  X.phase='done';countHi=null;const earned=X.clean&&X.miss<=1;if(earned){P().stars=(+P().stars||0)+1;save();X.earned++}eqSub(X.left);progress();
+  bub(earned?rnd(tt.praise):tt.noStar,'happy');say(tt.sayAns['-'](fv(X.total),fv(X.knocked),fv(X.left)));
   nextBtn(X.round+1>=rounds()?tt.finish:tt.next);
-  const tb=blocks.filter(onTable);floaters.push({x:tableX+tableW/2,y:tb.length?Math.min(...tb.map(b=>b.position.y))-bs:tableTop-bs,life:1.4});
+  const tb=blocks.filter(onTable);if(earned)floaters.push({x:tableX+tableW/2,y:tb.length?Math.min(...tb.map(b=>b.position.y))-bs:tableTop-bs,life:1.4});
 }
 // count along: unit blocks count one by one (tens past 20); times counts in jumps; sharing deals one round at a time; stamp blocks add up their values
 function countAlong(){
