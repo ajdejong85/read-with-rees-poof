@@ -295,6 +295,7 @@ button.tile.wig{animation:shake .35s}
 .chip{align-self:flex-start;background:#0b5d66;color:#fff;border-radius:22px;padding:8px 16px;font:600 18px Fredoka,sans-serif;min-height:48px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .nextb{min-width:200px}
 @keyframes mpop{40%{transform:scale(1.35)}}
+#mxshelf{flex:1;display:flex;flex-direction:column;gap:12px}#mxshelf h2{font-size:clamp(22px,5vw,30px);color:var(--deep);flex:1}
 #mxend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
 #mxend svg.big{width:min(220px,50vw)}
 #mxend h2{font-size:clamp(34px,8vw,50px);color:var(--deep)}
@@ -389,6 +390,13 @@ button.tile.wig{animation:shake .35s}
   </section>
 
   <section id="gscreen" class="hide"></section>
+
+  <section id="mxshelf" class="hide">
+    <div class="top"><button class="icon" id="mxshquit" aria-label="Back to start"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="mxsht"></h2><span class="st"><svg width="26" height="26"><use href="#star"/></svg><span id="mxshbal">0</span></span></div>
+    <div class="path" id="mxpath"></div>
+    <div class="pipline"><svg viewBox="0 0 200 200"><use href="#rees"/></svg><div class="bub" id="mxshbub"></div></div>
+    <div class="works" id="mxworks"></div>
+  </section>
 
   <section id="math" class="hide">
     <div class="top">
@@ -703,7 +711,7 @@ function restore(d){
 }
 
 /* ---------- home ---------- */
-function show(id){['home','shelf','game','end','world','gscreen','math','mxend'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
+function show(id){['home','shelf','game','end','world','gscreen','math','mxend','mxshelf'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
 function home(){
   $('modes').innerHTML=['little','big'].map(m=>{
     const p=S.p[m],tt=T[p.lang==='nl'?'nl':'en'];
@@ -1989,22 +1997,34 @@ function crush(){
 
 /* ---------- math: block tower sums (Rees builds a tower, the child knocks blocks off with a ball) ---------- */
 const MT={
- en:{math:'Math',addQ:'How many blocks are there? Count them if you like.',speakAdd:(a,b)=>`${a} plus ${b} is how many?`,
+ en:{math:'Math',shelf:'Choose your math work',level:(n,x)=>`Level ${n}: ${x}`,practice:['Block towers','Solve the sum, Rees builds the tower, then knock blocks off'],test:'Level test',testD:n=>`Pass it to open level ${n}`,testLast:'Show what you know',
+  shelfbub:n=>`Hello ${n}! Which math work would you like to do?`,revisit:'Practising an easier level is a great idea too.',
+  levels:['Up to 10','Up to 20','Tens up to 50','Up to 100','Times tables 2, 5 and 10','All times tables','Sharing equally','Dividing up to 100'],
+  ask:{'+':'How many blocks are there? Count them if you like.','×':'How many blocks are there in all?','÷':n=>`Rees will share them into ${n} equal rows. How many in each row?`,'-':'Take away the crossed-out blocks. How many are left?'},
+  say:{'+':(a,b)=>`${a} plus ${b} is how many?`,'×':(a,b)=>`${a} times ${b} is how many?`,'÷':(a,b)=>`${a} divided by ${b} is how many?`,'-':(a,b)=>`${a} minus ${b} is how many?`},
+  sayAns:{'+':(a,b,c)=>`${a} plus ${b} is ${c}`,'×':(a,b,c)=>`${a} times ${b} is ${c}`,'÷':(a,b,c)=>`${a} divided by ${b} is ${c}`,'-':(a,b,c)=>`${a} minus ${b} is ${c}`},
   build:'Yes! Watch me build the tower.',aim:'Pull the ball back, aim at the tower, and let go.',aimBig:'Pull back, aim, and let go.',
   short:'Almost! Pull back a bit further.',high:'Too high! Try a little softer.',low:'Aim a little higher.',held:'The tower wobbled but stayed up. Throw a bit harder!',
   fell:n=>n===1?'1 block fell off. How many are left?':`${n} blocks fell off. How many are left?`,
   count:'Count with me',countOK:'Count them again',retry:['Let\'s count them together.','Have another look.'],retryLeft:'Count the blocks that are still on the crate.',
   praise:['Yes, that is it.','You worked it out.','That\'s right, well counted.','Yes! You found it.'],
-  next:'Next tower',finish:'Finish',fin:'You finished your math work.',endp:(n,b)=>`You earned ${n} stars. You have ${b} stars to spend in your world.`,again:'Do it again',home:'Back to start',toworld:'Go to my world',
-  speakSum:(a,b,c)=>`${a} plus ${b} is ${c}`,speakSub:(a,b,c)=>`${a} minus ${b} is ${c}`,enter:'OK',del:'Delete',nophys:'The throwing game needs an internet connection the first time. Please try again later.'},
- nl:{math:'Rekenen',addQ:'Hoeveel blokken zijn er? Je mag ze tellen.',speakAdd:(a,b)=>`${a} plus ${b} is hoeveel?`,
+  next:'Next tower',nextQ:'Next',finish:'Finish',fin:'You finished your math work.',endp:(n,b)=>`You earned ${n} stars. You have ${b} stars to spend in your world.`,again:'Do it again',home:'Choose other work',toworld:'Go to my world',
+  testGo:'Show me what you know. Take your time.',pass:n=>`You passed! Level ${n} is open now.`,passLast:'You passed the last level. You are a math hero!',passp:'You earned 3 extra stars.',notyet:'Not quite yet. Practise with the block towers, then try again.',notyetp:'Every try makes your brain stronger.',
+  enter:'OK',del:'Delete',nophys:'The throwing game needs an internet connection the first time. Please try again later.'},
+ nl:{math:'Rekenen',shelf:'Kies je rekenwerkje',level:(n,x)=>`Niveau ${n}: ${x}`,practice:['Blokkentorens','Los de som op, Rees bouwt de toren, gooi dan blokken eraf'],test:'Niveautoets',testD:n=>`Haal hem en niveau ${n} gaat open`,testLast:'Laat zien wat je kunt',
+  shelfbub:n=>`Hoi ${n}! Welk rekenwerkje wil je doen?`,revisit:'Een makkelijker niveau oefenen is ook een goed idee.',
+  levels:['Tot 10','Tot 20','Tientallen tot 50','Tot 100','Tafels van 2, 5 en 10','Alle tafels','Eerlijk verdelen','Delen tot 100'],
+  ask:{'+':'Hoeveel blokken zijn er? Je mag ze tellen.','×':'Hoeveel blokken zijn er samen?','÷':n=>`Rees verdeelt ze in ${n} gelijke rijen. Hoeveel komen er in elke rij?`,'-':'Haal de doorgestreepte blokken weg. Hoeveel blijven er over?'},
+  say:{'+':(a,b)=>`${a} plus ${b} is hoeveel?`,'×':(a,b)=>`${a} keer ${b} is hoeveel?`,'÷':(a,b)=>`${a} gedeeld door ${b} is hoeveel?`,'-':(a,b)=>`${a} min ${b} is hoeveel?`},
+  sayAns:{'+':(a,b,c)=>`${a} plus ${b} is ${c}`,'×':(a,b,c)=>`${a} keer ${b} is ${c}`,'÷':(a,b,c)=>`${a} gedeeld door ${b} is ${c}`,'-':(a,b,c)=>`${a} min ${b} is ${c}`},
   build:'Ja! Kijk, ik bouw de toren.',aim:'Trek de bal naar achteren, mik op de toren en laat los.',aimBig:'Trek naar achteren, mik en laat los.',
   short:'Bijna! Trek iets verder naar achteren.',high:'Te hoog! Probeer het iets zachter.',low:'Mik iets hoger.',held:'De toren wiebelde maar bleef staan. Gooi iets harder!',
   fell:n=>n===1?'Er is 1 blok gevallen. Hoeveel zijn er nog over?':`Er zijn ${n} blokken gevallen. Hoeveel zijn er nog over?`,
   count:'Tel met mij',countOK:'Tel nog een keer',retry:['Laten we samen tellen.','Kijk nog eens goed.'],retryLeft:'Tel de blokken die nog op de kist staan.',
   praise:['Ja, dat klopt.','Je hebt het uitgerekend.','Goed geteld.','Ja! Je hebt het gevonden.'],
-  next:'Volgende toren',finish:'Klaar',fin:'Je rekenwerkje is af.',endp:(n,b)=>`Je hebt ${n} sterren verdiend. Je hebt ${b} sterren om uit te geven in je wereld.`,again:'Nog een keer',home:'Terug naar het begin',toworld:'Naar mijn wereld',
-  speakSum:(a,b,c)=>`${a} plus ${b} is ${c}`,speakSub:(a,b,c)=>`${a} min ${b} is ${c}`,enter:'OK',del:'Wissen',nophys:'Het gooispel heeft de eerste keer internet nodig. Probeer het later nog eens.'}};
+  next:'Volgende toren',nextQ:'Volgende',finish:'Klaar',fin:'Je rekenwerkje is af.',endp:(n,b)=>`Je hebt ${n} sterren verdiend. Je hebt ${b} sterren om uit te geven in je wereld.`,again:'Nog een keer',home:'Ander werkje kiezen',toworld:'Naar mijn wereld',
+  testGo:'Laat maar zien wat je kunt. Neem je tijd.',pass:n=>`Je bent geslaagd! Niveau ${n} is nu open.`,passLast:'Je hebt het laatste niveau gehaald. Je bent een rekenheld!',passp:'Je krijgt 3 extra sterren.',notyet:'Nog niet helemaal. Oefen met de blokkentorens en probeer het daarna opnieuw.',notyetp:'Elke poging maakt je brein sterker.',
+  enter:'OK',del:'Wissen',nophys:'Het gooispel heeft de eerste keer internet nodig. Probeer het later nog eens.'}};
 {
 const mt=()=>MT[L()];
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -2015,58 +2035,89 @@ function tone(f,d,type,vol,f2,delay){const a=ac();if(!a)return;const t0=a.curren
 const sfx={throw:()=>tone(300,.25,'triangle',.08,700),hit:()=>{tone(140,.25,'sine',.3,60);tone(90,.18,'square',.05,50)},
  ok:()=>{tone(660,.18,'sine',.15);tone(880,.3,'sine',.15,null,.14)},tick:n=>tone(500+n*18,.09,'sine',.08),soft:()=>tone(260,.2,'sine',.08,200),place:n=>tone(330+n*12,.08,'triangle',.07)};
 
-// Little: tower two blocks wide in the colours of the Montessori bead stair. Big: wall in rows of ten.
-const BEAD={1:'#e53935',2:'#43a047',3:'#f06ba8',4:'#fdd835',5:'#4fc3f7',6:'#8e44ad',7:'#f4f1ea',8:'#8d5a3b',9:'#1f3f99'};
-const LV={little:{cols:2,rows:5,rounds:5,per:5},big:{cols:10,rows:5,rounds:5,per:10}};
-const md=()=>S.mode;
-function makeSum(){
-  if(md()==='little'){const c=ri(4,10),a=ri(1,c-1);return {a,b:c-a,c,ca:BEAD[a],cb:BEAD[c-a]}}
-  const c=ri(21,50),a=ri(10,c-6);return {a,b:c-a,c,ca:'#f2b705',cb:'#21a3a3'};
-}
+/* ---------- levels: each makes one question; the tower is built from its blocks ---------- */
+// Colours follow the Montessori bead material: bead-stair colours for 1 to 9, gold for ten.
+const BEAD={1:'#e53935',2:'#43a047',3:'#f06ba8',4:'#fdd835',5:'#4fc3f7',6:'#8e44ad',7:'#f4f1ea',8:'#8d5a3b',9:'#1f3f99',10:'#f2b705'};
+const GOLD='#f2b705',TEAL='#21a3a3',NLV=8,TESTN=6,PASSN=5;
+const addQ=(c,a,cols,ca,cb)=>({op:'+',a,b:c-a,ans:c,n:c,cols,groups:[{n:a,c:ca,per:cols},{n:c-a,c:cb,per:cols}]});
+const subQ=(c,k,cols,col)=>({op:'-',a:c,b:k,ans:c-k,n:c,cols,groups:[{n:c-k,c:col,per:cols},{n:k,c:col,per:cols,gone:1}]});
+const mulQ=(a,b)=>({op:'×',a,b,ans:a*b,n:a*b,cols:b,groups:Array.from({length:a},()=>({n:b,c:BEAD[b],per:b}))});
+const divQ=(a,b)=>({op:'÷',a:a*b,b:a,ans:b,n:a*b,cols:b,groups:[{n:a*b,c:'#d9cbb0',per:a}],buildC:BEAD[b]});
+const LEVELS=[
+ {choice:1,make:t=>{const c=ri(4,10),a=ri(1,c-1);return t&&Math.random()<.5?subQ(c,ri(1,c-1),5,BEAD[c]||GOLD):addQ(c,a,2,BEAD[a],BEAD[c-a])}},
+ {choice:1,make:t=>{const c=ri(11,20),a=ri(3,c-3);return t&&Math.random()<.5?subQ(c,ri(2,c-2),5,TEAL):addQ(c,a,5,GOLD,TEAL)}},
+ {make:t=>{const c=ri(21,50),a=ri(10,c-6);return t&&Math.random()<.5?subQ(c,ri(5,c-10),10,TEAL):addQ(c,a,10,GOLD,TEAL)}},
+ {make:t=>{const c=ri(45,100),a=ri(15,c-12);return t&&Math.random()<.5?subQ(c,ri(8,c-20),10,TEAL):addQ(c,a,10,GOLD,TEAL)}},
+ {make:()=>{const b=rnd([2,5,10]);return mulQ(ri(2,b===10?5:6),b)}},
+ {make:()=>mulQ(ri(2,9),ri(2,9))},
+ {make:()=>divQ(ri(2,5),ri(2,6))},
+ {make:t=>t&&Math.random()<.4?mulQ(ri(3,9),ri(3,9)):divQ(ri(2,9),ri(2,9))}];
+const ML=()=>{const p=P();if(!p.math)p.math={max:S.mode==='big'?3:1};p.math.cur=Math.min(p.math.cur||p.math.max,p.math.max);return p.math};
+const lv=()=>LEVELS[ML().cur-1];
+const usesChoice=()=>!!lv().choice||X.phase==='ask'&&S.mode==='little'&&X.left<=20;
 const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16,gg=n>>8&255,b=n&255;return (r*299+gg*587+b*114)/1000>150?'#12343a':'#fff'};
 
-const X={round:0,earned:0,sum:null,phase:'idle',knocked:0,left:0,typed:'',lastSum:'',counted:[]};
-const target=()=>X.phase==='add'?X.sum.c:X.left;
-function startMath(){X.round=0;X.earned=0;show('math');if(!window.Matter){bub(mt().nophys);return}newRound()}
-window.startMath=startMath;
-$('mxquit').onclick=()=>{X.phase='idle';home()};
-$('mxagain').onclick=startMath;$('mxhome').onclick=home;$('mxworld').onclick=()=>world();
+const X={round:0,earned:0,q:null,phase:'idle',knocked:0,left:0,typed:'',last:'',counted:[],test:false,first:0,tried:false};
+const target=()=>X.phase==='add'?X.q.ans:X.left;
+
+/* ---------- math shelf: level path, block towers, level test ---------- */
+function mathShelf(){
+  const tt=mt(),m=ML();X.phase='idle';
+  $('mxsht').textContent=tt.level(m.cur,tt.levels[m.cur-1]);$('mxshbal').textContent=bal();
+  $('mxpath').innerHTML=tt.levels.map((x,i)=>{const n=i+1,cls=n<m.max?'ok':n===m.max?'now':'lock';return `<button class="pt ${cls}${n===m.cur?' cur':''}" data-s="${n}" ${n>m.max?'disabled':''} aria-label="${esc(tt.level(n,x))}">${n<m.max?'✓':n}</button>`}).join('');
+  const ic=['+','−','×','÷'],pv=m.cur<=4?ic[0]+' '+ic[1]:m.cur<=6?ic[2]:ic[3];
+  $('mxworks').innerHTML=`<button class="work" data-w="practice"><div class="pv" style="font-size:44px">${pv}</div><b>${esc(tt.practice[0])}</b><span>${esc(tt.practice[1])}</span></button>`
+   +`<button class="work test" data-w="test">${m.cur<m.max?'<span class="dn">✓</span>':''}<div class="pv"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M12 2l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 15.5 6.7 18.4l1.2-6L3.4 8.3l6-.7z" fill="#ffd23f" stroke="#c99700" stroke-width="1.2"/></svg></div><b>${esc(tt.test)}</b><span>${esc(m.cur<NLV?tt.testD(m.cur+1):tt.testLast)}</span></button>`;
+  $('mxshbub').textContent=m.cur<m.max?tt.revisit:tt.shelfbub(heroName());
+  show('mxshelf');
+}
+window.startMath=mathShelf;
+$('mxpath').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;ML().cur=+b.dataset.s;save();mathShelf()};
+$('mxworks').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;ac();X.test=b.dataset.w==='test';beginMath()};
+$('mxshquit').onclick=()=>home();
+function beginMath(){X.round=0;X.earned=0;X.first=0;show('math');if(!window.Matter&&!X.test){bub(mt().nophys);return}newRound()}
+$('mxquit').onclick=()=>{X.phase='idle';mathShelf()};
+$('mxagain').onclick=beginMath;$('mxhome').onclick=mathShelf;$('mxworld').onclick=()=>world();
 
 function bub(x,m){$('mxbub').textContent=x;if(m)mood(m)}
-const num=(n,c)=>`<span class="n" style="background:${c};color:${ink(c)}">${n}</span>`;
-function eqSum(q){const s=X.sum;$('mxeq').innerHTML=`${num(s.a,s.ca)}<span>+</span>${num(s.b,s.cb)}<span>=</span>${q?`<span class="gap">${X.typed||'?'}</span>`:`<span class="n pop">${s.c}</span>`}`}
-function eqSub(ans){const s=X.sum;$('mxeq').innerHTML=`<span class="n">${s.c}</span><span>−</span><span class="n pop" style="background:#ff5a5f;color:#fff">${X.knocked}</span><span>=</span>${ans==null?`<span class="gap">${X.typed||'?'}</span>`:`<span class="n pop" style="background:#1fae6b;color:#fff">${ans}</span>`}`}
-function progress(){$('mxprog').style.width=(X.round/LV[md()].rounds*100)+'%';$('mxrs').textContent=X.earned}
+const chip=(n,c,st)=>`<span class="n${st?' pop':''}"${c?` style="background:${c};color:${ink(c)}"`:''}>${n}</span>`;
+const OPS={'+':'+','-':'−','×':'×','÷':'÷'};
+function eqQ(show){const q=X.q,g=q.groups,ca=q.op==='+'?g[0].c:q.op==='×'?null:null,cb=q.op==='+'?g[1].c:q.op==='×'?BEAD[q.b]:null;
+  $('mxeq').innerHTML=`${chip(q.a,ca)}<span>${OPS[q.op]}</span>${chip(q.b,cb)}<span>=</span>${show?chip(q.ans,null,1):`<span class="gap">${X.typed||'?'}</span>`}`}
+function eqSub(ans){$('mxeq').innerHTML=`${chip(X.q.n)}<span>−</span>${chip(X.knocked,'#ff5a5f',1)}<span>=</span>${ans==null?`<span class="gap">${X.typed||'?'}</span>`:chip(ans,'#1fae6b',1)}`}
+const rounds=()=>X.test?TESTN:5;
+function progress(){$('mxprog').style.width=(X.round/rounds()*100)+'%';$('mxrs').textContent=X.earned}
 
 function newRound(){
-  let s;do{s=makeSum()}while(`${s.a}+${s.b}`===X.lastSum);X.lastSum=`${s.a}+${s.b}`;
-  X.sum=s;X.knocked=0;X.left=s.c;X.typed='';X.phase='add';countHi=null;
-  progress();eqSum(true);answerUI();bub(mt().addQ);mood('idle');
+  let q,k=0;do{q=lv().make(X.test);k++}while(q.op+q.a+q.b===X.last&&k<20);X.last=q.op+q.a+q.b;
+  X.q=q;X.knocked=0;X.left=q.n;X.typed='';X.phase='add';X.tried=false;countHi=null;
+  progress();eqQ(false);answerUI();
+  const tt=mt(),ask=q.op==='÷'?tt.ask['÷'](q.b):tt.ask[q.op];bub(X.round===0&&X.test?tt.testGo+' '+ask:ask);mood('idle');
   layout();buildWorld();layPile();
- setTimeout(()=>{if(X.phase==='add')say(mt().speakAdd(s.a,s.b))},350);
+  setTimeout(()=>{if(X.phase==='add')say(tt.say[q.op](q.a,q.b))},350);
 }
 
 /* ---------- physics world ---------- */
 const STEP=1000/60;
 let engine=null,acc=0;
 const cv=$('mxcv'),ctx=cv.getContext('2d');
-let W=300,H=300,DPR=1,ground=0,bs=40,wallX=0,tableTop=0,tableX=0,tableW=0,rest={x:0,y:0},pullMax=100,gpx=1200,vmax=900,BR=14;
+let W=300,H=300,DPR=1,ground=0,bs=40,wallX=0,tableTop=0,tableX=0,tableW=0,rest={x:0,y:0},pullMax=100,gpx=1200,vmax=900,BR=14,cols=2;
 let blocks=[],pile=[],sparks=[],ball=null,drag=null,countHi=null,floaters=[],shot=null;
-const rees={x:0,y:0,tx:0,hop:0,size:80};
+const rees={x:0,tx:0,hop:0,size:80};
 const reesImg=new Image();reesImg.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${REES}</svg>`);
 function layout(){
   const r=$('mxplay').getBoundingClientRect();if(!r.width)return false;
   W=r.width;H=r.height;DPR=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-  const lv=LV[md()];
+  const q=X.q;cols=q.cols;const rows=Math.max(3,Math.ceil(q.n/cols));
   ground=H*.88;
-  const top=Math.min(H*.32,140),tableH=Math.max(26,Math.min(60,H*.1));
-  bs=Math.min((W*(W<560?.6:.4))/lv.cols,(ground-tableH-top)/lv.rows,md()==='little'?64:44);
-  tableTop=ground-tableH;tableW=lv.cols*bs+bs*.6;tableX=W*.93-tableW;wallX=tableX+bs*.3;
-  BR=Math.max(11,Math.min(24,bs*(md()==='little'?.4:.62)));
+  const top=Math.min(H*.3,130),tableH=Math.max(26,Math.min(60,H*.1));
+  bs=Math.min((W*(W<560?.6:.42))/Math.max(cols,2),(ground-tableH-top)/rows,64);
+  tableTop=ground-tableH;tableW=cols*bs+bs*.6;tableX=W*.93-tableW;wallX=tableX+bs*.3;
+  BR=Math.max(11,Math.min(24,bs*(cols<=2?.4:.62)));
   rest={x:Math.max(W*.16,BR+56),y:ground-Math.min(H*.24,150)};
   pullMax=Math.min(W*.16,H*.22,130);gpx=Math.max(1000,H*2.2);
-  vmax=Math.sqrt(gpx*((wallX+lv.cols*bs/2)-rest.x)*1.6);
-  rees.size=Math.max(56,Math.min(110,H*.17));rees.y=ground;
+  vmax=Math.sqrt(gpx*((wallX+cols*bs/2)-rest.x)*1.6);
+  rees.size=Math.max(56,Math.min(110,H*.17));
   return true;
 }
 window.addEventListener('resize',()=>{if($('math').classList.contains('hide'))return;
@@ -2074,7 +2125,9 @@ window.addEventListener('resize',()=>{if($('math').classList.contains('hide'))re
   else{const r=$('mxplay').getBoundingClientRect();cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR)}});
 
 function buildWorld(){
-  const M=Matter;
+  engine=null;blocks=[];pile=[];ball=null;shot=null;sparks=[];floaters=[];acc=0;
+  rees.x=rees.tx=Math.max(rees.size*.5+6,tableX-rees.size*.45);
+  if(!window.Matter)return;const M=Matter;
   engine=M.Engine.create({enableSleeping:true,positionIterations:10,velocityIterations:8});
   engine.gravity.y=(gpx/3600)/(0.001*STEP*STEP);engine.gravity.scale=.001;
   const st={isStatic:true,friction:.9,restitution:.1};
@@ -2086,27 +2139,25 @@ function buildWorld(){
     if(o.label==='block'&&!shot.touched){shot.touched=true;shot.hitAt=performance.now();sfx.hit();for(let k=0;k<14;k++)sparks.push({x:ball.position.x,y:ball.position.y,vx:(Math.random()-.5)*500,vy:(Math.random()-.8)*420,life:.6+Math.random()*.4})}
     if(o.label==='ground'&&!shot.touched&&!shot.landed)shot.landed=ball.position.x<wallX?'short':'high';
     const v=Math.hypot(ball.velocity.x,ball.velocity.y);if(v>2)tone(160+Math.random()*80,.06,'sine',.04*Math.min(1,v/10))}});
-  blocks=[];pile=[];ball=null;shot=null;sparks=[];floaters=[];acc=0;
-  rees.x=rees.tx=Math.max(rees.size*.5+6,tableX-rees.size*.45);
 }
-const slot=i=>{const c=LV[md()].cols;return {x:wallX+(i%c)*bs+bs/2,y:tableTop-Math.floor(i/c)*bs-bs/2-.5}};
-// the blocks wait in two groups (one per number) above the crate, in rows of 5 or 10
+const slot=i=>({x:wallX+(i%cols)*bs+bs/2,y:tableTop-Math.floor(i/cols)*bs-bs/2-.5});
+// the blocks wait in their groups above the crate (side by side or stacked, whichever gives bigger blocks)
 function layPile(){
-  const s=X.sum,per=LV[md()].per,ra=Math.ceil(s.a/per),rb=Math.ceil(s.b/per),ca=Math.min(s.a,per),cb=Math.min(s.b,per);
+  const gs=X.q.groups,dims=gs.map(g=>({w:Math.min(g.n,g.per),h:Math.ceil(g.n/g.per)}));
   const ar=$('mxans').getBoundingClientRect(),pr=$('mxplay').getBoundingClientRect(),bb=$('mxpip').parentNode.getBoundingClientRect();
-  const y0=bb.bottom-pr.top+10,y1=Math.min(tableTop-8,ar.top-pr.top-10),x0=12,x1=W-12,rw=x1-x0,rh=Math.max(40,y1-y0);
-  const gSide=Math.min(rw/(ca+cb+1.2),rh/Math.max(ra,rb)),gStack=Math.min(rw/Math.max(ca,cb),rh/(ra+rb+.6));
-  const side=gSide>=gStack,g=Math.min(side?gSide:gStack,md()==='little'?64:46,bs*1.6);
-  const put=(n,cols,ox,oy,c,start)=>{for(let k=0;k<n;k++){const cx=ox+(k%per)*g+g/2,cy=oy-Math.floor(k/per)*g-g/2;pile.push({i:start+k,col:c,position:{x:cx,y:cy},home:{x:cx,y:cy},size:g,angle:0,t:-1})}};
-  const yb=Math.min(y1,y0+rh);
-  if(side){const tot=(ca+cb+1.2)*g,ox=x0+(rw-tot)/2;put(s.a,ca,ox,yb,s.ca,0);put(s.b,cb,ox+(ca+1.2)*g,yb,s.cb,s.a)}
-  else{const ox=x0+(rw-Math.max(ca,cb)*g)/2;put(s.a,ca,ox,yb,s.ca,0);put(s.b,cb,ox,yb-(ra+.6)*g,s.cb,s.a)}
+  const y0=bb.bottom-pr.top+10,y1=Math.min(tableTop-8,ar.top-pr.top-10),x0=12,rw=W-24,rh=Math.max(40,y1-y0),gap=.6;
+  const sw=dims.reduce((a,d)=>a+d.w,0)+gap*(dims.length-1),sh=Math.max(...dims.map(d=>d.h));
+  const tw=Math.max(...dims.map(d=>d.w)),th=dims.reduce((a,d)=>a+d.h,0)+gap*(dims.length-1)*(gs.length>3?.5:1);
+  const gSide=Math.min(rw/sw,rh/sh),gStack=Math.min(rw/tw,rh/th),side=gSide>gStack,g=Math.min(side?gSide:gStack,64,Math.max(bs*1.6,30));
+  let ox=side?x0+(rw-sw*g)/2:x0+(rw-tw*g)/2,oy=Math.min(y1,y0+rh),idx=0;const vg=gs.length>3?.5:1;
+  gs.forEach((gr,gi)=>{for(let k=0;k<gr.n;k++){const cx=ox+(k%gr.per)*g+g/2,cy=oy-Math.floor(k/gr.per)*g-g/2;pile.push({i:idx++,col:gr.c,gone:!!gr.gone,position:{x:cx,y:cy},size:g,angle:0,t:-1})}
+    if(side)ox+=(dims[gi].w+gap)*g;else oy-=(dims[gi].h+gap*vg)*g});
 }
 // Rees carries each block onto the crate, counting as she goes
 function buildTower(){
   X.phase='build';countHi=null;$('mxans').innerHTML='';bub(mt().build,'happy');
-  const lit=md()==='little',gap=reduce?0:lit?650:110,fly=reduce?1:lit?.45:.3;
-  pile.forEach((p,k)=>{p.from={...p.position};p.to=slot(k);p.delay=k*gap/1000;p.t=0;p.dur=fly});
+  const lit=X.q.n<=10,gap=reduce?0:lit?650:Math.max(45,Math.min(110,4000/X.q.n)),fly=reduce?.01:lit?.45:.3,bc=X.q.buildC;
+  pile.forEach((p,k)=>{p.from={...p.position};p.to=slot(k);p.delay=k*gap/1000;p.t=0;p.dur=fly;if(bc)p.newCol=bc});
   const total=(pile.length-1)*gap/1000+fly+.2;
   if(lit&&!reduce)pile.forEach((p,k)=>setTimeout(()=>{if(X.phase==='build')say(String(k+1))},k*gap+fly*900));
   setTimeout(()=>{if(X.phase!=='build')return;
@@ -2115,7 +2166,7 @@ function buildTower(){
       b.col=p.col;b.idx=p.i;M.Sleeping.set(b,true);blocks.push(b)});
     M.Composite.add(engine.world,blocks);pile=[];
     rees.tx=Math.max(rees.size*.5+4,rest.x-BR*2-rees.size*.5);
-    X.phase='aim';const s=X.sum;bub(lit?mt().aim:mt().aimBig);say(mt().speakSum(s.a,s.b,s.c));
+    X.phase='aim';bub(cols<=2?mt().aim:mt().aimBig);
   },total*1000);
 }
 const onTable=b=>b.position.y<tableTop&&b.position.x>tableX-2&&b.position.x<tableX+tableW+2;
@@ -2131,7 +2182,7 @@ cv.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id)upd(e)});
 const k0=()=>vmax/pullMax;
 cv.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
   if(Math.hypot(d.dx,d.dy)<14||d.dx>4)return;const M=Matter;
-  ball=M.Bodies.circle(rest.x+d.dx,rest.y+d.dy,BR,{density:md()==='little'?.02:.035,restitution:.35,friction:.3,frictionAir:0,label:'ball'});
+  ball=M.Bodies.circle(rest.x+d.dx,rest.y+d.dy,BR,{density:cols<=2?.02:.035,restitution:.35,friction:.3,frictionAir:0,label:'ball'});
   M.Composite.add(engine.world,ball);M.Body.setVelocity(ball,{x:-d.dx*k0()/60,y:-d.dy*k0()/60});
   shot={t0:performance.now(),touched:false,landed:null};X.phase='fly';sfx.throw()});
 cv.addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id)drag=null});
@@ -2143,7 +2194,7 @@ function watchShot(now){
   const calm=blocks.every(b=>b.isSleeping||b.speed<.12&&b.angularSpeed<.01);
   const ballGone=ball.position.x>W+BR||ball.position.x<-BR||ball.speed<.3||shot.landed&&!shot.touched;
   if(!(shot.touched?(since>900&&calm&&ballGone)||since>5000:(ballGone&&el>400)||el>4000))return;
-  const M=Matter,left=blocks.filter(onTable).length,knocked=X.sum.c-left;
+  const M=Matter,left=blocks.filter(onTable).length,knocked=X.q.n-left;
   if(knocked===0){sfx.soft();bub(shot.touched?mt().held:mt()[shot.landed||'high'],'think');M.Composite.remove(engine.world,ball);ball=null;shot=null;X.phase='aim';return}
   X.knocked=knocked;X.left=left;
   // blocks left hanging on the edge drop to the grass, so the picture is as clear as the sum
@@ -2155,8 +2206,9 @@ function watchShot(now){
 /* ---------- answers ---------- */
 function answerUI(){
   const tt=mt(),a=target();let html='';
-  if(md()==='little'){
-    const o=new Set([a]);for(const x of shuffle([a-1,a+1,a-2,a+2].filter(x=>x>=0&&x<=10))){if(o.size>=3)break;o.add(x)}
+  if(usesChoice()){
+    const st=X.q.op==='×'&&X.phase==='add'?X.q.b:1,o=new Set([a]);
+    for(const x of shuffle([a-st,a+st,a-2*st,a+2*st,a+1,a-1].filter(x=>x>=0))){if(o.size>=3)break;o.add(x)}
     html=`<div class="opts">${shuffle([...o]).map(x=>`<button class="opt" data-n="${x}">${x}</button>`).join('')}</div>`;
   }else html=`<div class="pad" id="mxpad">${[1,2,3,4,5,6,7,8,9].map(x=>`<button data-k="${x}">${x}</button>`).join('')}<button data-k="del" aria-label="${esc(tt.del)}">⌫</button><button data-k="0">0</button><button data-k="ok" class="go">${esc(tt.enter)}</button></div>`;
   $('mxans').innerHTML=html+`<button class="chip" id="mxcount">${esc(tt.count)}</button>`;
@@ -2164,56 +2216,72 @@ function answerUI(){
 }
 $('mxans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ac();
   if(b.id==='mxcount'){countAlong();return}
-  if(b.id==='mxnext'){X.round++;progress();if(X.round>=LV[md()].rounds)mathEnd();else newRound();return}
+  if(b.id==='mxnext'){X.round++;progress();if(X.round>=rounds())mathEnd();else newRound();return}
   if(X.phase!=='ask'&&X.phase!=='add')return;
   if(b.dataset.n!=null){if(+b.dataset.n===target()){b.classList.add('ok');right()}else{b.classList.add('no');b.disabled=true;wrong()}return}
   const k=b.dataset.k;if(!k)return;
   if(k==='del')X.typed=X.typed.slice(0,-1);
   else if(k==='ok'){if(!X.typed)return;if(+X.typed===target()){right();return}X.typed='';const p=$('mxpad');p.classList.remove('wig');void p.offsetWidth;p.classList.add('wig');wrong()}
-  else if(X.typed.length<2){X.typed+=k;tone(400+ +k*30,.06,'sine',.06)}
-  if(X.phase==='add')eqSum(true);else eqSub();
+  else if(X.typed.length<3){X.typed+=k;tone(400+ +k*30,.06,'sine',.06)}
+  if(X.phase==='add')eqQ(false);else eqSub();
 });
-function wrong(){sfx.soft();const m=X.phase==='add'?rnd(mt().retry):rnd([...mt().retry,mt().retryLeft]);bub(m,'think');say(m);if(!countHi)setTimeout(countAlong,500)}
+function wrong(){X.tried=true;sfx.soft();const m=X.phase==='add'?rnd(mt().retry):rnd([...mt().retry,mt().retryLeft]);bub(m,'think');say(m);if(!countHi)setTimeout(countAlong,500)}
+function nextBtn(label){$('mxans').innerHTML=`<button class="btn b1 nextb" id="mxnext">${esc(label)}</button>`}
 function right(){
-  sfx.ok();X.typed='';
-  if(X.phase==='add'){eqSum(false);setTimeout(buildTower,500);return}
+  sfx.ok();X.typed='';const tt=mt(),q=X.q;
+  if(X.phase==='add'){
+    eqQ(true);say(tt.sayAns[q.op](q.a,q.b,q.ans));
+    if(X.test){X.phase='done';countHi=null;if(!X.tried)X.first++;bub(rnd(tt.praise),'happy');nextBtn(X.round+1>=rounds()?tt.finish:tt.nextQ);return}
+    if(!window.Matter){X.phase='done';P().stars=(+P().stars||0)+1;save();X.earned++;progress();bub(rnd(tt.praise),'happy');nextBtn(X.round+1>=rounds()?tt.finish:tt.nextQ);return}
+    setTimeout(buildTower,600);return}
   X.phase='done';countHi=null;P().stars=(+P().stars||0)+1;save();X.earned++;eqSub(X.left);progress();
-  bub(rnd(mt().praise),'happy');say(mt().speakSub(X.sum.c,X.knocked,X.left));
-  $('mxans').innerHTML=`<button class="btn b1 nextb" id="mxnext">${esc(X.round+1>=LV[md()].rounds?mt().finish:mt().next)}</button>`;
+  bub(rnd(tt.praise),'happy');say(tt.sayAns['-'](q.n,X.knocked,X.left));
+  nextBtn(X.round+1>=rounds()?tt.finish:tt.next);
   const tb=blocks.filter(onTable);floaters.push({x:tableX+tableW/2,y:tb.length?Math.min(...tb.map(b=>b.position.y))-bs:tableTop-bs,life:1.4});
 }
-// count along: bottom row first; big walls count in tens
+// count along. Plain counting goes in tens past 20; times counts in groups (skip counting); sharing deals one block to each row per step.
 function countAlong(){
   if(!['ask','done','add'].includes(X.phase))return;
-  const n=target(),steps=[];
-  X.counted=X.phase==='add'?pile.slice():blocks.filter(onTable).sort((a,b)=>Math.round((b.position.y-a.position.y)/(bs*.6))||a.position.x-b.position.x);
-  if(md()==='big'){let k=0;if(X.phase==='add'){for(const part of [X.sum.a,X.sum.b]){const end=k+part;while(end-k>=10){k+=10;steps.push(k)}while(k<end){k++;steps.push(k)}}}else{while(n-k>=10){k+=10;steps.push(k)}while(k<n){k++;steps.push(k)}}}
-  else for(let k=1;k<=n;k++)steps.push(k);
-  const run=Symbol();countHi={run,upto:0};let i=0;
+  const q=X.q,add=X.phase==='add';
+  X.counted=add?pile.filter(p=>!p.gone).concat(pile.filter(p=>p.gone)):blocks.filter(onTable).sort((a,b)=>Math.round((b.position.y-a.position.y)/(bs*.6))||a.position.x-b.position.x);
+  const steps=[],lab=[];
+  if(add&&q.op==='×'){for(let i=1;i<=q.a;i++){steps.push([i*q.b,i*q.b]);lab[i*q.b-1]=String(i*q.b)}}
+  else if(add&&q.op==='÷'){for(let i=1;i<=q.ans;i++){steps.push([i*q.b,i]);for(let k=(i-1)*q.b;k<i*q.b;k++)lab[k]=String(i)}}
+  else{const n=add&&q.op==='-'?q.ans:add?q.n:X.left;
+    if(n>20){let k=0;const parts=add&&q.op==='+'?[q.a,q.b]:[n];for(const part of parts){const end=k+part;while(end-k>=10){k+=10;steps.push([k,k]);lab[k-1]=String(k)}while(k<end){k++;steps.push([k,k]);lab[k-1]=String(k)}}}
+    else for(let k=1;k<=n;k++){steps.push([k,k]);lab[k-1]=String(k)}}
+  const run=Symbol();countHi={run,upto:0,lab};let i=0;
   const b=$('mxcount');if(b)b.textContent=mt().countOK;
   if(!steps.length){say('0');return}
-  const tick=()=>{if(!countHi||countHi.run!==run)return;if(i>=steps.length){setTimeout(()=>{if(countHi&&countHi.run===run)countHi.fade=true},1200);return}
-    countHi.upto=steps[i];sfx.tick(i);say(String(steps[i]));i++;setTimeout(tick,md()==='big'&&i<steps.length&&steps[i]-steps[i-1]===10?1000:780)};
+  const slow=q.op==='×'||q.op==='÷'||steps.length&&steps[steps.length-1][0]>20;
+  const tick=()=>{if(!countHi||countHi.run!==run)return;if(i>=steps.length){setTimeout(()=>{if(countHi&&countHi.run===run)countHi.fade=true},1400);return}
+    countHi.upto=steps[i][0];countHi.say=steps[i][1];sfx.tick(i);say(String(steps[i][1]));i++;setTimeout(tick,slow?1000:780)};
   tick();
 }
 function mathEnd(){
-  const tt=mt(),n=X.earned;$('mxendt').textContent=tt.fin;
+  const tt=mt(),m=ML();let h=tt.fin,p=tt.endp(X.earned,bal()),n=X.earned;
+  if(X.test){const ok=X.first>=PASSN;
+    if(ok){const was=m.max;if(m.cur>=m.max&&m.max<NLV){m.max=m.cur+1;m.cur=m.max}P().stars=(+P().stars||0)+3;n=3;save();h=was<NLV&&m.max>was?tt.pass(m.max):tt.passLast;p=tt.passp}
+    else{h=tt.notyet;p=tt.notyetp;n=0}}
+  $('mxendt').textContent=h;
   $('mxendstars').innerHTML=Array.from({length:n},()=>`<svg width="36" height="36"><use href="#star"/></svg>`).join('');
-  $('mxendp').textContent=tt.endp(n,bal());$('mxagain').textContent=tt.again;$('mxhome').textContent=tt.home;$('mxworld').textContent=tt.toworld;
-  show('mxend');mood('happy',3000);say(tt.fin);
+  $('mxendp').textContent=p;$('mxagain').textContent=tt.again;$('mxhome').textContent=tt.home;$('mxworld').textContent=tt.toworld;
+  show('mxend');mood('happy',3000);say(h);
 }
 
 /* ---------- drawing ---------- */
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function shade(hex,f){const n=parseInt(hex.slice(1),16);return `rgb(${Math.round(Math.min(255,(n>>16)*f))},${Math.round(Math.min(255,(n>>8&255)*f))},${Math.round(Math.min(255,(n&255)*f))})`}
-function drawBlock(x,y,c,hi,label,z){
+function drawBlock(x,y,c,hi,label,z,gone){
   z=z||bs;const s=z*.98,r=Math.min(6,z*.12),e=Math.max(2,z*.07);
+  if(gone)ctx.globalAlpha=.35;
   ctx.fillStyle=shade(c,.7);rr(x,y,s,s,r);ctx.fill();
   ctx.fillStyle=c;rr(x,y,s,s-e,r);ctx.fill();
   ctx.fillStyle='rgba(255,255,255,.35)';rr(x+s*.12,y+s*.1,s*.5,s*.16,r*.6);ctx.fill();
   ctx.strokeStyle='rgba(0,0,0,.28)';ctx.lineWidth=Math.max(1,z*.035);rr(x,y,s,s,r);ctx.stroke();
+  if(gone){ctx.globalAlpha=1;ctx.strokeStyle='#e2383e';ctx.lineWidth=Math.max(2,z*.09);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+s*.2,y+s*.2);ctx.lineTo(x+s*.8,y+s*.8);ctx.moveTo(x+s*.8,y+s*.2);ctx.lineTo(x+s*.2,y+s*.8);ctx.stroke()}
   if(hi){ctx.strokeStyle='#ff5a5f';ctx.lineWidth=Math.max(3,z*.1);rr(x,y,s,s,r);ctx.stroke()}
-  if(label){ctx.fillStyle=ink(c);ctx.font=`700 ${Math.round(z*.5)}px Fredoka,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x+s/2,y+s/2)}
+  if(label){ctx.fillStyle=ink(c);ctx.font=`700 ${Math.round(z*(label.length>2?.38:.5))}px Fredoka,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x+s/2,y+s/2)}
 }
 function drawScene(now){
   ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -2226,7 +2294,7 @@ function drawScene(now){
   ctx.fillStyle='#8d5a3b';rr(tableX,tableTop,tableW,ground-tableTop+2,6);ctx.fill();
   ctx.fillStyle='#b5774c';rr(tableX,tableTop,tableW,Math.max(8,(ground-tableTop)*.32),6);ctx.fill();
   ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=2;for(let x=tableX+bs;x<tableX+tableW-4;x+=bs*1.2){ctx.beginPath();ctx.moveTo(x,tableTop+(ground-tableTop)*.38);ctx.lineTo(x,ground-2);ctx.stroke()}
-  if(X.phase!=='add'&&X.phase!=='build'){ctx.strokeStyle='#8d5a3b';ctx.lineWidth=Math.max(6,BR*.55);ctx.lineCap='round';
+  if(!X.test&&X.phase!=='add'&&X.phase!=='build'){ctx.strokeStyle='#8d5a3b';ctx.lineWidth=Math.max(6,BR*.55);ctx.lineCap='round';
     ctx.beginPath();ctx.moveTo(rest.x,ground+2);ctx.lineTo(rest.x,rest.y+BR*1.6);ctx.moveTo(rest.x,rest.y+BR*1.6);ctx.lineTo(rest.x-BR*1.3,rest.y-BR*.2);ctx.moveTo(rest.x,rest.y+BR*1.6);ctx.lineTo(rest.x+BR*1.3,rest.y-BR*.2);ctx.stroke()}
 }
 function drawRees(now,dt){
@@ -2234,7 +2302,6 @@ function drawRees(now,dt){
   rees.x+=(rees.tx-rees.x)*Math.min(1,dt*3);const walking=Math.abs(rees.tx-rees.x)>2;
   const h=rees.hop>0?Math.sin((1-rees.hop)*Math.PI)*rees.size*.18:0;rees.hop=Math.max(0,rees.hop-dt*3);
   const bob=walking?Math.abs(Math.sin(now/120))*rees.size*.06:0,s=rees.size;
-  
   ctx.save();ctx.translate(rees.x,ground-h-bob);if(rees.tx<rees.x-2)ctx.scale(-1,1);ctx.drawImage(reesImg,-s/2,-s*.97,s,s);ctx.restore();
 }
 function drawBall(x,y){
@@ -2247,26 +2314,26 @@ function drawStar(x,y,r){ctx.fillStyle='#ff5a5f';ctx.strokeStyle='#c23b40';ctx.l
 let last=0;
 function frame(now){
   requestAnimationFrame(frame);
-  if($('math').classList.contains('hide')||!engine)return;
+  if($('math').classList.contains('hide')||!X.q)return;
   const dt=Math.min(.05,(now-(last||now))/1000);last=now;
-  acc+=dt*1000;let n=0;while(acc>=STEP&&n<4){Matter.Engine.update(engine,STEP);acc-=STEP;n++}if(n===4)acc=0;
+  if(engine){acc+=dt*1000;let n=0;while(acc>=STEP&&n<4){Matter.Engine.update(engine,STEP);acc-=STEP;n++}if(n===4)acc=0}
   watchShot(now);drawScene(now);
   const hiSet=new Map();if(countHi&&!countHi.fade)X.counted.forEach((b,k)=>{if(k<countHi.upto)hiSet.set(b,k+1)});
-  const lab=k=>k&&(md()==='little'||k===countHi.upto||k%10===0)?String(k):'';
-  drawRees(now,dt);
-  for(const b of blocks){const k=hiSet.get(b);ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);drawBlock(-bs*.49,-bs*.49,b.col,!!k,bs>=22?lab(k):'');ctx.restore()}
+  const lab=k=>k&&countHi&&(countHi.lab[k-1]||'')&&(X.q.op==='÷'||cols<=5||k===countHi.upto||k%10===0||X.q.op==='×')?countHi.lab[k-1]:'';
+  if(!X.test)drawRees(now,dt);
+  for(const b of blocks){const k=hiSet.get(b);ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);drawBlock(-bs*.49,-bs*.49,b.col,!!k,bs>=20?lab(k):'');ctx.restore()}
   // the waiting pile, and blocks flying from the pile onto the crate
   for(const p of pile){let z=p.size;
     if(p.t>=0){if(p.delay>0)p.delay-=dt;else{p.t=Math.min(1,p.t+dt/p.dur);const e=p.t<.5?2*p.t*p.t:1-(-2*p.t+2)**2/2;
       p.position={x:p.from.x+(p.to.x-p.from.x)*e,y:p.from.y+(p.to.y-p.from.y)*e-Math.sin(p.t*Math.PI)*Math.max(40,bs*1.5)};z=p.size+(bs-p.size)*e;
-      if(p.t>=1&&!p.landed){p.landed=1;rees.hop=1;sfx.place(p.i)}}}
-    const k=hiSet.get(p);drawBlock(p.position.x-z*.49,p.position.y-z*.49,p.col,!!k,z>=22?lab(k):'',z)}
-  if(countHi&&!countHi.fade&&md()==='big'&&X.counted.length){const top=X.counted.reduce((m,b)=>b.position.y<m.position.y?b:m),x=X.phase==='add'?W/2:tableX+tableW/2,ys=top.position.y-bs*1.6;
-    ctx.fillStyle='#fff';rr(x-36,ys-22,72,42,14);ctx.fill();ctx.fillStyle='#12343a';ctx.font='700 28px Fredoka,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(countHi.upto,x,ys)}
+      if(p.t>=1&&!p.landed){p.landed=1;rees.hop=1;sfx.place(p.i%20);if(p.newCol)p.col=p.newCol}}}
+    const k=hiSet.get(p);drawBlock(p.position.x-z*.49,p.position.y-z*.49,p.col,!!k,z>=20?lab(k):'',z,p.gone)}
+  if(countHi&&!countHi.fade&&X.counted.length&&(cols>5||X.q.op!=='+'&&X.q.op!=='-')){const top=X.counted.reduce((m,b)=>b.position.y<m.position.y?b:m),x=X.phase==='add'?W/2:tableX+tableW/2,ys=Math.max(30,top.position.y-bs*1.4);
+    ctx.fillStyle='#fff';rr(x-40,ys-22,80,42,14);ctx.fill();ctx.fillStyle='#12343a';ctx.font='700 28px Fredoka,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(countHi.say,x,ys)}
   if(ball)drawBall(ball.position.x,ball.position.y);
   else if(X.phase==='aim'){
     const bx=rest.x+(drag?drag.dx:0),by=rest.y+(drag?drag.dy:0);
-    if(drag&&Math.hypot(drag.dx,drag.dy)>8){let x=bx,y=by,vx=-drag.dx*k0()/60,vy=-drag.dy*k0()/60;const a=gpx/3600,steps=md()==='little'?75:28;ctx.fillStyle='rgba(255,255,255,.95)';
+    if(drag&&Math.hypot(drag.dx,drag.dy)>8){let x=bx,y=by,vx=-drag.dx*k0()/60,vy=-drag.dy*k0()/60;const a=gpx/3600,steps=cols<=2?75:28;ctx.fillStyle='rgba(255,255,255,.95)';
       for(let i=0;i<steps;i++){vy+=a;x+=vx;y+=vy;if(y>ground)break;if(i%3===2){ctx.globalAlpha=1-i/steps*.8;ctx.beginPath();ctx.arc(x,y,Math.max(2.5,BR*.22),0,7);ctx.fill()}}ctx.globalAlpha=1}
     ctx.strokeStyle='#5b3a26';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(rest.x-BR*1.3,rest.y-BR*.2);ctx.lineTo(bx,by);ctx.lineTo(rest.x+BR*1.3,rest.y-BR*.2);ctx.stroke();
     drawBall(bx,by);
