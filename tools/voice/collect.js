@@ -23,11 +23,19 @@ const {units}=require('./norm');
     V.ITEMS.forEach(i=>{add('en',i.en);add('nl',i.nl)});V.STAGES.forEach(s=>{add('en',s.en);add('nl',s.nl)});
     V.PETS.forEach(x=>{add('en',x[2]);add('nl',x[3])});V.FURN.forEach(x=>{add('en',x[2]);add('nl',x[3])});
     for(let i=0;i<=100;i++){add('en',String(i));add('nl',String(i))}
+    /* maths: whole sentences for the small sums and all times tables, plus the pieces say() joins for bigger sums */
+    for(const l of ['en','nl']){const M=V.MT[l];if(!M||!M.say)continue;
+      for(let c=4;c<=10;c++){for(let a=1;a<c;a++){add(l,M.say['+'](a,c-a));add(l,M.sayAns['+'](a,c-a,c));add(l,M.say['-'](c,a))}
+        for(let k=1;k<=c;k++)add(l,M.sayAns['-'](c,k,c-k))}
+      for(let a=2;a<=9;a++)for(let b=2;b<=10;b++){if(b===10&&a>5)continue;add(l,M.say['×'](a,b));add(l,M.sayAns['×'](a,b,a*b))}
+      for(let a=2;a<=9;a++)for(let b=2;b<=9;b++){add(l,M.say['÷'](a*b,a));add(l,M.sayAns['÷'](a*b,a,b))}
+      if(M.fell)for(let n=1;n<=40;n++)add(l,M.fell(n));
+      for(const op in M.say)for(const f of [M.say[op],M.sayAns[op]])f('#A','#B','#C').split(/(#[ABC])/).map(x=>x.trim()).filter(x=>x&&!/^#[ABC]$/.test(x)).forEach(x=>res[l].push('\u0000'+x))}
     return res});
   await b.close();
   const res={};
   for(const l of Object.keys(raw)){const set=new Set();
-    raw[l].forEach(s=>{
+    raw[l].forEach(s=>{if(s[0]==='\u0000'){set.add(s.slice(1));return}
       if(!/[a-zA-Z0-9]/.test(s)||/[<>{}]|^#|^https?:|\.(png|svg|js)$/.test(s))return;
       units(s).forEach(u=>{if(u.length===1&&!/\d/.test(u))return;set.add(u)})});  // lone letters stay on the device voice
     res[l]=[...set]}

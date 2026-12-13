@@ -742,9 +742,15 @@ function playClips(lang,parts,o){const el=clipEl();if(!el)return false;const tok
   const next=()=>{if(tok!==CLIP.tok||i>=parts.length)return;el.onended=()=>setTimeout(next,90);el.onerror=bail;
     el.src='voice/'+lang+'/'+clipId(lang,parts[i++])+'.mp3';try{const p=el.play();if(p&&p.catch)p.catch(bail)}catch(e){bail()}};
   next();return true}
+/* maths sums without a whole clip are pieced together: "37" "plus" "12" "is how many?" */
+function mathParts(t,lang){try{const M=MT[lang];if(!M||!/^\d/.test(t))return null;
+  for(const op in M.say)for(const f of [M.say[op],M.sayAns[op]]){const bits=f('#A','#B','#C').split(/(#[ABC])/).map(x=>x.trim()).filter(Boolean);
+    const re=new RegExp('^'+bits.map(b=>/^#[ABC]$/.test(b)?'(\\d+)':b.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s+')+'$','i');const m=t.trim().match(re);
+    if(m){let k=1;return bits.map(b=>/^#[ABC]$/.test(b)?m[k++]:b)}}}catch(e){}return null}
 function say(t,o){if(t==null)return;t=String(t);const lang=L()==='nl'?'nl':'en';loadClips(lang);
-  const ix=CLIP.ix[lang],parts=clipUnits(t);
-  if(ix&&parts.length&&parts.every(x=>ix.has(clipId(lang,x)))){if(canSpeak){try{speechSynthesis.cancel()}catch(e){}}if(playClips(lang,parts,o))return}
+  const ix=CLIP.ix[lang],has=x=>ix.has(clipId(lang,x));let parts=clipUnits(t);
+  if(ix&&parts.length&&!parts.every(has)){const mp=mathParts(t,lang);if(mp&&mp.every(has))parts=mp}
+  if(ix&&parts.length&&parts.every(has)){if(canSpeak){try{speechSynthesis.cancel()}catch(e){}}if(playClips(lang,parts,o))return}
   stopClips();deviceSay(t,o)}
 function deviceSay(t,o){if(!canSpeak||t==null)return;try{
   speechSynthesis.cancel();t=String(t);const lang=L()==='nl'?'nl':'en';if(!VOICE.list.length)loadVoices();const v=VOICE.best[lang];
