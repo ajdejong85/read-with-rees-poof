@@ -1,0 +1,34 @@
+{
+  "provider": "elevenlabs",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "voice_note": "Jessica: young, warm, playful female voice. Change voice_id here to try another voice, then run the workflow with force=true.",
+  "model_id": "eleven_multilingual_v2",
+  "output_format": "mp3_44100_64",
+  "send_language_code": false,
+  "voice_settings": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 0.95
+  },
+  "languages": [
+    "en",
+    "nl"
+  ],
+  "sample_lines": {
+    "en": [
+      "Hello, I'm Rees Poof.",
+      "Take your time.",
+      "You found it.",
+      "Which word goes with the picture?",
+      "Listen, then tap the word you hear.",
+      "You found a treasure chest!",
+      "cat",
+      "dog",
+      "sun",
+      "fox"
+    ],
+    "nl": []
+  }
+}

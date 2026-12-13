@@ -706,7 +706,29 @@ function loadVoices(){if(!canSpeak)return;VOICE.list=speechSynthesis.getVoices()
 if(canSpeak){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}}
 let voiceMood='idle';
 const PROS={idle:{p:1.06,r:.9},happy:{p:1.18,r:.97},purr:{p:1.1,r:.84},think:{p:1.0,r:.84},help:{p:1.04,r:.85},sleep:{p:.92,r:.78}};
-function say(t,o){if(!canSpeak||t==null)return;try{
+/* recorded voice: natural clips in voice/<lang>/ (made by tools/voice), the device voice is the backup */
+const CLIP={ix:{},el:null,tok:0,unlocked:false};
+const clipNorm=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim().toLowerCase();
+const clipUnits=t=>{t=String(t).replace(/\s+/g,' ').trim();if(!t)return[];if(t.split(' ').length<=2)return[t];return(t.match(/[^.!?…]+[.!?…]*\s*/g)||[t]).map(x=>x.trim()).filter(Boolean)};
+const clipId=(lang,s)=>{let h=0x811c9dc5;const x=lang+'|'+clipNorm(s);for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+function loadClips(l){if(l in CLIP.ix||!window.fetch)return;CLIP.ix[l]=null;
+  fetch('voice/'+l+'/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{CLIP.ix[l]=j&&j.clips?new Set(Object.keys(j.clips)):null}).catch(()=>{})}
+function clipEl(){if(!CLIP.el){try{CLIP.el=new Audio();CLIP.el.preload='auto'}catch(e){}}return CLIP.el}
+function stopClips(){CLIP.tok++;const el=CLIP.el;if(el&&!el.paused){try{el.pause()}catch(e){}}}
+/* iPad/iPhone only let a page play sound after a tap: play a silent blip on the first touch */
+function unlockClips(){if(CLIP.unlocked)return;CLIP.unlocked=true;const el=clipEl();if(!el)return;
+  try{el.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=el.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+addEventListener('pointerdown',unlockClips,{capture:true,once:true});setTimeout(()=>{try{loadClips(L()==='nl'?'nl':'en')}catch(e){loadClips('en')}},0);addEventListener('touchend',unlockClips,{capture:true,once:true});
+function playClips(lang,parts,o){const el=clipEl();if(!el)return false;const tok=++CLIP.tok;let i=0;
+  const bail=()=>{if(tok!==CLIP.tok)return;CLIP.tok++;deviceSay(parts.slice(Math.max(0,i-1)).join(' '),o)};
+  const next=()=>{if(tok!==CLIP.tok||i>=parts.length)return;el.onended=()=>setTimeout(next,90);el.onerror=bail;
+    el.src='voice/'+lang+'/'+clipId(lang,parts[i++])+'.mp3';try{const p=el.play();if(p&&p.catch)p.catch(bail)}catch(e){bail()}};
+  next();return true}
+function say(t,o){if(t==null)return;t=String(t);const lang=L()==='nl'?'nl':'en';loadClips(lang);
+  const ix=CLIP.ix[lang],parts=clipUnits(t);
+  if(ix&&parts.length&&parts.every(x=>ix.has(clipId(lang,x)))){if(canSpeak){try{speechSynthesis.cancel()}catch(e){}}if(playClips(lang,parts,o))return}
+  stopClips();deviceSay(t,o)}
+function deviceSay(t,o){if(!canSpeak||t==null)return;try{
   speechSynthesis.cancel();t=String(t);const lang=L()==='nl'?'nl':'en';if(!VOICE.list.length)loadVoices();const v=VOICE.best[lang];
   const md=(o&&o.mood)||voiceMood,base=PROS[md]||PROS.idle;
   const short=t.trim().split(/\s+/).length<=2;
