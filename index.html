@@ -1944,7 +1944,7 @@ function avatarMaker(after){
 function needHero(next){if(P().avatar&&P().avatar.made)return false;avatarMaker(next);return true}
 
 /* ---------- play hub and mini games ---------- */
-const G={en:{play:'Games',hub:'Games and rewards',smash:['Smash and spell','Smash buildings to find the letters, then build the word'],crush:['Car crusher','Every right answer pushes the crusher further'],coaster:['Rollercoaster','Answer reading questions to climb each hill, then whoosh down'],dig:['Treasure dig','Dig with shovels you earned by reading, and read what you find'],house:['My house and pet','Your house grows with every level. Read to look after your pet'],
+const G={en:{play:'Games',hub:'Games and rewards',smash:['Smash and spell','Aim the cannon at the houses to free the letters, then spell the word'],crush:['Car crusher','Every right answer pushes the crusher further'],coaster:['Rollercoaster','Answer reading questions to climb each hill, then whoosh down'],dig:['Treasure dig','Dig with shovels you earned by reading, and read what you find'],house:['My house and pet','Your house grows with every level. Read to look after your pet'],
   clue:'Find the letters for this word:',means:'a word that means',build:'Now put the letters in order.',smashTip:'Tap a building to smash it!',got:'You found a letter!',none:'Nothing here. Try another one.',
   crushBtn:'Crush!',power:'Power',nextCar:'Next car',flat:'Flat as a pancake!',crushTip:'Answer right to give the crusher more power.',cars:n=>`Cars crushed: ${n}`,
   hill:n=>`Hill ${n} of 5. Answer to climb!`,wheee:'Wheeeee!',rideDone:'What a ride! You earned 5 stars.',again:'Ride again',
@@ -2161,51 +2161,71 @@ function smashNext(){
   const tt=g(),it=rnd(smashWords()),w=it.w,lvd=Math.min(3,1+Math.floor(SM.n/2));
   const dec=pick('bcdfghklmnprstw'.split('').filter(x=>!w.includes(x)),lvd);
   const letters=shuffle([...w.split('').map(l=>({l,real:1})),...dec.map(l=>({l}))]);
-  SM={...SM,w,tray:[],pos:0,miss:0};
+  SM={...SM,w,tray:[],pos:0,miss:0,shots:0};
   gShow(`<section class="gs">${gTop(tt.smash[0])}
    <div class="card"><p class="ask">${esc(tt.clue)}</p>${it.pic?`<div class="pic sm">${it.pic}</div>`:`<div class="sent sm">${esc(tt.means)} “${esc(it.clue)}”</div>`}
    <div class="slots">${w.split('').map((_,i)=>`<span class="slot" id="ss${i}"></span>`).join('')}</div></div>
    <div class="physw"><canvas id="pcv"></canvas></div>
-   <div class="crow"><button class="btn b2" id="swing">${esc(L()==='nl'?'Zwaaien!':'Swing!')}</button><button class="btn b1" id="letgo">${esc(L()==='nl'?'Loslaten!':'Let go!')}</button><button class="btn b3" id="reset">${esc(L()==='nl'?'Opnieuw':'Reset')}</button></div>
+   <div class="crow"><div class="pbar">Power <div class="pb"><i id="cpow" style="width:50%"></i></div></div><button class="btn b1" id="fire">Fire!</button><button class="btn b3" id="reset">New town</button></div>
    <div class="tiles" id="tray"></div>${gRees('gsb')}</section>`);
-  $('gsb').textContent=L()==='nl'?'Trek de sloopkogel naar achteren en laat los!':'Pull the wrecking ball back and let go!';
-  const W=720,H=440,GY=410;
+  $('gsb').textContent='Drag on the picture to aim the cannon. Further away means more power. Let go to fire! Bounce off the trampoline to reach over the wall.';
+  /* a cannon on the left, houses in front of a tall wall, more houses behind it, and a trampoline that can bounce the ball over the wall */
+  const W=800,H=440,GY=410,CX=58,CY=GY-34,WALLX=430,WALLTOP=120,TR={x:350,y:GY-14,w:90,a:-.45};
   const cols=['#e07a4f','#5c8fd6','#9b6bd6','#e0b84f','#4fb38a','#d65c8f'];
+  let aim={a:-.55,p:.55},aiming=false,ball=null,ballT=0,trail=[];
+  const vel=()=>{const v=9+aim.p*12;return {x:Math.cos(aim.a)*v,y:Math.sin(aim.a)*v}};
   const draw=ctx=>{
-    ctx.fillStyle='#bfe8ff';ctx.fillRect(0,0,W,H);
-    ctx.fillStyle='#5b6770';ctx.fillRect(0,GY,W,H-GY);
-    ctx.fillStyle='#ffb11f';ctx.fillRect(40,22,22,GY-22);ctx.fillRect(40,22,310,16);
-    for(let y=40;y<GY;y+=30){ctx.strokeStyle='#c98500';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(62,y+30);ctx.stroke()}
-    if(rope){ctx.strokeStyle='#333';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(anchor.x,anchor.y);ctx.lineTo(ball.position.x,ball.position.y);ctx.stroke()}
+    const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#8fd3ff');sky.addColorStop(1,'#e6f6ff');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#7ccc4f';ctx.fillRect(0,GY,W,H-GY);
+    /* wall of bricks */
+    ctx.fillStyle='#b5583c';ctx.fillRect(WALLX-14,WALLTOP,28,GY-WALLTOP);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;
+    for(let y=WALLTOP;y<GY;y+=18){ctx.beginPath();ctx.moveTo(WALLX-14,y);ctx.lineTo(WALLX+14,y);ctx.stroke();const o=((y-WALLTOP)/18)%2?0:-7;ctx.beginPath();ctx.moveTo(WALLX+o,y);ctx.lineTo(WALLX+o,y+18);ctx.stroke()}
+    /* trampoline */
+    ctx.save();ctx.translate(TR.x,TR.y);ctx.rotate(TR.a);ctx.fillStyle='#2a2f35';ctx.fillRect(-TR.w/2,-4,TR.w,8);ctx.fillStyle='#3b8bff';ctx.fillRect(-TR.w/2+4,-7,TR.w-8,6);ctx.restore();
+    ctx.strokeStyle='#2a2f35';ctx.lineWidth=4;[[-1,1],[1,1]].forEach(([s])=>{const ex=TR.x+s*Math.cos(TR.a)*TR.w*.42,ey=TR.y+s*Math.sin(TR.a)*TR.w*.42;ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex,GY);ctx.stroke()});
+    /* houses */
     for(const b of blocks){if(b.gone)continue;poly(ctx,b,b.render.fillStyle,'rgba(0,0,0,.25)');
-      if(b.letter){ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);ctx.fillStyle='#fff';ctx.fillRect(-17,-17,34,34);ctx.fillStyle='aeiou'.includes(b.letter)?'#1e6fd9':'#e0393e';ctx.font='700 30px Andika,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.letter,0,1);ctx.restore()}
-      else{ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(-10,-8,20,16);ctx.restore()}}
-    ctx.beginPath();ctx.arc(ball.position.x,ball.position.y,32,0,7);ctx.fillStyle='#2a2f35';ctx.fill();ctx.fillStyle='rgba(255,255,255,.25)';ctx.beginPath();ctx.arc(ball.position.x-10,ball.position.y-10,9,0,7);ctx.fill();
+      if(b.letter){ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);ctx.fillStyle='#fff';ctx.fillRect(-15,-15,30,30);ctx.fillStyle='aeiou'.includes(b.letter)?'#1e6fd9':'#e0393e';ctx.font='700 26px Andika,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.letter,0,1);ctx.restore()}
+      else{ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(-8,-7,16,14);ctx.restore()}}
+    /* aim guide: only the first part of the path, so aiming stays a challenge */
+    const v=vel();ctx.fillStyle='rgba(18,52,58,.55)';let px=CX+Math.cos(aim.a)*44,py=CY+Math.sin(aim.a)*44,vx=v.x,vy=v.y;
+    for(let i=0;i<14;i++){for(let k=0;k<2;k++){vy+=.278;px+=vx;py+=vy}ctx.beginPath();ctx.arc(px,py,3.2,0,7);ctx.fill()}
+    /* cannon */
+    ctx.save();ctx.translate(CX,CY);ctx.rotate(aim.a);ctx.fillStyle='#2a2f35';ctx.fillRect(0,-12,52,24);ctx.fillStyle='#454c55';ctx.fillRect(44,-15,10,30);ctx.restore();
+    ctx.fillStyle='#8a5a32';ctx.beginPath();ctx.arc(CX,CY+6,22,Math.PI,0);ctx.fill();ctx.fillRect(CX-26,CY+6,52,10);
+    ctx.fillStyle='#2a2f35';[CX-16,CX+16].forEach(x=>{ctx.beginPath();ctx.arc(x,GY-8,12,0,7);ctx.fill()});
+    trail.forEach((t2,i)=>{ctx.fillStyle=`rgba(255,255,255,${i/trail.length*.6})`;ctx.beginPath();ctx.arc(t2.x,t2.y,5,0,7);ctx.fill()});
+    if(ball){ctx.beginPath();ctx.arc(ball.position.x,ball.position.y,13,0,7);ctx.fillStyle='#1d2126';ctx.fill();ctx.fillStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.arc(ball.position.x-4,ball.position.y-4,4,0,7);ctx.fill()}
   };
   const cv=$('pcv');const Ph=physWorld(cv,W,H,draw),M=Ph.M,B=M.Bodies,C2=M.Composite,world=Ph.eng.world;
-  C2.add(world,[B.rectangle(W/2,GY+40,W*2,80,{isStatic:true,friction:.9}),B.rectangle(W+30,H/2,60,H*2,{isStatic:true}),B.rectangle(-30,H/2,60,H*2,{isStatic:true})]);
-  const anchor={x:330,y:30};
-  const ball=B.circle(330,310,32,{density:.06,frictionAir:.002,restitution:.2});
-  let rope=M.Constraint.create({pointA:anchor,bodyB:ball,length:280,stiffness:1});
-  C2.add(world,[ball,rope]);
-  const blocks=[];const nB=letters.length,x0=410,span=(W-20-x0)/nB,nc=nB<=4?2:1,bw=40;
-  letters.forEach((L1,i)=>{const cx=x0+span*i+span/2,rows=3+Math.floor(Math.random()*(nc===2?4:5)),c=rnd(cols),lr=Math.floor(Math.random()*rows);
-    for(let r=0;r<rows;r++)for(let k=0;k<nc;k++){const b=B.rectangle(cx+(nc===2?(k-.5)*bw:0),GY-bw/2-r*bw,bw,bw,{friction:.8,density:.002,render:{fillStyle:c}});
-      if(r===lr&&k===0){b.letter=L1.l;b.real=L1.real}b.home={x:b.position.x,y:b.position.y};blocks.push(b)}});
+  C2.add(world,[B.rectangle(W/2,GY+40,W*2,80,{isStatic:true,friction:.9}),B.rectangle(W+30,H/2,60,H*3,{isStatic:true}),B.rectangle(-30,H/2,60,H*3,{isStatic:true}),
+    B.rectangle(WALLX,(WALLTOP+GY)/2,28,GY-WALLTOP,{isStatic:true,friction:.4}),B.rectangle(CX,CY+10,56,40,{isStatic:true})]);
+  const tramp=B.rectangle(TR.x,TR.y,TR.w,10,{isStatic:true,angle:TR.a,restitution:1});tramp.isTramp=true;C2.add(world,tramp);
+  /* houses: about half the letters sit behind the wall */
+  const blocks=[],bw=34,front=[225,285],back=[490,560,630,700,760];
+  const spots=shuffle(back).slice(0,Math.max(2,Math.ceil(letters.length/2))).concat(front);
+  letters.forEach((L1,i)=>{const cx=spots[i%spots.length]+(i>=spots.length?18:0),rows=2+Math.floor(Math.random()*4),c=rnd(cols),lr=Math.floor(Math.random()*rows);
+    for(let r=0;r<rows;r++){const b=B.rectangle(cx,GY-bw/2-r*bw-(i>=spots.length?0:0),bw,bw,{friction:.8,density:.0015,render:{fillStyle:c}});
+      if(r===lr){b.letter=L1.l;b.real=L1.real}b.home={x:b.position.x,y:b.position.y};blocks.push(b)}});
   C2.add(world,blocks);
-  let drag=null;
-  cv.addEventListener('pointerdown',e=>{const p=Ph.toW(e);if(Math.hypot(p.x-ball.position.x,p.y-ball.position.y)<90){drag=M.Constraint.create({pointA:p,bodyB:ball,stiffness:.08,length:0});C2.add(world,drag);cv.setPointerCapture(e.pointerId)}});
-  cv.addEventListener('pointermove',e=>{if(drag){const p=Ph.toW(e);drag.pointA.x=p.x;drag.pointA.y=p.y}});
-  const up=()=>{if(drag){C2.remove(world,drag);drag=null}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  const reRope=()=>{M.Body.setPosition(ball,{x:150,y:200});M.Body.setVelocity(ball,{x:0,y:0});rope=M.Constraint.create({pointA:anchor,bodyB:ball,length:280,stiffness:1});C2.add(world,rope)};
-  $('swing').onclick=()=>{if(!rope)reRope();else M.Body.setVelocity(ball,{x:22,y:-4})};
-  $('letgo').onclick=()=>{if(!rope){reRope();return}C2.remove(world,rope);rope=null;setTimeout(()=>{if(!rope)reRope()},3500)};
+  M.Events.on(Ph.eng,'collisionStart',ev=>ev.pairs.forEach(pr=>{const o=pr.bodyA===ball?pr.bodyB:pr.bodyB===ball?pr.bodyA:null;if(!o||!o.isTramp)return;
+    /* the trampoline throws the ball up high */
+    const v=ball.velocity;setTimeout(()=>{if(ball)M.Body.setVelocity(ball,{x:Math.min(4,Math.max(2,Math.abs(v.x))),y:-Math.min(17,Math.abs(v.y)*.5+12)})},0);say('Boing!')}));
+  const fire=()=>{if(ball)return;const v=vel();ball=B.circle(CX+Math.cos(aim.a)*56,CY+Math.sin(aim.a)*56,13,{density:.05,restitution:.35,frictionAir:.001});M.Body.setVelocity(ball,v);C2.add(world,ball);ballT=performance.now();trail=[];SM.shots++};
+  const setAim=e=>{const p=Ph.toW(e);let a=Math.atan2(p.y-CY,p.x-CX);a=Math.max(-1.45,Math.min(0.15,a));const d=Math.hypot(p.x-CX,p.y-CY);aim={a,p:Math.max(0,Math.min(1,(d-60)/420))};$('cpow').style.width=Math.round(aim.p*100)+'%'};
+  cv.addEventListener('pointerdown',e=>{aiming=true;cv.setPointerCapture(e.pointerId);setAim(e)});
+  cv.addEventListener('pointermove',e=>{if(aiming)setAim(e)});
+  const up=()=>{if(aiming){aiming=false;fire()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{aiming=false});
+  $('fire').onclick=fire;
   $('reset').onclick=()=>{Ph.alive=false;smashNext()};
   Ph.hooks.push(()=>{
+    if(ball){trail.push({x:ball.position.x,y:ball.position.y});if(trail.length>14)trail.shift();
+      if(performance.now()-ballT>5000||ball.position.x>W+40||ball.position.y>H+40||(ball.speed<.25&&performance.now()-ballT>900)){C2.remove(world,ball);ball=null;
+        if(!blocks.some(b=>b.got)&&SM.shots%3===0)$('gsb').textContent=SM.shots>=3?'Tip: drop the ball onto the blue trampoline and it bounces high over the wall!':$('gsb').textContent}}
     for(const b of blocks){if(!b.letter||b.got)continue;
-      if(Math.hypot(b.position.x-b.home.x,b.position.y-b.home.y)>70||Math.abs(b.angle)>1){b.got=true;
+      if(Math.hypot(b.position.x-b.home.x,b.position.y-b.home.y)>50||Math.abs(b.angle)>.9){b.got=true;
         setTimeout(()=>{C2.remove(world,b);b.gone=true;SM.tray.push(b.letter);drawTray();say(b.letter);mood('happy');$('gsb').textContent=tt.got;
-          if(blocks.filter(x=>x.real).every(x=>x.got))$('gsb').textContent=tt.build},700)}}
+          if(blocks.filter(x=>x.real).every(x=>x.got))$('gsb').textContent=tt.build},600)}}
   });
   $('tray').onclick=e=>{const b=e.target.closest('button.tile');if(!b||b.disabled)return;const ch=b.dataset.l;
     if(ch===SM.w[SM.pos]){b.disabled=true;$('ss'+SM.pos).innerHTML=`<span class="tile ${'aeiou'.includes(ch)?'v':'c'}">${esc(ch)}</span>`;SM.pos++;
