@@ -319,6 +319,14 @@ button.tile.wig{animation:shake .35s}
 .mhelp .hstep{font:600 clamp(18px,4vw,24px)/1.35 Fredoka,sans-serif;margin:0}
 .mhelp .hbtns{display:flex;gap:10px}.mhelp .hbtns .btn{flex:1}
 .mans.locked .opts,.mans.locked .pad{pointer-events:none;opacity:.3;filter:grayscale(1)}
+#mxworks .work.place{background:#e8fff4;outline:3px solid #0b8f6b}
+#mxworks .work.test.off{opacity:.55}
+#mxworks .madult{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;margin-top:6px}
+#mxworks .madult [data-w="adult"]{background:transparent;color:var(--deep);border:2px solid var(--deep);font-size:14px;opacity:.75;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#mxworks .madult [data-w="adult"].hold{background:var(--deep);color:#fff;transition:background 2s}
+#mxadult{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}#mxadult.hide{display:none}
+#mxadult label{display:flex;flex-direction:column;gap:4px;font-weight:700;color:var(--deep);flex:1;min-width:220px}
+#mxadult select{font-size:16px;padding:8px;border-radius:12px;border:2px solid var(--deep);max-width:100%}
 #mxend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
 #mxend svg.big{width:min(220px,50vw)}
 #mxend h2{font-size:clamp(34px,8vw,50px);color:var(--deep)}
@@ -2429,9 +2437,11 @@ function crush(){
 /* ---------- math: block tower sums (Rees builds a tower, the child knocks blocks off with a ball) ---------- */
 const MT={
  en:{math:'Math',shelf:'Choose your math work',level:(n,x)=>`Level ${n}: ${x}`,practice:['Block towers','Solve the sum, Rees builds the tower, then knock blocks off'],test:'Level test',testD:n=>`Pass it to open level ${n}`,testLast:'Show what you know',
+  place:['Quick check','Rees finds the right level for you'],placeGo:'Let me see what you already know. Just do your best.',placeNext:'Good work. Here are a few more.',placeDone:n=>`Your level is ${n}.`,placeDoneP:x=>`${x}. You will start here. You can always practise easier levels too.`,placeBub:n=>`Hello ${n}! First a quick check, so your math is just right for you.`,
+  adult:'Grown-ups',adultHold:'Grown-ups: hold this button for 2 seconds.',adultSet:'Set level',adultT:'Choose the level for this child',waitTest:'Practise once first',waitBub:'Do one block tower work first, then try the test again.',passOld:'You passed this level again. Well done.',
   grade:g=>g===0?'Kindergarten':`Grade ${g}`,
   shelfbub:n=>`Hello ${n}! Which math work would you like to do?`,revisit:'Practising an easier level is a great idea too.',
-  levels:['Up to 10','Up to 20','Tens and ones to 100','Hundreds up to 1000','Equal groups of 2, 5 and 10','All times tables','Sharing and dividing','Fractions that are the same','Thousands with exchanging','Multiply big numbers','Long division','Fractions of a number','Adding fractions, same bottom','Decimals','Two-digit multiply and divide','Adding fractions, different bottoms','Multiplying fractions','Squares and percentages','Ratios and dividing by fractions','Negative numbers','Order of operations and equations'],
+  levels:['Up to 10','Up to 20','Tens and ones to 100','Hundreds up to 1000','Equal groups of 2, 5 and 10','All times tables','Sharing and dividing','Fractions that are the same','Thousands with exchanging','Multiply big numbers','Long division','Fractions of a number','Adding fractions, same bottom','Decimals','Two-digit multiply and divide','Adding fractions, different bottoms','Multiplying fractions','Squares and percentages','Ratios and dividing by fractions','Negative numbers','Order of operations and equations','Two-step equations','Pythagoras and square roots','Linear functions and systems','Powers and quadratics','Angles, area and volume','Logarithms and sequences','Statistics and counting'],
   ask:{'+':'How much is it altogether?','×':'How much is it altogether?','÷':n=>`Share it into ${n} equal parts. How much is in each part?`,'-':'Take away. How much is left?','of':'How many blocks is that?','²':'How many blocks make this square?','%':'Work out the percentage.'},
   say:{'+':(a,b)=>`${a} plus ${b} is how much?`,'×':(a,b)=>`${a} times ${b} is how much?`,'÷':(a,b)=>`${a} divided by ${b} is how much?`,'-':(a,b)=>`${a} minus ${b} is how much?`,'of':(a,b)=>`${a} of ${b} is how many?`,'²':a=>`${a} squared is how much?`,'%':(a,b)=>`${a} percent of ${b} is how much?`},
   sayAns:{'+':(a,b,c)=>`${a} plus ${b} is ${c}`,'×':(a,b,c)=>`${a} times ${b} is ${c}`,'÷':(a,b,c)=>`${a} divided by ${b} is ${c}`,'-':(a,b,c)=>`${a} minus ${b} is ${c}`,'of':(a,b,c)=>`${a} of ${b} is ${c}`,'²':(a,b,c)=>`${a} squared is ${c}`,'%':(a,b,c)=>`${a} percent of ${b} is ${c}`},
@@ -2445,9 +2455,11 @@ const MT={
   enter:'OK',del:'Delete',nophys:'The throwing game needs an internet connection the first time. Please try again later.',
   hb:{back:'Back',next:'Next',go:'Let me try',title:'Rees shows you how'}},
  nl:{math:'Rekenen',shelf:'Kies je rekenwerkje',level:(n,x)=>`Niveau ${n}: ${x}`,practice:['Blokkentorens','Los de som op, Rees bouwt de toren, gooi dan blokken eraf'],test:'Niveautoets',testD:n=>`Haal hem en niveau ${n} gaat open`,testLast:'Laat zien wat je kunt',
+  place:['Even kijken','Rees zoekt het goede niveau voor je'],placeGo:'Ik wil zien wat je al kunt. Doe gewoon je best.',placeNext:'Goed gedaan. Nog een paar.',placeDone:n=>`Jouw niveau is ${n}.`,placeDoneP:x=>`${x}. Hier begin je. Makkelijkere niveaus oefenen mag altijd.`,placeBub:n=>`Hoi ${n}! Eerst even kijken, dan past het rekenen precies bij jou.`,
+  adult:'Ouders',adultHold:'Ouders: houd deze knop 2 seconden vast.',adultSet:'Niveau kiezen',adultT:'Kies het niveau voor dit kind',waitTest:'Eerst één keer oefenen',waitBub:'Doe eerst één blokkentoren-werkje, probeer de toets dan opnieuw.',passOld:'Je hebt dit niveau weer gehaald. Goed zo.',
   grade:g=>`Groep ${g+2}`,
   shelfbub:n=>`Hoi ${n}! Welk rekenwerkje wil je doen?`,revisit:'Een makkelijker niveau oefenen is ook een goed idee.',
-  levels:['Tot 10','Tot 20','Tientallen en eenheden tot 100','Honderdtallen tot 1000','Groepjes van 2, 5 en 10','Alle tafels','Verdelen en delen','Gelijkwaardige breuken','Duizendtallen met inwisselen','Grote getallen vermenigvuldigen','Staartdelen','Breuken van een getal','Breuken optellen, zelfde noemer','Kommagetallen','Vermenigvuldigen en delen met twee cijfers','Breuken optellen, verschillende noemers','Breuken vermenigvuldigen','Kwadraten en procenten','Verhoudingen en delen door breuken','Negatieve getallen','Volgorde van bewerkingen en vergelijkingen'],
+  levels:['Tot 10','Tot 20','Tientallen en eenheden tot 100','Honderdtallen tot 1000','Groepjes van 2, 5 en 10','Alle tafels','Verdelen en delen','Gelijkwaardige breuken','Duizendtallen met inwisselen','Grote getallen vermenigvuldigen','Staartdelen','Breuken van een getal','Breuken optellen, zelfde noemer','Kommagetallen','Vermenigvuldigen en delen met twee cijfers','Breuken optellen, verschillende noemers','Breuken vermenigvuldigen','Kwadraten en procenten','Verhoudingen en delen door breuken','Negatieve getallen','Volgorde van bewerkingen en vergelijkingen','Vergelijkingen in twee stappen','Pythagoras en wortels','Lineaire functies en stelsels','Machten en kwadratische vergelijkingen','Hoeken, oppervlakte en inhoud','Logaritmen en rijen','Statistiek en combinaties'],
   ask:{'+':'Hoeveel is het samen?','×':'Hoeveel is het samen?','÷':n=>`Verdeel het in ${n} gelijke delen. Hoeveel is elk deel?`,'-':'Haal weg. Hoeveel blijft er over?','of':'Hoeveel blokken is dat?','²':'Hoeveel blokken maken dit vierkant?','%':'Reken het percentage uit.'},
   say:{'+':(a,b)=>`${a} plus ${b} is hoeveel?`,'×':(a,b)=>`${a} keer ${b} is hoeveel?`,'÷':(a,b)=>`${a} gedeeld door ${b} is hoeveel?`,'-':(a,b)=>`${a} min ${b} is hoeveel?`,'of':(a,b)=>`${a} van ${b} is hoeveel?`,'²':a=>`${a} in het kwadraat is hoeveel?`,'%':(a,b)=>`${a} procent van ${b} is hoeveel?`},
   sayAns:{'+':(a,b,c)=>`${a} plus ${b} is ${c}`,'×':(a,b,c)=>`${a} keer ${b} is ${c}`,'÷':(a,b,c)=>`${a} gedeeld door ${b} is ${c}`,'-':(a,b,c)=>`${a} min ${b} is ${c}`,'of':(a,b,c)=>`${a} van ${b} is ${c}`,'²':(a,b,c)=>`${a} in het kwadraat is ${c}`,'%':(a,b,c)=>`${a} procent van ${b} is ${c}`},
@@ -2479,8 +2491,8 @@ const GOLD='#f2b705',TEAL='#21a3a3',SAND='#d9cbb0';
 const PLACE={1000:'#1f7a3a',100:'#e0393e',10:'#2f6fdf',1:'#3aa655',0.1:'#2f6fdf',0.01:'#e0393e'};
 const PN={en:{1000:['thousands','thousand'],100:['hundreds','hundred'],10:['tens','ten'],1:['ones','one'],0.1:['tenths','tenth'],0.01:['hundredths','hundredth']},
  nl:{1000:['duizendtallen','duizendtal'],100:['honderdtallen','honderdtal'],10:['tientallen','tiental'],1:['eenheden','eenheid'],0.1:['tienden','tiende'],0.01:['honderdsten','honderdste']}};
-const NLV=21,TESTN=6,PASSN=5;
-const GRADE=[0,1,1,2,2,3,3,3,4,4,4,4,4,5,5,5,5,6,6,6,7];
+const NLV=28,TESTN=6,PASSN=5;
+const GRADE=[0,1,1,2,2,3,3,3,4,4,4,4,4,5,5,5,5,6,6,6,7,8,8,9,9,10,11,12];
 // unit blocks: a group of n blocks laid in rows of `per`
 const ug=(n,c,per,gone)=>({items:Array.from({length:n},(_,k)=>({c,gx:k%per,gy:Math.floor(k/per),gone:!!gone,val:1}))});
 // stamp blocks: one column per place value, like the Montessori stamp game
@@ -2554,6 +2566,50 @@ function expr(){const t=ri(0,3);let txt,ans,st,ask;
   return {op:'expr',kind:'expr'+t,a:txt,b:'',ans,html:`<span class="ex">${txt}${eqn?',':''}</span>${eqn?'<span>x</span>':''}`,plain:txt,
    ask:eqn?W2('Find x.','Zoek x.'):W2('Work it out in the right order.','Reken het uit in de goede volgorde.'),speak:txt.replace(/−/g,W2(' minus ',' min ')).replace(/×/g,W2(' times ',' keer ')).replace(/x/g,' x '),
    groups:[],cols:tw.length&&tw[0].label?3:5,tower:tw,stamp:Math.abs(ans)>30?1:0,places:PL.whole3,steps:()=>st}}
+/* grades 8-12 */
+const spk=s=>s.replace(/−/g,W2(' minus ',' min ')).replace(/×/g,W2(' times ',' keer ')).replace(/÷/g,W2(' divided by ',' gedeeld door ')).replace(/²/g,W2(' squared',' kwadraat')).replace(/√/g,W2('square root of ','wortel ')).replace(/log₂/g,'log base 2 of ').replace(/log₃/g,'log base 3 of ').replace(/log₁₀/g,'log base 10 of ').replace(/\^/g,W2(' to the power ',' tot de macht '));
+function gq(kind,txt,unk,ans,ask,st){const tw=absTower(ans);
+  return {op:'expr',kind,a:txt+(unk||''),b:'',ans,html:`<span class="ex">${txt}${unk?',':''}</span>${unk?`<span>${unk}</span>`:''}`,plain:txt+(unk?`, ${unk} = ?`:''),
+   ask,speak:spk(txt+(unk?`. ${unk}?`:'')),groups:[],cols:tw.length&&tw[0].label?3:5,tower:tw,stamp:Math.abs(ans)>30?1:0,places:PL.whole3,steps:()=>st}}
+function eq2(){if(coin()){const a=ri(2,9),x=ri(2,12),b=ri(1,20),c=a*x+b;return gq('eq2',`${a}x + ${b} = ${c}`,'x',x,W2('Find x. Undo the steps in reverse order.','Zoek x. Maak de stappen in omgekeerde volgorde ongedaan.'),
+  [W2(`First undo the + ${b}: ${c} − ${b} = ${c-b}. Now ${a}x = ${c-b}.`,`Maak eerst de + ${b} ongedaan: ${c} − ${b} = ${c-b}. Nu ${a}x = ${c-b}.`),W2(`Then undo the × ${a}: ${c-b} ÷ ${a} = ${x}.`,`Maak dan de × ${a} ongedaan: ${c-b} ÷ ${a} = ${x}.`),`x = ${x}.`])}
+  const a=ri(2,6),b=ri(2,6),x=ri(2,12);return gq('like',`${a}x + ${b}x = ${(a+b)*x}`,'x',x,W2('Put the x terms together first.','Neem eerst de x-en samen.'),
+  [W2(`${a}x + ${b}x = ${a+b}x. Like terms go together.`,`${a}x + ${b}x = ${a+b}x. Gelijke termen mogen samen.`),W2(`So ${a+b}x = ${(a+b)*x}. Divide: ${(a+b)*x} ÷ ${a+b} = ${x}.`,`Dus ${a+b}x = ${(a+b)*x}. Delen: ${(a+b)*x} ÷ ${a+b} = ${x}.`),`x = ${x}.`])}
+function pyth(){if(Math.random()<.3){const n=ri(4,25);return gq('root',`√${n*n}`,'',n,W2('Which number times itself makes this?','Welk getal keer zichzelf geeft dit?'),[W2(`√${n*n} asks: what times itself is ${n*n}?`,`√${n*n} vraagt: wat keer zichzelf is ${n*n}?`),`${n} × ${n} = ${n*n}.`,`√${n*n} = ${n}.`])}
+  const [p,q,r]=rnd([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),k=r>13?1:ri(1,p===3?4:2),a=p*k,b=q*k,c=r*k;
+  if(coin())return gq('hyp',`a = ${a}, b = ${b}, a² + b² = c²`,'c',c,W2('A right triangle. Find the long side c.','Een rechthoekige driehoek. Zoek de lange zijde c.'),
+   [`a² + b² = ${a*a} + ${b*b} = ${c*c}.`,W2(`So c² = ${c*c}. c is the square root.`,`Dus c² = ${c*c}. c is de wortel.`),`√${c*c} = ${c}.`]);
+  return gq('leg',`c = ${c}, a = ${a}, a² + b² = c²`,'b',b,W2('A right triangle. Find the side b.','Een rechthoekige driehoek. Zoek zijde b.'),
+   [`b² = c² − a² = ${c*c} − ${a*a} = ${b*b}.`,W2('b is the square root.','b is de wortel.'),`√${b*b} = ${b}.`])}
+function linf(){const t=ri(0,2);
+  if(t===0){const m=rnd([-4,-3,-2,2,3,4,5]),b=ri(-9,9),k=ri(-5,6),y=m*k+b,bs=b<0?`− ${-b}`:`+ ${b}`;return gq('fx',`f(x) = ${sgn(m)}x ${bs}`,`f(${sgn(k)})`,y,W2('Put the number in place of x.','Vul het getal in voor x.'),
+   [W2(`Replace x with ${sgn(k)}: ${sgn(m)} × ${sgn(k)} ${bs}.`,`Vervang x door ${sgn(k)}: ${sgn(m)} × ${sgn(k)} ${bs}.`),`${sgn(m)} × ${sgn(k)} = ${sgn(m*k)}.`,`${sgn(m*k)} ${bs} = ${sgn(y)}.`])}
+  if(t===1){const m=rnd([-3,-2,-1,1,2,3,4]),x1=ri(-3,3),dx=ri(1,4),b=ri(-5,5),y1=m*x1+b,x2=x1+dx,y2=m*x2+b;return gq('slope',`(${sgn(x1)}, ${sgn(y1)}) ${W2('and','en')} (${sgn(x2)}, ${sgn(y2)})`,W2('slope','helling'),m,W2('Slope = change in y ÷ change in x.','Helling = verandering in y ÷ verandering in x.'),
+   [W2(`Change in y: ${sgn(y2)} − ${sgn(y1)} = ${sgn(y2-y1)}.`,`Verandering in y: ${sgn(y2)} − ${sgn(y1)} = ${sgn(y2-y1)}.`),W2(`Change in x: ${sgn(x2)} − ${sgn(x1)} = ${dx}.`,`Verandering in x: ${sgn(x2)} − ${sgn(x1)} = ${dx}.`),`${sgn(y2-y1)} ÷ ${dx} = ${sgn(m)}.`])}
+  const x=ri(2,15),y=ri(1,x-1);return gq('sys',`x + y = ${x+y}, x − y = ${x-y}`,'x',x,W2('Add the two equations so y disappears.','Tel de twee vergelijkingen op, dan valt y weg.'),
+   [W2(`Add them: (x + y) + (x − y) = ${x+y} + ${x-y}.`,`Optellen: (x + y) + (x − y) = ${x+y} + ${x-y}.`),`2x = ${2*x}.`,`x = ${2*x} ÷ 2 = ${x}.`])}
+function quad(){if(Math.random()<.4){const b=rnd([2,3,5,10]),m=ri(2,5),n=ri(2,5);return gq('pow',`${b}^${m} × ${b}^${n} = ${b}^?`,'',m+n,W2('Same base: add the powers.','Zelfde grondtal: tel de machten op.'),
+  [W2(`${b}^${m} means ${m} ${b}s multiplied. ${b}^${n} means ${n} more.`,`${b}^${m} betekent ${m} keer ${b}. ${b}^${n} is er nog ${n}.`),`${m} + ${n} = ${m+n}.`,`${b}^${m+n}.`])}
+  let r1=ri(1,9),r2=ri(1,9);while(r2===r1)r2=ri(1,9);const s=r1+r2,p=r1*r2,big=Math.max(r1,r2);return gq('quad',`x² − ${s}x + ${p} = 0`,W2('bigger x','grootste x'),big,W2('Find two numbers that multiply to the last number and add to the middle one.','Zoek twee getallen die vermenigvuldigd het laatste getal geven en opgeteld het middelste.'),
+   [W2(`Which two numbers multiply to ${p} and add to ${s}?`,`Welke twee getallen geven keer ${p} en plus ${s}?`),`${Math.min(r1,r2)} × ${big} = ${p}, ${Math.min(r1,r2)} + ${big} = ${s}.`,W2(`So (x − ${Math.min(r1,r2)})(x − ${big}) = 0. x = ${Math.min(r1,r2)} or x = ${big}.`,`Dus (x − ${Math.min(r1,r2)})(x − ${big}) = 0. x = ${Math.min(r1,r2)} of x = ${big}.`)])}
+function geo(){const t=ri(0,3);
+  if(t===0){const a=ri(25,90),b=ri(20,160-a),c=180-a-b;return gq('tri',`${W2('Triangle','Driehoek')}: ${a}° + ${b}° + ?°`,'',c,W2('The angles of a triangle add up to 180°.','De hoeken van een driehoek zijn samen 180°.'),[W2('All three angles make 180°.','Samen maken de drie hoeken 180°.'),`${a} + ${b} = ${a+b}.`,`180 − ${a+b} = ${c}.`])}
+  if(t===1){const a=ri(20,160);return gq('line',`${W2('Straight line','Rechte lijn')}: ${a}° + ?°`,'',180-a,W2('Angles on a straight line add up to 180°.','Hoeken op een rechte lijn zijn samen 180°.'),[W2('A straight line is 180°.','Een rechte lijn is 180°.'),`180 − ${a} = ${180-a}.`])}
+  if(t===2){const b=2*ri(2,15),h=ri(3,20);return gq('tarea',`${W2('Triangle','Driehoek')}: ${W2('base','basis')} ${b}, ${W2('height','hoogte')} ${h}`,W2('area','oppervlakte'),b*h/2,W2('Area of a triangle = base × height ÷ 2.','Oppervlakte driehoek = basis × hoogte ÷ 2.'),[`${b} × ${h} = ${b*h}.`,W2(`Half of that: ${b*h} ÷ 2 = ${b*h/2}.`,`De helft: ${b*h} ÷ 2 = ${b*h/2}.`)])}
+  const l=ri(2,12),w=ri(2,9),h=ri(2,Math.max(2,Math.min(9,Math.floor(999/(l*w)))));return gq('vol',`${W2('Box','Doos')}: ${l} × ${w} × ${h}`,W2('volume','inhoud'),l*w*h,W2('Volume = length × width × height.','Inhoud = lengte × breedte × hoogte.'),[`${l} × ${w} = ${l*w}.`,`${l*w} × ${h} = ${l*w*h}.`])}
+function logs(){const t=ri(0,3);
+  if(t===0){const [b,s]=rnd([[2,'₂'],[3,'₃'],[10,'₁₀']]),k=ri(1,b===2?9:b===3?6:3);return gq('log',`log${s} ${b**k}`,'',k,W2(`How many ${b}s multiply to make ${b**k}?`,`Hoeveel keer ${b} vermenigvuldig je voor ${b**k}?`),
+   [W2(`log${s} ${b**k} asks: ${b} to what power is ${b**k}?`,`log${s} ${b**k} vraagt: ${b} tot welke macht is ${b**k}?`),Array.from({length:k},()=>b).join(' × ')+` = ${b**k}.`,W2(`That is ${k} times, so the answer is ${k}.`,`Dat is ${k} keer, dus het antwoord is ${k}.`)])}
+  if(t===1){const b=rnd([2,3,4,5]),k=ri(2,b===2?8:4);return gq('expeq',`${b}^x = ${b**k}`,'x',k,W2('Count how many times the base is multiplied.','Tel hoe vaak het grondtal vermenigvuldigd wordt.'),[Array.from({length:k},()=>b).join(' × ')+` = ${b**k}.`,`x = ${k}.`])}
+  if(t===2){const a=ri(-10,20),d=rnd([-4,-3,3,4,5,6,7]),s=[0,1,2,3].map(i=>a+i*d);return gq('arith',`${s.map(sgn).join(', ')}, …`,W2('next','volgende'),a+4*d,W2('Find what is added each time.','Zoek wat er elke keer bij komt.'),[W2(`Each step: ${sgn(s[1])} − ${sgn(s[0])} = ${sgn(d)}.`,`Elke stap: ${sgn(s[1])} − ${sgn(s[0])} = ${sgn(d)}.`),`${sgn(s[3])} + ${sgn(d)} = ${sgn(a+4*d)}.`])}
+  const a=ri(1,5),r=rnd([2,3]),s=[0,1,2,3].map(i=>a*r**i);return gq('geom',`${s.join(', ')}, …`,W2('next','volgende'),a*r**4,W2('Find what each number is multiplied by.','Zoek waarmee elk getal vermenigvuldigd wordt.'),[W2(`Each step: ${s[1]} ÷ ${s[0]} = ${r}. Times ${r} each time.`,`Elke stap: ${s[1]} ÷ ${s[0]} = ${r}. Elke keer × ${r}.`),`${s[3]} × ${r} = ${a*r**4}.`])}
+function stats(){const t=ri(0,3);
+  if(t===0){const m=ri(4,30),d=[ri(-6,6),ri(-6,6),ri(-6,6),ri(-6,6)],v=[...d.map(x=>m+x),m-d.reduce((s,x)=>s+x,0)];if(v.some(x=>x<1))return stats();const sum=v.reduce((s,x)=>s+x,0);
+   return gq('mean',v.join(', '),W2('mean','gemiddelde'),m,W2('Add them all up, then share by how many there are.','Tel alles op en deel door hoeveel het er zijn.'),[`${v.join(' + ')} = ${sum}.`,W2(`There are 5 numbers: ${sum} ÷ 5 = ${m}.`,`Het zijn 5 getallen: ${sum} ÷ 5 = ${m}.`)])}
+  if(t===1){const n=rnd([5,7]),v=Array.from({length:n},()=>ri(1,60)),o=[...v].sort((a,b)=>a-b),md=o[(n-1)/2];return gq('median',v.join(', '),W2('median','mediaan'),md,W2('Put them in order and find the middle one.','Zet ze op volgorde en zoek de middelste.'),[W2(`In order: ${o.join(', ')}.`,`Op volgorde: ${o.join(', ')}.`),W2(`The middle one is number ${(n+1)/2}: ${md}.`,`De middelste is nummer ${(n+1)/2}: ${md}.`)])}
+  if(t===2){const v=Array.from({length:6},()=>ri(2,90)),hi=Math.max(...v),lo=Math.min(...v);return gq('range',v.join(', '),W2('range','spreidingsbreedte'),hi-lo,W2('Range = biggest − smallest.','Spreidingsbreedte = grootste − kleinste.'),[W2(`Biggest ${hi}, smallest ${lo}.`,`Grootste ${hi}, kleinste ${lo}.`),`${hi} − ${lo} = ${hi-lo}.`])}
+  const n=ri(4,7),k=ri(2,3),f=x=>x<=1?1:x*f(x-1),c=f(n)/(f(k)*f(n-k));return gq('choose',W2(`Choose ${k} from ${n} friends`,`Kies ${k} uit ${n} vrienden`),W2('ways','manieren'),c,W2('Order does not matter. Count the teams.','De volgorde maakt niet uit. Tel de teams.'),
+   [W2(`In order: ${Array.from({length:k},(_,i)=>n-i).join(' × ')} = ${f(n)/f(n-k)}.`,`Met volgorde: ${Array.from({length:k},(_,i)=>n-i).join(' × ')} = ${f(n)/f(n-k)}.`),W2(`Each team is counted ${f(k)} times, so divide by ${f(k)}.`,`Elk team telt ${f(k)} keer, dus deel door ${f(k)}.`),`${f(n)/f(n-k)} ÷ ${f(k)} = ${c}.`])}
 const LEVELS=[
  {ic:'+ −',choice:1,make:t=>{const c=ri(4,10),a=ri(1,c-1);return t&&coin()?uSub(c,ri(1,c-1),5,BEAD[c]||GOLD):uAdd(c,a,2,BEAD[a],BEAD[c-a])}},
  {ic:'+ −',choice:1,make:t=>{const c=ri(11,20),a=ri(3,c-3);return t&&coin()?uSub(c,ri(2,c-2),5,TEAL):uAdd(c,a,5,GOLD,TEAL)}},
@@ -2575,17 +2631,24 @@ const LEVELS=[
  {ic:'%',make:()=>coin()?sq(ri(3,15)):(p=>pct(p,p===25||p===75?4*ri(3,40):p===20?5*ri(3,40):10*ri(2,30)))(rnd([10,20,25,50,75]))},
  {ic:':',make:()=>coin()?ratio(ri(2,5),ri(1,4),ri(2,5)):fdiv(ri(2,5),rnd([2,3,4]))},
  {ic:'−3',neg:1,make:()=>{const a=ri(-12,12),b=ri(1,15),sub=coin();return negq(a,sub?b:(coin()?b:-b),sub)}},
- {ic:'x',neg:1,make:()=>expr()}];
+ {ic:'x',neg:1,make:()=>expr()},
+ {ic:'2x',make:()=>eq2()},
+ {ic:'a²',make:()=>pyth()},
+ {ic:'f(x)',neg:1,make:()=>linf()},
+ {ic:'x²',make:()=>quad()},
+ {ic:'△',make:()=>geo()},
+ {ic:'log',neg:1,make:()=>logs()},
+ {ic:'x̄',make:()=>stats()}];
 const START={little:4,big:18};
 const ML=()=>{const p=P();if(!p.math)p.math={max:START[S.mode]};
   let v=p.math.v||0;if(v<3)p.math.max=[0,1,2,3,4,5,6,7,7][Math.min(8,p.math.max||1)]||1;
   if(v<5){p.math.max=Math.max([0,1,2,3,4,5,6,7,9,10,11,12,14,15,18][Math.min(14,p.math.max||1)]||1,START[S.mode]);p.math.cur=p.math.max;p.math.v=5;save()}
   p.math.cur=Math.min(p.math.cur||p.math.max,p.math.max);return p.math};
-const lv=()=>LEVELS[ML().cur-1];
-const usesChoice=()=>!!lv().choice||X.phase==='ask'&&!X.q.stamp&&X.left<=20&&ML().cur<=2;
+const curL=()=>X.place?X.plv:ML().cur;const lv=()=>LEVELS[curL()-1];
+const usesChoice=()=>!!lv().choice||X.phase==='ask'&&!X.q.stamp&&X.left<=20&&curL()<=2;
 const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16,gg=n>>8&255,b=n&255;return (r*299+gg*587+b*114)/1000>150?'#12343a':'#fff'};
 
-const X={round:0,earned:0,q:null,phase:'idle',knocked:0,left:0,total:0,typed:'',last:'',counted:[],test:false,first:0,tried:false};
+const X={round:0,earned:0,q:null,phase:'idle',knocked:0,left:0,total:0,typed:'',last:'',counted:[],test:false,first:0,tried:false,place:false,plv:1,pl:null};
 const target=()=>X.phase==='add'?X.q.ans:X.left;
 const dp=()=>X.q&&X.q.dp||0;
 
@@ -2597,12 +2660,25 @@ function mathShelf(){
   const c=m.cur,pv=LEVELS[c-1].ic;
   $('mxworks').innerHTML=`<p class="mgrade">${esc(tt.grade(GRADE[c-1]))}</p><button class="work" data-w="practice"><div class="pv" style="font-size:44px">${pv}</div><b>${esc(tt.practice[0])}</b><span>${esc(tt.practice[1])}</span></button>`
    +`<button class="work test" data-w="test">${c<m.max?'<span class="dn">✓</span>':''}<div class="pv"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M12 2l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 15.5 6.7 18.4l1.2-6L3.4 8.3l6-.7z" fill="#ffd23f" stroke="#c99700" stroke-width="1.2"/></svg></div><b>${esc(tt.test)}</b><span>${esc(c<NLV?tt.testD(c+1):tt.testLast)}</span></button>`;
-  $('mxshbub').textContent=c<m.max?tt.revisit:tt.shelfbub(heroName());
+  if(m.wait===c){const t=$('mxworks').querySelector('.work.test span:last-child');if(t)t.textContent=tt.waitTest;const tb=$('mxworks').querySelector('.work.test');tb.classList.add('off');tb.dataset.w='wait'}
+  if(!m.placed)$('mxworks').querySelector('.mgrade').insertAdjacentHTML('afterend',`<button class="work place" data-w="place"><div class="pv"><svg width="54" height="54" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#0b8f6b" stroke-width="2.4"/><path d="M15 15l6 6" stroke="#0b8f6b" stroke-width="2.6" stroke-linecap="round"/></svg></div><b>${esc(tt.place[0])}</b><span>${esc(tt.place[1])}</span></button>`);
+  $('mxworks').insertAdjacentHTML('beforeend',`<div class="madult"><button class="chip" data-w="adult">${esc(tt.adult)}</button><div id="mxadult" class="hide"></div></div>`);
+  $('mxshbub').textContent=!m.placed?tt.placeBub(heroName()):c<m.max?tt.revisit:tt.shelfbub(heroName());
   show('mxshelf');
 }
-window.startMath=mathShelf;window.__mxAns=()=>target();
+window.startMath=mathShelf;window.__mxAns=()=>target();window.__mxPl=()=>X.place?X.plv:0;
 $('mxpath').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;ML().cur=+b.dataset.s;save();mathShelf()};
-$('mxworks').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;ac();X.test=b.dataset.w==='test';beginMath()};
+$('mxworks').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;ac();const w=b.dataset.w,m=ML();
+  if(w==='adult'||w==='aset')return;
+  if(w==='wait'||w==='test'&&m.wait===m.cur){const t=mt().waitBub;$('mxshbub').textContent=t;say(t);return}
+  X.place=w==='place';X.test=w==='test'||X.place;if(X.place){X.pl={lo:0,hi:NLV+1,n:0};X.plv=Math.min(m.max,NLV)}beginMath()};
+(()=>{let ht=null;const box=$('mxworks');
+  box.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-w="adult"]');if(!b)return;b.classList.add('hold');ht=setTimeout(()=>{ht=null;b.classList.remove('hold');const tt=mt(),m=ML(),pk=$('mxadult');if(!pk)return;
+    pk.innerHTML=`<label>${esc(tt.adultT)}<select id="mxadsel">${tt.levels.map((x,i)=>`<option value="${i+1}"${i+1===m.max?' selected':''}>${i+1}. ${esc(x)} (${esc(tt.grade(GRADE[i]))})</option>`).join('')}</select></label><button class="chip" data-w="aset">${esc(tt.adultSet)}</button>`;pk.classList.remove('hide')},2000)});
+  const stop=()=>{if(ht){clearTimeout(ht);ht=null;const b=box.querySelector('[data-w="adult"]');if(b){b.classList.remove('hold');$('mxshbub').textContent=mt().adultHold}}};
+  box.addEventListener('pointerup',stop);box.addEventListener('pointerleave',stop,true);box.addEventListener('pointercancel',stop);
+  box.addEventListener('click',e=>{if(!e.target.closest('[data-w="aset"]'))return;const v=+$('mxadsel').value,m=ML();m.max=m.cur=v;m.placed=1;delete m.wait;save();mathShelf()});
+})();
 $('mxshquit').onclick=()=>home();
 function beginMath(){X.round=0;X.earned=0;X.first=0;show('math');if(!window.Matter&&!X.test){bub(mt().nophys);return}newRound()}
 $('mxquit').onclick=()=>{X.phase='idle';closeHelp();mathShelf()};
@@ -2621,7 +2697,7 @@ function eqQ(show){const q=X.q,ans=show?(q.fden?FR(q.ans,q.fden,'#1fae6b'):chip(
   else{const g=q.groups,ca=q.op==='+'&&!q.stamp?g[0].items[0].c:null,cb=q.op==='+'&&!q.stamp?g[1].items[0].c:q.op==='×'&&!q.stamp?BEAD[q.b]:null;h=`${chip(fv(q.a),ca)}<span>${OPS[q.op]}</span>${chip(fv(q.b),cb)}`}
   $('mxeq').innerHTML=`${h}<span>=</span>${ans}`}
 function eqSub(ans){$('mxeq').innerHTML=`${chip(fv(X.total))}<span>−</span>${chip(fv(X.knocked),'#ff5a5f',1)}<span>=</span>${ans==null?gapH():chip(fv(ans),'#1fae6b',1)}`}
-const rounds=()=>X.test?TESTN:5;
+const rounds=()=>X.place?3:X.test?TESTN:5;
 function progress(){$('mxprog').style.width=(X.round/rounds()*100)+'%';$('mxrs').textContent=X.earned}
 const spokenQ=q=>{if(q.speak)return q.speak;const s=mt().say[q.op];return q.op==='of'?s(`${q.num} ${L()==='nl'?'van de':'out of'} ${q.den}`,q.b):s(fv(q.a),fv(q.b))};
 
@@ -2629,7 +2705,7 @@ function newRound(){
   let q,k=0;do{q=lv().make(X.test);k++}while(q.op+q.a+q.b===X.last&&k<20);X.last=q.op+q.a+q.b;
   X.q=q;X.knocked=0;X.left=X.total=sumV(q.tower);X.typed='';X.phase='add';X.tried=false;X.miss=0;X.clean=true;clearTimeout(X.lockT);countHi=null;closeHelp();
   progress();eqQ(false);answerUI();
-  const tt=mt(),ask=q.ask||(q.op==='÷'?tt.ask['÷'](fv(q.b)):tt.ask[q.op]);bub(X.round===0&&X.test?tt.testGo+' '+ask:ask);mood('idle');
+  const tt=mt(),ask=q.ask||(q.op==='÷'?tt.ask['÷'](fv(q.b)):tt.ask[q.op]);bub(X.round===0&&X.test?(X.place?(X.pl.n?tt.placeNext:tt.placeGo):tt.testGo)+' '+ask:ask);mood('idle');
   layout();buildWorld();layPile();
   setTimeout(()=>{if(X.phase==='add')say(spokenQ(q))},350);
 }
@@ -2797,7 +2873,7 @@ function right(){
   if(X.phase==='add'){
     eqQ(true);say(q.html?`${q.speak}. ${q.fden?W2(`${q.ans} out of ${q.fden}`,`${q.ans} van de ${q.fden}`):sgn(q.ans).replace('−',W2('minus ','min '))}`:q.op==='of'?tt.sayAns.of(`${q.num} ${L()==='nl'?'van de':'out of'} ${q.den}`,q.b,q.ans):tt.sayAns[q.op](fv(q.a),fv(q.b),fv(q.ans)));
     if(X.test){X.phase='done';countHi=null;if(!X.tried)X.first++;bub(rnd(tt.praise),'happy');nextBtn(X.round+1>=rounds()?tt.finish:tt.nextQ);return}
-    if(!window.Matter){X.phase='done';P().stars=(+P().stars||0)+1;save();X.earned++;progress();bub(rnd(tt.praise),'happy');nextBtn(X.round+1>=rounds()?tt.finish:tt.nextQ);return}
+    if(!window.Matter){X.phase='done';if(X.clean&&X.miss<=1){P().stars=(+P().stars||0)+1;save();X.earned++}progress();bub(rnd(tt.praise),'happy');nextBtn(X.round+1>=rounds()?tt.finish:tt.nextQ);return}
     setTimeout(buildTower,600);return}
   X.phase='done';countHi=null;const earned=X.clean&&X.miss<=1;if(earned){P().stars=(+P().stars||0)+1;save();X.earned++}eqSub(X.left);progress();
   bub(earned?rnd(tt.praise):tt.noStar,'happy');say(tt.sayAns['-'](fv(X.total),fv(X.knocked),fv(X.left)));
@@ -2895,10 +2971,19 @@ function closeHelp(){HB=null;const b=$('mxhelpbox');if(b){b.classList.add('hide'
 $('mxhelpbox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!HB)return;if(b.id==='hbk'&&HB.i>0)HB.i--;else if(b.id==='hnx')HB.i++;else if(b.id==='hgo'){closeHelp();return}drawHelp()});
 
 function mathEnd(){
-  const tt=mt(),m=ML();let h=tt.fin,p=tt.endp(X.earned,bal()),n=X.earned;
+  const tt=mt(),m=ML();let h=tt.fin,p=tt.endp(X.earned,bal()),n=X.earned;$('mxagain').classList.remove('hide');
+  if(X.place){const P_=X.pl,pv=X.plv,ok=X.first>=2;if(ok)P_.lo=Math.max(P_.lo,pv);else P_.hi=Math.min(P_.hi,pv);P_.n++;
+    let nx;if(P_.hi-P_.lo>1&&P_.n<5){nx=P_.hi>NLV?Math.min(NLV,pv+3):P_.lo<1?Math.max(1,pv-3):Math.floor((P_.lo+P_.hi)/2);if(nx<=P_.lo||nx>=P_.hi)nx=null}
+    if(nx){X.plv=nx;beginMath();return}
+    const lvl=Math.max(1,Math.min(NLV,P_.lo+1));m.max=m.cur=lvl;m.placed=1;delete m.wait;save();X.place=false;
+    h=tt.placeDone(lvl);p=tt.placeDoneP(tt.level(lvl,tt.levels[lvl-1]));n=0;$('mxagain').classList.add('hide');
+    $('mxendt').textContent=h;$('mxendstars').innerHTML='';$('mxendp').textContent=p;$('mxhome').textContent=tt.home;$('mxworld').textContent=tt.toworld;show('mxend');mood('happy',3000);say(h+' '+p);return}
   if(X.test){const ok=X.first>=PASSN;
-    if(ok){const was=m.max;if(m.cur>=m.max&&m.max<NLV){m.max=m.cur+1;m.cur=m.max}P().stars=(+P().stars||0)+3;n=3;save();h=was<NLV&&m.max>was?tt.pass(m.max):tt.passLast;p=tt.passp}
-    else{h=tt.notyet;p=tt.notyetp;n=0}}
+    {const p_=P();p_.trials=(p_.trials||[]).concat({k:'math',s:m.cur,sc:X.first,n:TESTN,pass:ok,d:Date.now()}).slice(-40)}
+    if(ok){const was=m.max;delete m.wait;if(m.cur>=m.max&&m.max<NLV){m.max=m.cur+1;m.cur=m.max}
+      if(m.max>was||was===NLV&&m.cur===NLV&&!m.done){if(was===NLV)m.done=1;P().stars=(+P().stars||0)+3;n=3;h=m.max>was?tt.pass(m.max):tt.passLast;p=tt.passp}else{n=0;h=tt.passOld;p=tt.notyetp}save()}
+    else{m.wait=m.cur;save();h=tt.notyet;p=tt.notyetp;n=0}}
+  else if(m.wait===m.cur){delete m.wait;save()}
   $('mxendt').textContent=h;
   $('mxendstars').innerHTML=Array.from({length:n},()=>`<svg width="36" height="36"><use href="#star"/></svg>`).join('');
   $('mxendp').textContent=p;$('mxagain').textContent=tt.again;$('mxhome').textContent=tt.home;$('mxworld').textContent=tt.toworld;
