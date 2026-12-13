@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Rees Poof">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffd84d">
-<meta name="claude:search" content="A touch-friendly reading game for children with two levels, in English or Dutch. Little readers match pictures to words, fill in missing letters and find sight words; big readers read short stories and learn new vocabulary. Stars earned buy animals, characters, dragons, buildings and decorations that children drag around to build their own world. A sleepy white and grey cat called Rees Poof guides them. Montessori-inspired: children choose their own work and correct themselves.">
+<meta name="claude:search" content="A touch-friendly reading game for children with two levels, in English or Dutch. Little readers match pictures to words, fill in missing letters and find sight words; big readers read short stories and learn new vocabulary. Stars earned buy animals, characters, dragons, buildings and decorations for a 3D island world where creatures walk around and children explore with the cat, find treasure chests and build. A sleepy white and grey cat called Rees Poof guides them. Montessori-inspired: children choose their own work and correct themselves.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -129,6 +129,20 @@ h1,h2,h3,.f{font-family:Fredoka,"Trebuchet MS",sans-serif;line-height:1.05;margi
 .ware .buy:disabled{background:var(--soft);color:var(--ink);opacity:.8;font-size:15px}
 .ware .own{position:absolute;right:8px;top:8px;background:var(--ok);color:#fff;border-radius:12px;padding:0 8px;font:700 14px Fredoka,sans-serif}
 .toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--deep);color:var(--deepink);border-radius:22px;padding:12px 22px;font:600 22px Fredoka,sans-serif;z-index:2000;box-shadow:0 6px 0 rgba(0,0,0,.2);text-align:center;max-width:90vw}
+.w3{position:relative;flex:1;min-height:min(64vh,700px);border-radius:26px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.18);background:#8fd3ff;user-select:none;-webkit-user-select:none}
+.w3c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lbl3{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#12343a;border-radius:16px;padding:6px 14px;font:700 22px Andika,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.selbar{position:absolute;left:10px;right:10px;bottom:10px;background:var(--panel);border-radius:20px;padding:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.selbar b{font:600 20px Fredoka,sans-serif;flex:1 1 100%;text-align:center}
+.selbar .btn{flex:1;min-height:48px;font-size:18px}
+.chestbox{position:absolute;inset:0;background:rgba(18,52,58,.45);display:grid;place-items:center;padding:16px}
+.cin{background:var(--panel);border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;width:min(360px,100%);box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.wtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;background:var(--panel);border-radius:24px;padding:4px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.seg button{min-height:44px;padding:4px 18px;border-radius:20px;font:600 18px Fredoka,sans-serif}
+.seg button[aria-pressed=true]{background:var(--deep);color:var(--deepink)}
+.w3tip{margin:0;font:600 16px Fredoka,sans-serif;text-align:center}
+.things button.on{outline:4px solid var(--acc)}
 @media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr);text-align:center}.hero svg{max-height:24vh}.drawer b{display:none}}
 #shelf{flex:1;display:flex;flex-direction:column;gap:12px}
 #shelf h2{font-size:clamp(22px,5vw,30px);color:var(--deep);flex:1}
@@ -230,6 +244,7 @@ button.tile.wig{animation:shake .35s}
       <span class="st"><svg width="26" height="26"><use href="#star"/></svg><span id="wbal">0</span></span>
       <button class="btn b1" id="openshop" style="min-height:48px"></button>
     </div>
+    <div class="w3 hide" id="w3"><div id="w3labels"></div><div class="selbar hide" id="selbar"></div><div class="chestbox hide" id="chestbox"></div></div>
     <div class="scene" id="scene">
       <svg class="bg" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -247,7 +262,16 @@ button.tile.wig{animation:shake .35s}
       <p class="tip" id="wtip"></p>
       <div class="bin hide" id="bin"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 7h14l-1.5 13h-11zM9 7V4h6v3M3 7h18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg><span id="bint"></span></div>
     </div>
-    <div class="drawer"><b id="thingst"></b><div class="things" id="things"></div></div>
+    <div class="wtools hide" id="wtools">
+      <div class="seg"><button id="m-ex" aria-pressed="true"></button><button id="m-bu" aria-pressed="false"></button></div>
+      <span style="flex:1"></span>
+      <button class="icon" id="rotl" aria-label="Turn left"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="icon" id="rotr" aria-label="Turn right"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="icon" id="zin" aria-label="Zoom in"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+      <button class="icon" id="zout" aria-label="Zoom out"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+    </div>
+    <p class="w3tip hide" id="w3tip"></p>
+    <div class="drawer" id="wdrawer"><b id="thingst"></b><div class="things" id="things"></div></div>
   </section>
 </div>
 
@@ -260,6 +284,7 @@ button.tile.wig{animation:shake .35s}
 </div>
 <div class="toast hide" id="toast"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 /* ---------- words on screen ---------- */
@@ -272,7 +297,10 @@ const T={
   ask:{build:'Build the word for the picture.',pic:'Which word goes with the picture?',miss:'Which letter is missing?',sent:'Which word fits?',hear:'Listen, then tap the word you hear.',vfill:'Which word fits best?',vmean:'What does this word mean?'},
   wtitle:{little:"Little reader's world",big:"Big reader's world"},shop:'Shop',done:'Done',things:'My things',none:'Buy things in the shop, then tap them here to put them back.',
   tip:'Drag things around. Tap one to hear its name.',bin:'Put away',need:n=>`${n} more stars`,got:n=>`You got: ${n}!`,
-  cats:{animals:'Animals',people:'Characters',dragons:'Dragons',build:'Buildings',deco:'Decorations'}},
+  cats:{animals:'Animals',people:'Characters',dragons:'Dragons',build:'Buildings',deco:'Decorations'},
+  explore:'Explore',buildm:'Build',tipE:'Tap the ground to walk with Rees Poof. Tap animals and signs to hear their names. Find the treasure chests!',tipB:'Pick a thing below, then tap the ground to put it there. Tap a thing in your world to move it.',
+  placeHint:'Now tap the ground to put it there.',moveHint:'Tap the ground where it should go.',move:'Move',cancel:'Cancel',chest:'You found a treasure chest!',
+  places:{forest:'forest',lake:'lake',hill:'hill',village:'village'}},
  nl:{read:'Lezen',world:'Mijn wereld',little:'Kleine lezer',big:'Grote lezer',dlittle:'Plaatjes, klanken en eerste woordjes. 5 tot 7 jaar.',dbig:'Korte verhalen, vragen en nieuwe woorden. 9 tot 11 jaar.',lang:'Taal',ready:'',
   hear:'Luister naar het woord',next:'Volgende',see:'Klaar',again:'Nog een keer',choose:'Ander werkje kiezen',toworld:'Naar mijn wereld',
   fin:w=>`Je bent klaar met ${w}.`,endp:(n,b)=>`Je hebt ${n} sterren verdiend. Je hebt ${b} sterren om uit te geven.`,
@@ -281,7 +309,10 @@ const T={
   ask:{build:'Leg het woord bij het plaatje.',pic:'Welk woord hoort bij het plaatje?',miss:'Welke letter mist er?',sent:'Welk woord past?',hear:'Luister, en tik dan op het woord dat je hoort.',vfill:'Welk woord past het best?',vmean:'Wat betekent dit woord?'},
   wtitle:{little:'Wereld van de kleine lezer',big:'Wereld van de grote lezer'},shop:'Winkel',done:'Klaar',things:'Mijn spullen',none:'Koop spullen in de winkel. Opgeruimde spullen staan hier.',
   tip:'Sleep dingen rond. Tik erop om de naam te horen.',bin:'Opruimen',need:n=>`nog ${n} sterren`,got:n=>`Je hebt nu: ${n}!`,
-  cats:{animals:'Dieren',people:'Figuren',dragons:'Draken',build:'Gebouwen',deco:'Versiering'}}
+  cats:{animals:'Dieren',people:'Figuren',dragons:'Draken',build:'Gebouwen',deco:'Versiering'},
+  explore:'Ontdekken',buildm:'Bouwen',tipE:'Tik op de grond om met Rees Poof te lopen. Tik op dieren en bordjes om de naam te horen. Zoek de schatkisten!',tipB:'Kies iets hieronder en tik dan op de grond om het neer te zetten. Tik op iets in je wereld om het te verplaatsen.',
+  placeHint:'Tik nu op de grond om het neer te zetten.',moveHint:'Tik op de grond waar het heen moet.',move:'Verplaatsen',cancel:'Annuleren',chest:'Je hebt een schatkist gevonden!',
+  places:{forest:'bos',lake:'meer',hill:'heuvel',village:'dorp'}}
 };
 
 /* ---------- collectibles: id, picture, English, Dutch, cost, category, size, colour filter ---------- */
@@ -474,7 +505,7 @@ function tileTap(btn){
 }
 function next(){S.i++;if(S.i>=S.qs.length)end();else render()}
 function end(){
-  const tt=t(),n=S.rs,p=P();p.done=p.done||{};const k=L()+':'+S.work;p.done[k]=(p.done[k]||0)+1;save();
+  const tt=t(),n=S.rs,p=P();p.done=p.done||{};const k=L()+':'+S.work;p.done[k]=(p.done[k]||0)+1;p.chests=Math.min(3,(p.chests==null?2:p.chests)+1);save();
   $('endt').textContent=tt.fin(S.workName||'');
   $('endstars').innerHTML=Array.from({length:n},()=>`<svg width="36" height="36"><use href="#star"/></svg>`).join('');
   $('endp').textContent=tt.endp(n,bal());
@@ -491,7 +522,13 @@ function world(){
   if(!p.init){p.init=true;for(const [id,x,y] of [['tree',.18,.62],['tulip',.32,.8],['tulip',.72,.86]]){p.owned[id]=(p.owned[id]||0)+1;p.placed.push({id,x,y})}save()}
   $('wtitle').textContent=tt.wtitle[S.mode];$('openshop').textContent=tt.shop;$('wtip').textContent=tt.tip;$('bint').textContent=tt.bin;$('thingst').textContent=tt.things;
   show('world');drawWorld();
+  const three=W3.open();
+  $('w3').classList.toggle('hide',!three);$('scene').classList.toggle('hide',three);$('wtools').classList.toggle('hide',!three);$('w3tip').classList.toggle('hide',!three);
+  $('m-ex').textContent=tt.explore;$('m-bu').textContent=tt.buildm;
+  if(!three)$('wdrawer').classList.remove('hide');
 }
+$('m-ex').onclick=()=>W3.setMode('explore');$('m-bu').onclick=()=>W3.setMode('build');
+$('rotl').onclick=()=>W3.rot(-1);$('rotr').onclick=()=>W3.rot(1);$('zin').onclick=()=>W3.zoom(1.25);$('zout').onclick=()=>W3.zoom(.8);
 function itemHTML(x,i){
   const it=BYID[x.id];
   const size=`calc(var(--u) * ${it.sz} * ${(.55+x.y*.6).toFixed(3)})`;
@@ -508,7 +545,7 @@ function drawWorld(){
 function setU(){const r=scene.getBoundingClientRect();scene.style.setProperty('--u',Math.max(40,Math.min(r.width*1.15,r.height)/6.5)+'px')}
 const ro=new ResizeObserver(setU);ro.observe(scene);
 function place(id){P().placed.push({id,x:.15+Math.random()*.7,y:.55+Math.random()*.35});save()}
-$('things').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;place(b.dataset.id);say(name(BYID[b.dataset.id]));drawWorld()});
+$('things').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;if(W3.on){W3.select(b.dataset.id);return}place(b.dataset.id);say(name(BYID[b.dataset.id]));drawWorld()});
 
 let drag=null;
 function overBin(e){const r=$('bin').getBoundingClientRect();return e.clientX>=r.left-10&&e.clientX<=r.right+10&&e.clientY>=r.top-10&&e.clientY<=r.bottom+10}
@@ -547,7 +584,7 @@ function tapItem(el,x){
   scene.appendChild(l);setTimeout(()=>l.remove(),1800);
   say(name(it));
 }
-$('wquit').onclick=home;
+$('wquit').onclick=()=>{W3.close();home()};
 
 /* ---------- shop ---------- */
 function openShop(){$('shop').classList.remove('hide');drawShop()}
@@ -570,8 +607,328 @@ $('grid').addEventListener('click',e=>{
   toast(t().got(name(it)));say(name(it));drawShop();
 });
 $('openshop').onclick=openShop;
-$('closeshop').onclick=()=>{$('shop').classList.add('hide');drawWorld()};
+$('closeshop').onclick=()=>{$('shop').classList.add('hide');drawWorld();W3.refresh()};
 let tt0;function toast(x){const el=$('toast');el.textContent=x;el.classList.remove('hide');clearTimeout(tt0);tt0=setTimeout(()=>el.classList.add('hide'),1800)}
+
+/* ---------- 3D world ---------- */
+const W3=(()=>{
+  const N=24,H=N/2;
+  const LAKE={x:5,z:-5,r:3.2},HILL={x:6,z:6,r:2.6};
+  const SIGNS=[['forest',-4.5,-3.2],['lake',1.4,-3.4],['hill',3.2,4.4],['village',-1.6,1.6]];
+  const FOREST=[[-9,-9],[-7.5,-10],[-10,-6.5],[-8,-7],[-6,-8.5],[-9.5,-4],[-6.5,-5.5],[-4.8,-9.8],[-10.2,-10.2],[-7.4,-3.6],[-3.6,-7.2],[-5.2,-6.8]];
+  const FLY=new Set(['dragon','reddragon','bluedragon','pinkdragon','golddragon','babydragon','fairy','ghost','balloon','kite','star']);
+  const MOVE=new Set(['animals','people','dragons']),MOVEDECO=new Set(['car','train','boat','balloon','kite']);
+  let ok=null,R,sc,cam,el,user,raf=0,clock,ray,ground,movers=[],picks=[],obst=[],rees,reesT=null,chests=[],mode='explore',sel=null,moving=null,ang=Math.PI/4,zoom=1,tgt,spin=[],texC={};
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+  const mat=c=>new THREE.MeshLambertMaterial({color:c,flatShading:true});
+  function mesh(g,c,x,y,z,parent){const m=new THREE.Mesh(g,typeof c==='number'?mat(c):c);m.position.set(x||0,y||0,z||0);m.castShadow=true;m.receiveShadow=true;if(parent)parent.add(m);return m}
+  const box=(w,h,d,c,x,y,z,p)=>mesh(new THREE.BoxGeometry(w,h,d),c,x,y,z,p);
+  const cyl=(r1,r2,h,s,c,x,y,z,p)=>mesh(new THREE.CylinderGeometry(r1,r2,h,s),c,x,y,z,p);
+  const cone=(r,h,s,c,x,y,z,p)=>mesh(new THREE.ConeGeometry(r,h,s),c,x,y,z,p);
+  const ball=(r,c,x,y,z,p,d)=>mesh(new THREE.IcosahedronGeometry(r,d||0),c,x,y,z,p);
+
+  /* colour filters, done on pixels so they work on every browser */
+  function mult(m,n){const o=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)o[i*3+j]=m[i*3]*n[j]+m[i*3+1]*n[3+j]+m[i*3+2]*n[6+j];return o}
+  function fmat(f){
+    let M=[1,0,0,0,1,0,0,0,1];
+    for(const [,fn,v] of f.matchAll(/([a-z-]+)\(([-\d.]+)(?:deg)?\)/g)){
+      const a=+v;let m;
+      if(fn==='hue-rotate'){const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r);m=[.213+c*.787-s*.213,.715-c*.715-s*.715,.072-c*.072+s*.928,.213-c*.213+s*.143,.715+c*.285+s*.14,.072-c*.072-s*.283,.213-c*.213-s*.787,.715-c*.715+s*.715,.072+c*.928+s*.072]}
+      else if(fn==='saturate')m=[.213+.787*a,.715-.715*a,.072-.072*a,.213-.213*a,.715+.285*a,.072-.072*a,.213-.213*a,.715-.715*a,.072+.928*a];
+      else if(fn==='sepia')m=[.393,.769,.189,.349,.686,.168,.272,.534,.131];
+      else if(fn==='brightness')m=[a,0,0,0,a,0,0,0,a];
+      if(m)M=mult(m,M);
+    }
+    return M;
+  }
+  function emojiTex(e,f){
+    const k=e+'|'+f;if(texC[k])return texC[k];
+    const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+    x.font='100px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='alphabetic';
+    x.fillText(e,64,108);
+    if(f){const d=x.getImageData(0,0,128,128),p=d.data,M=fmat(f);
+      for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const r=p[i],g=p[i+1],b=p[i+2];
+        p[i]=M[0]*r+M[1]*g+M[2]*b;p[i+1]=M[3]*r+M[4]*g+M[5]*b;p[i+2]=M[6]*r+M[7]*g+M[8]*b}
+      x.putImageData(d,0,0)}
+    const t=new THREE.CanvasTexture(c);t.anisotropy=2;return texC[k]=t;
+  }
+  function textTex(s){
+    const c=document.createElement('canvas');c.width=256;c.height=96;const x=c.getContext('2d');
+    x.fillStyle='#fff8e1';x.strokeStyle='#7a4a2b';x.lineWidth=10;
+    x.beginPath();x.rect(6,6,244,84);x.fill();x.stroke();
+    x.fillStyle='#12343a';x.font='700 58px Andika, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s,128,52);
+    return new THREE.CanvasTexture(c);
+  }
+  function sprite(tex,size){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.1}));s.center.set(.5,0);s.scale.set(size,size,1);return s}
+  function blob(r,p){const m=new THREE.Mesh(new THREE.CircleGeometry(r,16),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.18,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.02;p.add(m);return m}
+
+  /* 3D models for buildings and decorations */
+  function model(id){
+    const g=new THREE.Group();let r=.45;
+    const tree=(c,s)=>{cyl(.1*s,.14*s,.6*s,6,0x8a5a32,0,.3*s,0,g);ball(.55*s,c,0,.95*s,0,g)};
+    const pine=s=>{cyl(.1,.12,.4,6,0x8a5a32,0,.2,0,g);cone(.6*s,.8*s,7,0x2f8f4e,0,.7*s,0,g);cone(.45*s,.7*s,7,0x37a35a,0,1.1*s,0,g);cone(.3*s,.55*s,7,0x41b765,0,1.45*s,0,g)};
+    switch(id){
+      case 'tree':tree(0x5cb85c,1);break;
+      case 'blossom':tree(0xffb3cf,1);break;
+      case 'pine':pine(1);break;
+      case 'xmas':pine(1.1);[[.3,.7,.2,0xff3b3b],[-.25,.9,.25,0xffd23f],[.15,1.2,-.2,0x3b8bff],[-.2,.6,-.3,0xff5af0]].forEach(([x,y,z,c])=>ball(.08,c,x,y,z,g,1));cone(.12,.2,5,0xffd23f,0,1.85,0,g);break;
+      case 'tulip':case 'sunflower':{const c=id==='tulip'?0xff4f7b:0xffc81e;[[0,0],[.22,.15],[-.2,.12]].forEach(([x,z],i)=>{const h=.35+i*.07;cyl(.02,.02,h,4,0x3c9a3c,x,h/2,z,g);id==='tulip'?cone(.08,.16,6,c,x,h+.04,z,g).rotation.x=Math.PI:(cyl(.12,.12,.04,8,c,x,h+.06,z,g).rotation.x=Math.PI/2.5)});r=.3;break}
+      case 'mushroom':cyl(.09,.11,.25,7,0xfff3e0,0,.12,0,g);{const m=mesh(new THREE.SphereGeometry(.22,8,5,0,Math.PI*2,0,Math.PI/2),0xe53935,0,.24,0,g)}r=.25;break;
+      case 'stone':{const m=mesh(new THREE.DodecahedronGeometry(.32),0x9aa0a6,0,.18,0,g);m.scale.set(1.2,.7,1)}r=.35;break;
+      case 'fountain':cyl(.75,.8,.3,12,0xb9c2c9,0,.15,0,g);cyl(.65,.65,.06,12,0x58c8ff,0,.3,0,g);cyl(.1,.12,.6,8,0xb9c2c9,0,.5,0,g);cyl(.3,.15,.12,10,0xb9c2c9,0,.82,0,g);{const w=ball(.12,new THREE.MeshLambertMaterial({color:0x9be3ff,transparent:true,opacity:.85}),0,.95,0,g,1);spin.push({o:w,k:'pulse'})}r=.8;break;
+      case 'rainbow':[0xff3b3b,0xff9f1c,0xffd23f,0x4caf50,0x3b8bff,0x8e5cff].forEach((c,i)=>{const m=mesh(new THREE.TorusGeometry(1.3-i*.1,.05,5,24,Math.PI),c,0,0,0,g);m.castShadow=false});r=.3;break;
+      case 'snowman':ball(.35,0xffffff,0,.33,0,g,1);ball(.25,0xffffff,0,.82,0,g,1);ball(.18,0xffffff,0,1.17,0,g,1);cone(.04,.18,5,0xff8c1a,0,1.17,.2,g).rotation.x=Math.PI/2;cyl(.13,.13,.2,8,0x222222,0,1.38,0,g);cyl(.2,.2,.03,8,0x222222,0,1.29,0,g);r=.4;break;
+      case 'tent':cone(.75,1,4,0xff8a3d,0,.5,0,g).rotation.y=Math.PI/4;box(.25,.45,.05,0x7a3b12,0,.22,.4,g);r=.7;break;
+      case 'hut':cyl(.55,.6,.6,9,0xa0703c,0,.3,0,g);cone(.8,.7,9,0xe6c35c,0,.95,0,g);box(.22,.38,.05,0x5a3416,0,.2,.56,g);r=.7;break;
+      case 'house':case 'cottage':{const w=id==='house'?0xfff1d6:0xffd1dc,rf=id==='house'?0xd9483b:0x3b7dd8;
+        box(1.2,.9,1,w,0,.45,0,g);const roof=cone(.95,.7,4,rf,0,1.25,0,g);roof.rotation.y=Math.PI/4;roof.scale.set(1.05,1,.9);
+        box(.24,.45,.04,0x7a4a2b,0,.23,.51,g);box(.22,.2,.04,0x8fd3ff,-.35,.55,.51,g);box(.22,.2,.04,0x8fd3ff,.35,.55,.51,g);
+        if(id==='cottage'){box(.18,.4,.18,0x8a5a32,.35,1.35,-.2,g);[-0.75,-0.45,0.45,0.75].forEach(x=>box(.06,.3,.06,0xffffff,x,.15,.85,g));box(1.6,.05,.04,0xffffff,0,.22,.85,g)}
+        r=.85;break}
+      case 'shop':box(1.4,1,1.1,0xfff6e5,0,.5,0,g);box(1.5,.1,1.2,0x5d4037,0,1.05,0,g);for(let i=0;i<6;i++)box(.25,.08,.4,i%2?0xffffff:0xff5a5f,-.62+i*.25,.82,.7,g).rotation.x=.35;box(.9,.4,.04,0x8fd3ff,0,.42,.56,g);box(.8,.2,.04,0x0b5d66,0,1.2,.5,g);r=.9;break;
+      case 'school':box(2,1.2,1.2,0xe07a4f,0,.6,0,g);{const rf=cone(1.45,.6,4,0x8d3b2b,0,1.5,0,g);rf.rotation.y=Math.PI/4;rf.scale.set(1,1,.6)}box(.4,.6,.4,0xe07a4f,0,1.9,0,g);cone(.35,.4,4,0x8d3b2b,0,2.4,0,g).rotation.y=Math.PI/4;
+        cyl(.16,.16,.03,12,0xffffff,0,1.05,.61,g).rotation.x=Math.PI/2;for(let i=-2;i<=2;i++)if(i)box(.25,.3,.04,0x8fd3ff,i*.38,.7,.61,g);box(.3,.5,.04,0x5a3416,0,.25,.61,g);r=1.2;break;
+      case 'church':box(1,1,1.6,0xf3efe6,0,.5,-.1,g);{const rf=cone(.85,.6,4,0x6d4c41,0,1.3,-.1,g);rf.rotation.y=Math.PI/4;rf.scale.set(.9,1,1.4)}box(.5,1.8,.5,0xf3efe6,0,.9,.75,g);cone(.38,1,4,0x6d4c41,0,2.3,.75,g).rotation.y=Math.PI/4;box(.24,.4,.04,0x5a3416,0,.2,1.01,g);cyl(.1,.1,.03,10,0xffd23f,0,1.4,1.01,g).rotation.x=Math.PI/2;r=1.1;break;
+      case 'hospital':box(1.6,1.3,1.2,0xffffff,0,.65,0,g);box(.5,.14,.04,0xe53935,0,1,.61,g);box(.14,.5,.04,0xe53935,0,1,.61,g);box(.5,.45,.04,0x8fd3ff,0,.25,.61,g);box(1.7,.1,1.3,0xb0bec5,0,1.35,0,g);r=1.1;break;
+      case 'circus':{const c=cyl(.95,.95,.7,12,0xff5a5f,0,.35,0,g);for(let i=0;i<12;i+=2){const s=box(.08,.7,.08,0xffffff,Math.cos(i/12*Math.PI*2)*.95,.35,Math.sin(i/12*Math.PI*2)*.95,g)}cone(1.1,.9,12,0xfff3e0,0,1.15,0,g);cyl(.02,.02,.4,4,0x555555,0,1.75,0,g);box(.25,.15,.02,0xffd23f,.13,1.85,0,g);r=1.1;break}
+      case 'tower':cyl(.2,.6,2.6,4,0x9e6b4a,0,1.3,0,g).rotation.y=Math.PI/4;box(.7,.08,.7,0x6d4c41,0,1.1,0,g);box(.5,.08,.5,0x6d4c41,0,2,0,g);cone(.18,.5,4,0x6d4c41,0,2.85,0,g);r=.7;break;
+      case 'wheel':{box(.1,1.6,.1,0x90a4ae,-.3,.8,.25,g).rotation.z=-.2;box(.1,1.6,.1,0x90a4ae,.3,.8,.25,g).rotation.z=.2;box(.1,1.6,.1,0x90a4ae,-.3,.8,-.25,g).rotation.z=-.2;box(.1,1.6,.1,0x90a4ae,.3,.8,-.25,g).rotation.z=.2;
+        const w=new THREE.Group();w.position.set(0,1.55,0);g.add(w);mesh(new THREE.TorusGeometry(1.1,.05,5,24),0xff5a5f,0,0,0,w);
+        const cols=[0xffd23f,0x3b8bff,0x4caf50,0xff8a3d,0x8e5cff,0xff4f7b,0x00bcd4,0xffffff];
+        for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const sp=box(.04,1.1,.04,0xcfd8dc,Math.cos(a)*.55,Math.sin(a)*.55,0,w);sp.rotation.z=a+Math.PI/2;box(.22,.2,.22,cols[i],Math.cos(a)*1.1,Math.sin(a)*1.1-.12,0,w)}
+        spin.push({o:w,k:'wheel'});r=1;break}
+      case 'castle':box(2,1,2,0xb0b7bf,0,.5,0,g);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([x,z],i)=>{cyl(.36,.4,1.7,8,0xc3c9cf,x,.85,z,g);cone(.45,.7,8,i%2?0x3b7dd8:0xd9483b,x,2.05,z,g)});
+        box(.5,.65,.05,0x5a3416,0,.33,1.01,g);for(let i=-3;i<=3;i++)box(.18,.18,.18,0xb0b7bf,i*.28,1.09,1,g);box(.9,1.2,.9,0xc3c9cf,0,1.4,0,g);cone(.7,.8,4,0x8e5cff,0,2.4,0,g).rotation.y=Math.PI/4;cyl(.02,.02,.5,4,0x555555,0,3,0,g);box(.3,.18,.02,0xff4f7b,.15,3.15,0,g);r=1.4;break;
+      case 'chest':box(.6,.35,.4,0x8d5524,0,.18,0,g);{const l=box(.62,.15,.42,0xa0652d,0,.42,0,g)}box(.64,.06,.08,0xffc81e,0,.3,0,g);box(.1,.14,.03,0xffc81e,0,.3,.22,g);r=.4;break;
+      default:return null;
+    }
+    g.userData.r=r;return g;
+  }
+
+  /* the island */
+  function buildLand(){
+    const L=new THREE.Group();sc.add(L);
+    const sea=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshLambertMaterial({color:0x37b7f0}));sea.rotation.x=-Math.PI/2;sea.position.y=-.45;L.add(sea);
+    box(N+1.4,1,N+1.4,0xf2d79a,0,-.53,0,L).castShadow=false;
+    const top=box(N,1,N,[mat(0x8a5a32),mat(0x8a5a32),mat(0x7ccc4f),mat(0x8a5a32),mat(0x8a5a32),mat(0x8a5a32)],0,-.5,0,L);top.castShadow=false;
+    for(let i=0;i<60;i++){const x=(Math.random()-.5)*(N-1),z=(Math.random()-.5)*(N-1);if(Math.hypot(x-LAKE.x,z-LAKE.z)<LAKE.r+.3||Math.abs(x)<.8||Math.abs(z)<.8)continue;const m=cone(.05,.18,3,0x5fb83a,x,.09,z,L);m.castShadow=false}
+    const pm=new THREE.MeshLambertMaterial({color:0xe8cf96});
+    [[N-.2,1.1,0,0],[1.1,N-.2,0,0]].forEach(([w,d,x,z])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),pm);m.rotation.x=-Math.PI/2;m.position.set(x,.012,z);m.receiveShadow=true;L.add(m)});
+    const lk=cyl(LAKE.r,LAKE.r,.06,20,new THREE.MeshLambertMaterial({color:0x3aa7e8}),LAKE.x,.0,LAKE.z,L);lk.castShadow=false;
+    cyl(LAKE.r+.25,LAKE.r+.25,.04,20,0xf2d79a,LAKE.x,-.01,LAKE.z,L).castShadow=false;
+    cyl(HILL.r,HILL.r+.4,.6,10,0x6fbf47,HILL.x,.3,HILL.z,L);cyl(HILL.r-.9,HILL.r-.4,.6,10,0x7ccc4f,HILL.x,.9,HILL.z,L);
+    {const t=model('pine');t.position.set(HILL.x,1.2,HILL.z);L.add(t)}
+    FOREST.forEach(([x,z],i)=>{const t=model(i%3?'pine':'tree');t.position.set(x,0,z);t.scale.setScalar(.9+Math.random()*.4);L.add(t);obst.push({x,z,r:.35,fixed:1})});
+    obst.push({x:HILL.x,z:HILL.z,r:HILL.r+.3,fixed:1});
+    ground=new THREE.Mesh(new THREE.PlaneGeometry(N,N),new THREE.MeshBasicMaterial({visible:false}));ground.rotation.x=-Math.PI/2;sc.add(ground);
+    signs=SIGNS.map(([k,x,z])=>{const g=new THREE.Group();g.position.set(x,0,z);cyl(.06,.06,1.2,5,0x7a4a2b,0,.6,0,g);const s=sprite(textTex(k),1);s.scale.set(2,.75,1);s.position.y=1;g.add(s);L.add(g);g.userData={sign:k,s};picks.push(g);return g});
+  }
+  let signs=[];
+  function signText(){const w=T[L()].places;signs.forEach(g=>{const m=g.userData.s.material;m.map=textTex(w[g.userData.sign]);m.needsUpdate=true})}
+
+  function blocked(x,z,self){
+    if(Math.abs(x)>H-.4||Math.abs(z)>H-.4)return true;
+    if(Math.hypot(x-LAKE.x,z-LAKE.z)<LAKE.r+.1)return true;
+    for(const o of obst)if(o!==self&&Math.hypot(x-o.x,z-o.z)<o.r)return true;
+    return false;
+  }
+  function inLake(x,z){return Math.hypot(x-LAKE.x,z-LAKE.z)<LAKE.r-.4}
+  function freeSpot(x,z,r){
+    for(let k=0;k<200;k++){const a=k*2.4,d=k*.12,X=x+Math.cos(a)*d,Z=z+Math.sin(a)*d;
+      if(Math.abs(X)<H-1&&Math.abs(Z)<H-1&&!blocked(X,Z)&&!obst.some(o=>Math.hypot(X-o.x,Z-o.z)<o.r+(r||0)))return [X,Z]}
+    return [x,z];
+  }
+
+  /* things from the child's collection */
+  function rebuild(){
+    if(user)sc.remove(user);spin=[];user=new THREE.Group();sc.add(user);
+    movers=movers.filter(m=>m.rees);obst=obst.filter(o=>o.fixed);picks=picks.filter(p=>p.userData.sign);
+    const p=P();
+    p.placed.forEach(pl=>{
+      const it=BYID[pl.id];if(!it)return;
+      let x=(pl.x-.5)*N,z=(pl.y-.5)*N;
+      const g=new THREE.Group();const m=model(it.id);
+      const moves=MOVE.has(it.cat)||MOVEDECO.has(it.id);
+      if(m&&!moves){const r=m.userData.r;[x,z]=freeSpot(x,z,r);m.position.set(0,0,0);g.add(m);g.userData.r=r;obst.push({x,z,r,pl})}
+      else{
+        if(it.id==='boat'){const a=Math.random()*6.28;x=LAKE.x+Math.cos(a)*1.5;z=LAKE.z+Math.sin(a)*1.5}
+        else if(blocked(x,z))[x,z]=freeSpot(x,z,0);
+        const s=sprite(emojiTex(it.e,it.f),Math.min(2.6,.75+it.sz*.5));g.add(s);g.userData.s=s;blob(.3*Math.min(2,it.sz),g);
+        if(moves)movers.push({g,s,x,z,tx:x,tz:z,wait:Math.random()*2,fly:FLY.has(it.id),boat:it.id==='boat',sp:it.cat==='dragons'||it.id==='car'||it.id==='train'?1.6:.7+Math.random()*.4,ph:Math.random()*6,base:s.scale.x});
+        else if(FLY.has(it.id)){movers.push({g,s,x,z,tx:x,tz:z,wait:1e9,fly:true,sp:0,ph:Math.random()*6,base:s.scale.x})}
+      }
+      g.position.set(x,0,z);g.userData.pl=pl;g.userData.it=it;user.add(g);picks.push(g);
+    });
+    chests.forEach(c=>sc.remove(c));chests=[];
+    for(let i=0;i<(p.chests==null?2:p.chests);i++){const c=model('chest');const [x,z]=freeSpot((Math.random()-.5)*(N-4),(Math.random()-.5)*(N-4),.6);c.position.set(x,0,z);c.userData.chest=1;sc.add(c);chests.push(c);picks.push(c)}
+  }
+
+  function makeRees(){
+    const g=new THREE.Group();const c=document.createElement('canvas');c.width=c.height=256;
+    const tex=new THREE.CanvasTexture(c);const s=sprite(tex,1.6);g.add(s);blob(.45,g);
+    const img=new Image();img.onload=()=>{c.getContext('2d').drawImage(img,0,0,256,256);tex.needsUpdate=true};
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${document.getElementById('rees').innerHTML}</svg>`);
+    g.position.set(-1.6,0,3);sc.add(g);
+    rees={g,s,x:-1.6,z:3,tx:-1.6,tz:3,rees:true,base:1.6,ph:0};g.userData.rees=1;picks.push(g);
+  }
+
+  function init(){
+    if(ok!==null)return ok;
+    try{
+      if(!window.THREE)throw 0;
+      el=$('w3');R=new THREE.WebGLRenderer({antialias:true});
+      R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+      el.prepend(R.domElement);R.domElement.className='w3c';
+      sc=new THREE.Scene();sc.background=new THREE.Color(0x8fd3ff);
+      cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,200);
+      sc.add(new THREE.HemisphereLight(0xffffff,0x7a9a5a,.75));
+      const d=new THREE.DirectionalLight(0xfff4e0,.75);d.position.set(-8,16,10);d.castShadow=true;
+      Object.assign(d.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:50});d.shadow.mapSize.set(1024,1024);d.shadow.bias=-.002;sc.add(d);
+      tgt=V(0,0,1);clock=new THREE.Clock();ray=new THREE.Raycaster();
+      buildLand();makeRees();
+      const ro=new ResizeObserver(size);ro.observe(el);
+      touch();
+      ok=true;
+    }catch(e){ok=false}
+    return ok;
+  }
+  function size(){if(!R)return;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);place3()}
+  function place3(){
+    const w=el.clientWidth||1,h=el.clientHeight||1,a=w/h,m=6.5/zoom;
+    const hw=a<1?m:m*a,hh=a<1?m/a:m;
+    Object.assign(cam,{left:-hw,right:hw,top:hh,bottom:-hh});cam.updateProjectionMatrix();
+    cam.position.set(tgt.x+Math.cos(ang)*30,24,tgt.z+Math.sin(ang)*30);cam.lookAt(tgt);
+  }
+
+  /* touch: drag pans, tap walks or picks, pinch zooms */
+  function touch(){
+    const c=R.domElement,pts=new Map();let start=null,pinch=0,moved=false;
+    c.style.touchAction='none';
+    c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pts.size===1){start={x:e.clientX,y:e.clientY};moved=false}
+      if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);moved=true}});
+    c.addEventListener('pointermove',e=>{
+      if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch){setZoom(zoom*d/pinch)}pinch=d;return}
+      if(!start)return;
+      if(!moved&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<9)return;
+      moved=true;pan(e.clientX-prev.x,e.clientY-prev.y);
+    });
+    const up=e=>{
+      const wasTap=pts.size===1&&!moved&&start;pts.delete(e.pointerId);
+      if(wasTap&&e.type==='pointerup')tap(e);
+      if(!pts.size){start=null;pinch=0}
+    };
+    c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+    c.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom*(e.deltaY<0?1.1:.9))},{passive:false});
+  }
+  function pan(dx,dy){
+    const k=(cam.top-cam.bottom)/el.clientHeight;
+    const f=V(tgt.x-cam.position.x,0,tgt.z-cam.position.z).normalize(),r=V(-f.z,0,f.x);
+    tgt.addScaledVector(r,-dx*k).addScaledVector(f,dy*k*1.6);
+    tgt.x=Math.max(-H,Math.min(H,tgt.x));tgt.z=Math.max(-H,Math.min(H,tgt.z));follow=false;place3();
+  }
+  function setZoom(z){zoom=Math.max(.55,Math.min(2.6,z));place3()}
+  let follow=true;
+  function hitAt(e){
+    const r=R.domElement.getBoundingClientRect();
+    ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},cam);
+    const h=ray.intersectObjects(picks,true)[0];
+    let o=h&&h.object;while(o&&!o.userData.pl&&!o.userData.chest&&!o.userData.sign&&!o.userData.rees)o=o.parent;
+    const gh=ray.intersectObject(ground)[0];
+    return {obj:o,pt:gh&&gh.point};
+  }
+  function tap(e){
+    const {obj,pt}=hitAt(e);
+    if(mode==='build'){
+      if(sel&&pt){const p=P();const free=Object.entries(p.owned).some(([id,n])=>id===sel&&n>p.placed.filter(x=>x.id===sel).length);
+        if(free){p.placed.push({id:sel,x:pt.x/N+.5,y:pt.z/N+.5});save();say(name(BYID[sel]));}
+        sel=null;rebuild();drawWorld();selbar();return}
+      if(moving&&pt){moving.x=pt.x/N+.5;moving.y=pt.z/N+.5;moving=null;save();rebuild();selbar();return}
+      if(obj&&obj.userData.pl){moving=null;picked=obj.userData.pl;selbar(obj.userData.it);hop(obj);return}
+      picked=null;selbar();return;
+    }
+    if(obj&&obj.userData.pl){hop(obj);label(obj,name(obj.userData.it));say(name(obj.userData.it));return}
+    if(obj&&obj.userData.sign){const w=T[L()].places[obj.userData.sign];label(obj,w,1.4);say(w);walkTo(obj.position.x,obj.position.z+.8);return}
+    if(obj&&obj.userData.rees){hop(rees.g);label(rees.g,'Rees Poof',1.8);say(L()==='nl'?'Miauw! Ik ben Rees Poof.':"Meow! I'm Rees Poof.");return}
+    if(obj&&obj.userData.chest){walkTo(obj.position.x+.6,obj.position.z+.6);return}
+    if(pt)walkTo(pt.x,pt.z);
+  }
+  let picked=null;
+  function walkTo(x,z){rees.tx=x;rees.tz=z;follow=true}
+  function hop(o){o.userData.hop=performance.now()}
+  function label(o,txt,yy){
+    const d=document.createElement('div');d.className='lbl3';d.textContent=txt;$('w3labels').appendChild(d);
+    const ttl=performance.now()+1900;labels.push({d,o,ttl,y:yy||((o.userData.s?o.userData.s.scale.y:1.2)+.2)});
+  }
+  let labels=[];
+  function selbar(it){
+    const b=$('selbar'),tt=t();
+    if(it&&picked){b.innerHTML=`<b>${esc(name(it))}</b><button class="btn b2" id="sb-move">${esc(tt.move)}</button><button class="btn b1" id="sb-away">${esc(tt.bin)}</button><button class="btn b3" id="sb-x">${esc(tt.cancel)}</button>`;b.classList.remove('hide');
+      $('sb-move').onclick=()=>{moving=picked;$('w3tip').textContent=tt.moveHint};
+      $('sb-away').onclick=()=>{const p=P();p.placed.splice(p.placed.indexOf(picked),1);picked=null;save();rebuild();drawWorld();selbar()};
+      $('sb-x').onclick=()=>{picked=null;moving=null;selbar()};
+    }else{b.classList.add('hide');b.innerHTML='';$('w3tip').textContent=mode==='build'?(sel?tt.placeHint:tt.tipB):tt.tipE}
+  }
+  function openChest(c){
+    sc.remove(c);chests=chests.filter(x=>x!==c);picks=picks.filter(x=>x!==c);
+    const p=P();p.chests=Math.max(0,(p.chests==null?2:p.chests)-1);p.stars++;save();$('wbal').textContent=bal();
+    const w=rnd(C[L()].cvc),tt=t();
+    const box=$('chestbox');
+    box.innerHTML=`<div class="cin"><p class="f" style="font-size:22px;margin:0">${esc(tt.chest)}</p><div class="pic" style="font-size:90px">${w[1]}</div><div class="slots">${w[0].split('').map(ch=>`<span class="tile ${'aeiou'.includes(ch)?'v':'c'}">${esc(ch)}</span>`).join('')}</div><p style="margin:0" class="st"><svg width="26" height="26"><use href="#star"/></svg>+1</p><button class="btn b1" id="chestok" style="width:100%">${esc(tt.next)}</button></div>`;
+    box.classList.remove('hide');say(w[0]);
+    $('chestok').onclick=()=>box.classList.add('hide');
+  }
+
+  /* animation */
+  const tmp=V(0,0,0);
+  function step(m,dt,t){
+    const dx=m.tx-m.x,dz=m.tz-m.z,d=Math.hypot(dx,dz);
+    let walking=false;
+    if(m.rees){
+      if(d>.08){const sp=Math.min(d,2.4*dt),nx=m.x+dx/d*sp,nz=m.z+dz/d*sp;if(!blocked(nx,nz)){m.x=nx;m.z=nz;walking=true}else{m.tx=m.x;m.tz=m.z}}
+    }else if(m.wait>0){m.wait-=dt}
+    else if(d<.1){m.wait=1+Math.random()*3;
+      for(let k=0;k<12;k++){let a=Math.random()*6.28,r=1+Math.random()*3,X=m.x+Math.cos(a)*r,Z=m.z+Math.sin(a)*r;
+        if(m.boat){if(inLake(X,Z)){m.tx=X;m.tz=Z;break}}
+        else if(m.fly?(Math.abs(X)<H-1&&Math.abs(Z)<H-1):!blocked(X,Z)){m.tx=X;m.tz=Z;break}}}
+    else{const sp=Math.min(d,m.sp*dt),nx=m.x+dx/d*sp,nz=m.z+dz/d*sp;
+      if(m.fly||m.boat||!blocked(nx,nz)){m.x=nx;m.z=nz;walking=true}else{m.tx=m.x;m.tz=m.z}}
+    m.g.position.x=m.x;m.g.position.z=m.z;
+    if(walking){
+      const f=V(tgt.x-cam.position.x,0,tgt.z-cam.position.z).normalize(),sx=(-f.z)*dx+f.x*dz;
+      if(Math.abs(sx)>.02&&!m.rees){const flip=m.rees?(sx<0?-1:1):(sx>0?-1:1);m.s.scale.x=Math.abs(m.s.scale.x)*flip}
+    }
+    const hopT=m.g.userData.hop?(performance.now()-m.g.userData.hop)/500:9;
+    const extra=hopT<1?Math.sin(hopT*Math.PI)*.6:0;
+    m.s.position.y=(m.fly?1.4+Math.sin(t*2+m.ph)*.25:0)+(walking&&!m.fly&&!m.boat?Math.abs(Math.sin(t*9+m.ph))*.15:0)+extra;
+    if(m.boat)m.s.position.y=.05+Math.sin(t*2+m.ph)*.04;
+  }
+  function frame(){
+    raf=requestAnimationFrame(frame);
+    const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
+    movers.forEach(m=>step(m,dt,t));step(rees,dt,t);
+    if(follow&&mode==='explore'){tgt.x+=(rees.x-tgt.x)*.05;tgt.z+=(rees.z-tgt.z)*.05;place3()}
+    for(const c of chests){c.rotation.y=Math.sin(t*2)*.15;if(Math.hypot(c.position.x-rees.x,c.position.z-rees.z)<1.1){openChest(c);break}}
+    spin.forEach(s=>{if(s.k==='wheel')s.o.rotation.z=t*.4;else s.o.scale.setScalar(1+Math.sin(t*4)*.2)});
+    picks.forEach(o=>{if(o.userData.pl&&!o.userData.s&&o.userData.hop){const h=(performance.now()-o.userData.hop)/500;o.position.y=h<1?Math.sin(h*Math.PI)*.4:0;if(h>=1)o.userData.hop=0}});
+    const now=performance.now(),w=el.clientWidth,h=el.clientHeight;
+    labels=labels.filter(l=>{if(now>l.ttl){l.d.remove();return false}
+      const p=V(0,l.y+(l.o.userData.s?l.o.userData.s.position.y:0),0);l.o.localToWorld(p);p.project(cam);
+      l.d.style.left=((p.x+1)/2*w)+'px';l.d.style.top=((1-p.y)/2*h)+'px';return true});
+    R.render(sc,cam);
+  }
+  return {
+    open(){if(!init())return false;spin=spin.filter(s=>!s.user);signText();rebuild();mode='explore';sel=null;picked=null;moving=null;modeUI();size();clock.getDelta();if(!raf)frame();return true},
+    close(){if(raf)cancelAnimationFrame(raf);raf=0;labels.forEach(l=>l.d.remove());labels=[]},
+    refresh(){if(ok&&raf){rebuild()}},
+    select(id){sel=id;mode='build';modeUI();say(name(BYID[id]));document.querySelectorAll('#things button').forEach(b=>b.classList.toggle('on',b.dataset.id===id))},
+    setMode(m){mode=m;sel=null;picked=null;moving=null;modeUI()},
+    rot(d){ang+=d*Math.PI/4;place3()},zoom(f){setZoom(zoom*f)},
+    get on(){return !!raf}
+  };
+  function modeUI(){$('m-ex').setAttribute('aria-pressed',mode==='explore');$('m-bu').setAttribute('aria-pressed',mode==='build');$('wdrawer').classList.toggle('hide',mode!=='build');selbar()}
+})();
 
 /* ---------- start ---------- */
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
