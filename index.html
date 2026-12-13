@@ -195,7 +195,8 @@ svg.rees *{transform-box:view-box}
 .gs{flex:1;display:flex;flex-direction:column;gap:12px}
 .physw{border-radius:22px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.15)}.physw canvas{width:100%;display:block;touch-action:none}
 .gt{font-size:clamp(20px,4.5vw,28px);color:var(--deep);flex:1}
-.acts3{grid-template-columns:repeat(2,minmax(0,1fr))}.bmath{background:#0b8f6b}
+.acts3{grid-template-columns:repeat(2,minmax(0,1fr))}.acts3 .bworld{grid-column:1/-1}
+.wsec{grid-column:1/-1;margin:10px 0 -4px;font-size:clamp(19px,4vw,24px);color:var(--deep)}.work.gm .pv{font-size:54px}.bmath{background:#0b8f6b}
 .pic.sm{font-size:clamp(60px,18vw,96px)}.sent.sm{font-size:clamp(20px,5vw,26px)}.big.sm{font-size:clamp(30px,8vw,40px)}
 .city{display:flex;gap:8px;align-items:flex-end;justify-content:center;flex-wrap:wrap;min-height:170px;background:linear-gradient(#bfe8ff,#e9f8ff);border-radius:22px;padding:18px 10px 0;border-bottom:14px solid #5b6770}
 .bld{width:clamp(48px,12vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px;background:var(--c);border-radius:6px 6px 0 0;position:relative;box-shadow:none}
@@ -706,7 +707,29 @@ function loadVoices(){if(!canSpeak)return;VOICE.list=speechSynthesis.getVoices()
 if(canSpeak){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}}
 let voiceMood='idle';
 const PROS={idle:{p:1.06,r:.9},happy:{p:1.18,r:.97},purr:{p:1.1,r:.84},think:{p:1.0,r:.84},help:{p:1.04,r:.85},sleep:{p:.92,r:.78}};
-function say(t,o){if(!canSpeak||t==null)return;try{
+/* recorded voice: natural clips in voice/<lang>/ (made by tools/voice), the device voice is the backup */
+const CLIP={ix:{},el:null,tok:0,unlocked:false};
+const clipNorm=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim().toLowerCase();
+const clipUnits=t=>{t=String(t).replace(/\s+/g,' ').trim();if(!t)return[];if(t.split(' ').length<=2)return[t];return(t.match(/[^.!?…]+[.!?…]*\s*/g)||[t]).map(x=>x.trim()).filter(Boolean)};
+const clipId=(lang,s)=>{let h=0x811c9dc5;const x=lang+'|'+clipNorm(s);for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+function loadClips(l){if(l in CLIP.ix||!window.fetch)return;CLIP.ix[l]=null;
+  fetch('voice/'+l+'/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{CLIP.ix[l]=j&&j.clips?new Set(Object.keys(j.clips)):null}).catch(()=>{})}
+function clipEl(){if(!CLIP.el){try{CLIP.el=new Audio();CLIP.el.preload='auto'}catch(e){}}return CLIP.el}
+function stopClips(){CLIP.tok++;const el=CLIP.el;if(el&&!el.paused){try{el.pause()}catch(e){}}}
+/* iPad/iPhone only let a page play sound after a tap: play a silent blip on the first touch */
+function unlockClips(){if(CLIP.unlocked)return;CLIP.unlocked=true;const el=clipEl();if(!el)return;
+  try{el.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=el.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+addEventListener('pointerdown',unlockClips,{capture:true,once:true});setTimeout(()=>{try{loadClips(L()==='nl'?'nl':'en')}catch(e){loadClips('en')}},0);addEventListener('touchend',unlockClips,{capture:true,once:true});
+function playClips(lang,parts,o){const el=clipEl();if(!el)return false;const tok=++CLIP.tok;let i=0;
+  const bail=()=>{if(tok!==CLIP.tok)return;CLIP.tok++;deviceSay(parts.slice(Math.max(0,i-1)).join(' '),o)};
+  const next=()=>{if(tok!==CLIP.tok||i>=parts.length)return;el.onended=()=>setTimeout(next,90);el.onerror=bail;
+    el.src='voice/'+lang+'/'+clipId(lang,parts[i++])+'.mp3';try{const p=el.play();if(p&&p.catch)p.catch(bail)}catch(e){bail()}};
+  next();return true}
+function say(t,o){if(t==null)return;t=String(t);const lang=L()==='nl'?'nl':'en';loadClips(lang);
+  const ix=CLIP.ix[lang],parts=clipUnits(t);
+  if(ix&&parts.length&&parts.every(x=>ix.has(clipId(lang,x)))){if(canSpeak){try{speechSynthesis.cancel()}catch(e){}}if(playClips(lang,parts,o))return}
+  stopClips();deviceSay(t,o)}
+function deviceSay(t,o){if(!canSpeak||t==null)return;try{
   speechSynthesis.cancel();t=String(t);const lang=L()==='nl'?'nl':'en';if(!VOICE.list.length)loadVoices();const v=VOICE.best[lang];
   const md=(o&&o.mood)||voiceMood,base=PROS[md]||PROS.idle;
   const short=t.trim().split(/\s+/).length<=2;
@@ -746,7 +769,7 @@ function home(){
     const av=p.avatar&&p.avatar.made?`<button class="avmini" data-go="hero" data-m="${m}" aria-label="${esc(AVT[p.lang==='nl'?'nl':'en'].edit)}">${heroSVG(p.avatar)}</button>`:'';
     return `<div class="mode">${av}<div class="mh"><h3>${esc(p.avatar&&p.avatar.made&&p.avatar.name?(p.lang==='nl'?'Held ':'Hero ')+p.avatar.name:tt[m])}</h3><span class="st"><svg width="26" height="26"><use href="#star"/></svg>${bal(m)}</span></div>
     <p>${esc(tt.level(Math.min(9,p.cur||p.stage||DEF[m]),STAGES[Math.min(9,p.cur||p.stage||DEF[m])-1][p.lang==='nl'?'nl':'en']))} · ${esc(STAGES[Math.min(9,p.cur||p.stage||DEF[m])-1].age)}</p>
-    <div class="acts acts3"><button class="btn b1" data-go="read" data-m="${m}">${esc(tt.read)}</button><button class="btn b1 bmath" data-go="math" data-m="${m}">${esc(MT[p.lang==='nl'?'nl':'en'].math)}</button><button class="btn b2" data-go="world" data-m="${m}">${esc(tt.world)}</button><button class="btn b3 bplay" data-go="play" data-m="${m}">${esc(G[p.lang==='nl'?'nl':'en'].play)}</button></div>
+    <div class="acts acts3"><button class="btn b1" data-go="read" data-m="${m}">${esc(tt.read)}</button><button class="btn b1 bmath" data-go="math" data-m="${m}">${esc(MT[p.lang==='nl'?'nl':'en'].math)}</button><button class="btn b2 bworld" data-go="world" data-m="${m}">${esc(tt.world)}</button></div>
     <div class="lang">${esc(tt.lang)}: <button data-lang="en" data-m="${m}" aria-pressed="${p.lang!=='nl'}">English</button><button data-lang="nl" data-m="${m}" aria-pressed="${p.lang==='nl'}">Nederlands</button> ${hint}</div></div>`;
   }).join('');
   show('home');
@@ -755,10 +778,9 @@ $('modes').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;
   if(b.dataset.lang){P().lang=b.dataset.lang;save();home();return}
   if(b.dataset.go==='hero'){avatarMaker();return}
-  const go=()=>({read:shelf,play:playHub,math:()=>window.startMath(),world})[b.dataset.go]();
+  const go=()=>({read:shelf,math:()=>window.startMath(),world})[b.dataset.go]();
   if(b.dataset.go&&needHero(go))return;
   if(b.dataset.go==='read')shelf();
-  else if(b.dataset.go==='play')playHub();
   else if(b.dataset.go==='math')window.startMath();
   else world();
 });
@@ -845,13 +867,14 @@ function shelf(){
   let sug=ws.find(w=>w.st&&!p.done[L()+':'+s+':'+w.id]);
   $('works').innerHTML=ws.map(w=>{const nm=w.nm||tt.works[w.id][0],ds=w.ds||tt.works[w.id][1],d=p.done[L()+':'+s+':'+w.id]||0;
     return `<button class="work" data-w="${esc(w.id)}">${d?`<span class="dn">✓ ${d}</span>`:''}${w===sug?`<span class="sug">${esc(tt.sug)}</span>`:''}<div class="pv">${w.pv}</div><b>${esc(nm)}</b><span>${esc(ds)}</span></button>`}).join('')
-   +`<button class="work test" data-w="test">${s<mx?`<span class="dn">✓</span>`:''}<div class="pv"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M12 2l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 15.5 6.7 18.4l1.2-6L3.4 8.3l6-.7z" fill="#ffd23f" stroke="#c99700" stroke-width="1.2"/></svg></div><b>${esc(tt.test)}</b><span>${esc(s<9?tt.testD(s+1):tt.testLast)}</span></button>`;
+   +`<button class="work test" data-w="test">${s<mx?`<span class="dn">✓</span>`:''}<div class="pv"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M12 2l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 15.5 6.7 18.4l1.2-6L3.4 8.3l6-.7z" fill="#ffd23f" stroke="#c99700" stroke-width="1.2"/></svg></div><b>${esc(tt.test)}</b><span>${esc(s<9?tt.testD(s+1):tt.testLast)}</span></button>`
+   +gmCards();
   $('shelfnote').textContent=isFallback(s)?tt.fallback:'';
   bubS(Math.random()<.5&&P().avatar&&P().avatar.made?rnd(avt().mentor(heroName())):(s<mx?tt.revisit:doneN<3?tt.shelfbub:tt.ready2));
   show('shelf');
 }
 function bubS(x){$('shelfbub').textContent=x}
-$('works').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){S.work=b.dataset.w;S.workName=b.querySelector('b').textContent;start()}});
+$('works').addEventListener('click',e=>{const gm=e.target.closest('[data-gm]');if(gm){({smash,crush,coaster,dig,house})[gm.dataset.gm]();return}const b=e.target.closest('[data-w]');if(b){S.work=b.dataset.w;S.workName=b.querySelector('b').textContent;start()}});
 $('path').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;P().cur=+b.dataset.s;save();shelf()});
 $('squit').onclick=()=>home();
 
@@ -1703,29 +1726,29 @@ function avatarMaker(after){
 function needHero(next){if(P().avatar&&P().avatar.made)return false;avatarMaker(next);return true}
 
 /* ---------- play hub and mini games ---------- */
-const G={en:{play:'Games',hub:'Games and rewards',smash:['Smash and spell','Smash buildings to find the letters, then build the word'],crush:['Car crusher','Every right answer pushes the crusher further'],coaster:['Rollercoaster','Answer to climb each hill, then whoosh down'],dig:['Treasure dig','Dig for treasure with your shovels'],house:['My house and pet','Build your house as you pass levels, and look after your pet'],
+const G={en:{play:'Games',hub:'Games and rewards',smash:['Smash and spell','Smash buildings to find the letters, then build the word'],crush:['Car crusher','Every right answer pushes the crusher further'],coaster:['Rollercoaster','Answer reading questions to climb each hill, then whoosh down'],dig:['Treasure dig','Dig with shovels you earned by reading, and read what you find'],house:['My house and pet','Your house grows with every level. Read to look after your pet'],
   clue:'Find the letters for this word:',means:'a word that means',build:'Now put the letters in order.',smashTip:'Tap a building to smash it!',got:'You found a letter!',none:'Nothing here. Try another one.',
   crushBtn:'Crush!',power:'Power',nextCar:'Next car',flat:'Flat as a pancake!',crushTip:'Answer right to give the crusher more power.',cars:n=>`Cars crushed: ${n}`,
   hill:n=>`Hill ${n} of 5. Answer to climb!`,wheee:'Wheeeee!',rideDone:'What a ride! You earned 5 stars.',again:'Ride again',
   shovels:n=>`Shovels: ${n}`,noShovel:'No shovels left. Finish a reading work to earn 2 more.',digTip:'Tap the sand to dig.',coin:'A gold coin! +1 star',fossil:'A fossil! Wow.',rock:'Just a rock.',treasure:'TREASURE!',newMap:'New treasure map',mapDone:'You found all the treasure!',
   outside:'Outside',inside:'Inside',pet:'Pet',houseLv:n=>`Your house grows when you pass levels. It is now at level ${n}.`,furnTip:'Buy furniture with stars, then drag it around the room.',
   choosePet:'Choose your pet',petName:'Pet name',feed:'Feed',playP:'Play',wash:'Wash',food:n=>`Pet food: ${n}`,noFood:'No food left. Finish a reading work to earn 2 more.',hungry:'is hungry',happy:'is happy',dirty:'needs a bath',bored:'wants to play',
-  rewards:'Rewards: +2 shovels and +2 pet food',backG:'Games'},
- nl:{play:'Spellen',hub:'Spellen en beloningen',smash:['Sloop en spel','Sloop gebouwen, zoek de letters en leg het woord'],crush:['Autopers','Elk goed antwoord duwt de pers verder'],coaster:['Achtbaan','Beantwoord een vraag om de heuvel op te gaan'],dig:['Schatgraven','Graaf naar schatten met je schepjes'],house:['Mijn huis en huisdier','Je huis groeit als je niveaus haalt, en zorg voor je huisdier'],
+  rewards:'Rewards: +2 shovels and +2 pet food',backG:'Games',lgames:'Reading games',rew:'Your rewards',petAsk:'Answer a reading question to look after your pet.'},
+ nl:{play:'Spellen',hub:'Spellen en beloningen',smash:['Sloop en spel','Sloop gebouwen, zoek de letters en leg het woord'],crush:['Autopers','Elk goed antwoord duwt de pers verder'],coaster:['Achtbaan','Beantwoord een vraag om de heuvel op te gaan'],dig:['Schatgraven','Graaf met schepjes die je met lezen verdiende en lees wat je vindt'],house:['Mijn huis en huisdier','Je huis groeit met elk niveau. Lees om voor je huisdier te zorgen'],
   clue:'Zoek de letters voor dit woord:',means:'een woord dat betekent',build:'Leg nu de letters op volgorde.',smashTip:'Tik op een gebouw om het te slopen!',got:'Je vond een letter!',none:'Hier zit niets. Probeer een ander.',
   crushBtn:'Persen!',power:'Kracht',nextCar:'Volgende auto',flat:'Zo plat als een pannenkoek!',crushTip:'Geef goede antwoorden voor meer kracht.',cars:n=>`Auto's geperst: ${n}`,
   hill:n=>`Heuvel ${n} van 5. Geef antwoord om te klimmen!`,wheee:'Joehoeee!',rideDone:'Wat een rit! Je verdiende 5 sterren.',again:'Nog een rit',
   shovels:n=>`Schepjes: ${n}`,noShovel:'Geen schepjes meer. Maak een leeswerkje af voor 2 nieuwe.',digTip:'Tik op het zand om te graven.',coin:'Een gouden munt! +1 ster',fossil:'Een fossiel! Wauw.',rock:'Gewoon een steen.',treasure:'SCHAT!',newMap:'Nieuwe schatkaart',mapDone:'Je hebt alle schatten gevonden!',
   outside:'Buiten',inside:'Binnen',pet:'Huisdier',houseLv:n=>`Je huis groeit als je niveaus haalt. Het is nu op niveau ${n}.`,furnTip:'Koop meubels met sterren en sleep ze door de kamer.',
   choosePet:'Kies je huisdier',petName:'Naam',feed:'Eten',playP:'Spelen',wash:'Wassen',food:n=>`Dierenvoer: ${n}`,noFood:'Geen voer meer. Maak een leeswerkje af voor 2 nieuwe.',hungry:'heeft honger',happy:'is blij',dirty:'moet in bad',bored:'wil spelen',
-  rewards:'Beloning: +2 schepjes en +2 dierenvoer',backG:'Spellen'}};
+  rewards:'Beloning: +2 schepjes en +2 dierenvoer',backG:'Spellen',lgames:'Leesspellen',rew:'Jouw beloningen',petAsk:'Beantwoord een leesvraag om voor je huisdier te zorgen.'}};
 const g=()=>G[L()];
 const PETS=[['puppy','🐶','puppy','puppy'],['bunny','🐰','bunny','konijntje'],['kitten','🐱','kitten','kitten'],['hamster','🐹','hamster','hamster'],['dragon','🐲','baby dragon','babydraakje']];
 const FURN=[['bed','🛏️','bed','bed',4],['sofa','🛋️','sofa','bank',5],['chair','🪑','chair','stoel',2],['lamp','💡','lamp','lamp',2],['plant','🪴','plant','plant',2],['books','📚','books','boeken',3],['picture','🖼️','picture','schilderij',3],['clock','🕰️','clock','klok',3],['teddy','🧸','teddy bear','knuffelbeer',3],['piano','🎹','piano','piano',8],['fish','🐠','fish','vis',4],['tv','📺','TV','tv',6],['rocket','🚀','toy rocket','speelgoedraket',4],['globe','🌍','globe','wereldbol',4],['cake','🎂','cake','taart',2],['guitar','🎸','guitar','gitaar',5],['balloons','🎈','balloons','ballonnen',1],['trophy','🏆','trophy','beker',6]];
 const fname=f=>L()==='nl'?f[3]:f[2];
 function gTop(title){return `<div class="top"><button class="icon gback" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 class="gt">${esc(title)}</h2><span class="st"><svg width="26" height="26"><use href="#star"/></svg><span class="gbal">${bal()}</span></span></div>`}
 function gRees(id){return `<div class="pipline"><svg viewBox="0 0 200 200" class="greesv"><use href="#rees"/></svg><div class="bub" id="${id}"></div></div>`}
-function gShow(html){const el=$('gscreen');el.innerHTML=html;el.querySelectorAll('svg use[href="#rees"]').forEach(u=>reesify(u.parentNode));el.querySelectorAll('.gback').forEach(b=>b.onclick=playHub);show('gscreen')}
+function gShow(html){const el=$('gscreen');el.innerHTML=html;el.querySelectorAll('svg use[href="#rees"]').forEach(u=>reesify(u.parentNode));el.querySelectorAll('.gback').forEach(b=>b.onclick=shelf);show('gscreen')}
 const gbal=()=>document.querySelectorAll('.gbal').forEach(e=>e.textContent=bal());
 function gStar(n){P().stars+=n||1;save();gbal()}
 
@@ -1741,15 +1764,11 @@ function miniQ(box,onOk){
     else{tried=true;b.classList.add('no');b.disabled=true;mood('think')}};
 }
 
-/* hub */
-function playHub(){
-  const tt=g();
-  const tiles=[['smash','🏚️'],['crush','🚗'],['coaster','🎢'],['dig','⛏️'],['house','🏡']];
-  gShow(`<section class="gs">${gTop(tt.hub).replace('gback','gback home')}${gRees('hb')}<div class="works">${tiles.map(([k,e])=>`<button class="work" data-g="${k}"><div class="pv" style="font-size:54px">${e}</div><b>${esc(tt[k][0])}</b><span>${esc(tt[k][1])}</span></button>`).join('')}</div></section>`);
-  document.querySelector('.gback').onclick=home;
-  $('hb').textContent=L()==='nl'?'Wat gaan we spelen?':'What shall we play?';
-  $('gscreen').querySelector('.works').onclick=e=>{const b=e.target.closest('[data-g]');if(b)({smash,crush,coaster,dig,house})[b.dataset.g]()};
-}
+/* learning games and rewards live on the reading shelf: no play without learning */
+function gmCards(){const tt=g();const c=(k,e)=>`<button class="work gm" data-gm="${k}"><div class="pv">${e}</div><b>${esc(tt[k][0])}</b><span>${esc(tt[k][1])}</span></button>`;
+  return `<h3 class="wsec">${esc(tt.lgames)}</h3>${c('smash','🏚️')}${c('crush','🚗')}${c('coaster','🎢')}<h3 class="wsec">${esc(tt.rew)}</h3>${c('house','🏡')}${c('dig','⛏️')}`}
+const DIGW={en:{coin:'coin',fossil:'fossil',rock:'rock',sand:'sand'},nl:{coin:'munt',fossil:'fossiel',rock:'steen',sand:'zand'}};
+function wordCard(e,w){return `<div class="cin" style="margin:auto"><div class="pic sm">${e}</div><div class="slots">${w.split('').map(ch=>`<span class="tile ${'aeiou'.includes(ch)?'v':'c'}">${esc(ch)}</span>`).join('')}</div></div>`}
 
 /* 1. smash and spell */
 function smashWords(){
@@ -1818,6 +1837,7 @@ function dig(){
     const i=+b.dataset.d,c=p.dig.cells[i];p.shovels--;p.dig.open.push(i);b.classList.add('digging');
     setTimeout(()=>{
       let m='';
+      const dw=DIGW[L()];if(dw[c]){$('dmsg').innerHTML=wordCard(IC[c]||'🏖️',dw[c]);say(dw[c])}
       if(c==='coin'){gStar(1);m=tt.coin;mood('happy')}
       else if(c==='fossil'){m=tt.fossil;mood('happy')}
       else if(c==='rock'){m=tt.rock}
@@ -1825,7 +1845,7 @@ function dig(){
         $('dmsg').innerHTML=`<div class="cin" style="margin:auto"><div class="pic sm">${w[1]}</div><div class="slots">${w[0].split('').map(ch=>`<span class="tile ${'aeiou'.includes(ch)?'v':'c'}">${esc(ch)}</span>`).join('')}</div></div>`;say(w[0]);
         if(p.dig.cells.every((x,j)=>x!=='chest'||p.dig.open.includes(j))){const gid=rnd(['pinklion','unicorn','golddragon','fairy','mermaid','rainbow']);p.owned[gid]=(p.owned[gid]||0)+1;place(gid);m=tt.mapDone+' '+t().giftT(name(BYID[gid]));
           $('dmsg').insertAdjacentHTML('beforeend',`<button class="btn b1" id="nmap" style="width:100%;margin-top:10px">${esc(tt.newMap)}</button>`);$('nmap').onclick=()=>{p.dig=newMap();save();dig()}}}
-      else m=tt.rock;
+      else m=g().none;
       save();$('db').textContent=m;drawD();
     },450)};
 }
@@ -1870,7 +1890,7 @@ function house(){
         <p class="ask" id="pstat">${esc((pt.name||(L()==='nl'?P0[3]:P0[2]))+' '+low)}</p>
         ${bar('🍖',pt.hun,'#ff8a3d')}${bar('⚽',pt.fun,'#3b8bff')}${bar('🫧',pt.cln,'#4caf50')}
         <p class="w3tip">${esc(tt.food(p.food==null?4:p.food))}</p>
-        <div class="acts" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="btn b1" data-pa="feed">${esc(tt.feed)}</button><button class="btn b2" data-pa="play">${esc(tt.playP)}</button><button class="btn b3" data-pa="wash">${esc(tt.wash)}</button></div></div>`}
+        <div class="acts" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="btn b1" data-pa="feed">${esc(tt.feed)}</button><button class="btn b2" data-pa="play">${esc(tt.playP)}</button><button class="btn b3" data-pa="wash">${esc(tt.wash)}</button></div><div class="card hide" id="petq" style="margin-top:10px"></div></div>`}
   }
   gShow(`<section class="gs">${gTop(tt.house[0])}<div class="seg" style="align-self:center">${tab('outside',tt.outside)}${tab('inside',tt.inside)}${tab('pet',tt.pet)}</div>${body}${gRees('hsb')}</section>`);
   $('hsb').textContent=HV==='outside'?tt.houseLv(lv):HV==='inside'?tt.furnTip:(p.pet?(L()==='nl'?'Zorg goed voor je huisdier. Eten krijg je door te lezen!':'Look after your pet. You earn pet food by reading!'):tt.choosePet);
@@ -1879,7 +1899,9 @@ function house(){
   sc.onclick=e=>{
     const pb=e.target.closest('[data-pet]');if(pb){p.pet={kind:pb.dataset.pet,name:'',hun:70,fun:70,cln:70,t:now()};p.food=p.food==null?4:p.food;save();house();return}
     const fb=e.target.closest('[data-f]');if(fb&&!fb.disabled){const F=FURN.find(x=>x[0]===fb.dataset.f);if(bal()<F[4])return;p.spent+=F[4];p.home.furn.push({id:F[0],x:.15+Math.random()*.7,y:.35+Math.random()*.5});save();say(fname(F));house();return}
-    const ab=e.target.closest('[data-pa]');if(ab){const pt=p.pet,a=ab.dataset.pa;petTick(p);
+    const ab=e.target.closest('[data-pa]');if(ab&&!ab.dataset.ok){if(ab.closest('#petq'))return;const a0=ab.dataset.pa;if(a0==='feed'&&(p.food==null?4:p.food)<=0){$('hsb').textContent=tt.noFood;mood('think');return}
+      $('hsb').textContent=tt.petAsk;mood('think');const q=$('petq');q.classList.remove('hide');q.scrollIntoView({block:'nearest',behavior:'smooth'});miniQ(q,()=>{q.innerHTML='';q.classList.add('hide');ab.dataset.ok=1;ab.click()});return}
+    if(ab){delete ab.dataset.ok;const pt=p.pet,a=ab.dataset.pa;petTick(p);
       if(a==='feed'){if((p.food==null?4:p.food)<=0){$('hsb').textContent=tt.noFood;mood('think');return}p.food=(p.food==null?4:p.food)-1;pt.hun=Math.min(100,pt.hun+35);fx('🍖')}
       if(a==='play'){pt.fun=Math.min(100,pt.fun+30);fx('⚽')}
       if(a==='wash'){pt.cln=Math.min(100,pt.cln+40);fx('🫧')}
@@ -1914,7 +1936,7 @@ const noPhys=()=>!window.Matter;
 /* smash and spell: swing a wrecking ball into buildings to free the letters */
 function smash(){SM={n:0};smashNext()}
 function smashNext(){
-  if(noPhys())return playHub();
+  if(noPhys())return shelf();
   const tt=g(),it=rnd(smashWords()),w=it.w,lvd=Math.min(3,1+Math.floor(SM.n/2));
   const dec=pick('bcdfghklmnprstw'.split('').filter(x=>!w.includes(x)),lvd);
   const letters=shuffle([...w.split('').map(l=>({l,real:1})),...dec.map(l=>({l}))]);
@@ -1972,7 +1994,7 @@ function smashNext(){
 
 /* car crusher: a car of welded parts; the press pushes down one notch per right answer and the welds break */
 function crush(){
-  if(noPhys())return playHub();
+  if(noPhys())return shelf();
   const tt=g();CR={pow:0,dep:0,n:0};
   gShow(`<section class="gs">${gTop(tt.crush[0])}
    <div class="physw"><canvas id="pcv"></canvas></div>
