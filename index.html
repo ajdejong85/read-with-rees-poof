@@ -80,6 +80,7 @@ h1,h2,h3,.f{font-family:Fredoka,"Trebuchet MS",sans-serif;line-height:1.05;margi
 .pipline .bub{flex:1}
 .askb svg{width:22px!important;height:22px!important}
 .locked{pointer-events:none}.locked .opt,.locked button.tile{opacity:.55;transition:opacity .2s}.mqmsg{margin:8px 0 0;font-weight:600;color:#0b5d66;text-align:center}
+img.emo{width:1em;height:1em;vertical-align:-.14em;object-fit:contain;display:inline-block;pointer-events:none;-webkit-user-select:none;user-select:none}
 .askb.how{margin-left:8px;background:#0b5d66;color:#fff}.pipline{flex-wrap:wrap}
 .walk{position:fixed;inset:0;z-index:60;background:rgba(18,52,58,.55);display:flex;align-items:center;justify-content:center;padding:14px}
 .walk .win{background:#fffaf0;border-radius:24px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:18px;box-shadow:0 10px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;gap:12px}
@@ -719,6 +720,25 @@ Object.assign(T.nl.works,{skills:['Taalvaardigheid','Voorvoegsels, beeldspraak e
 
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
+/* ---------- pictures ----------
+   Every emoji in the app is shown as a 3D illustration from img/ (Microsoft Fluent Emoji 3D, MIT licence, via @lobehub/fluent-emoji-3d).
+   Faces are swapped for whole, realistic animals (cat face > cat). If a picture is missing, the emoji stays. */
+const EMO=new Set('1f303 1f308 1f30d 1f319 1f327 1f332 1f333 1f337 1f338 1f33b 1f33d 1f344 1f356 1f35e 1f374 1f381 1f382 1f384 1f388 1f3a1 1f3a2 1f3a9 1f3aa 1f3b8 1f3b9 1f3c6 1f3d6 1f3d9 1f3da 1f3db 1f3e0 1f3e1 1f3e2 1f3e5 1f3ea 1f3eb 1f3ee 1f3f0 1f400 1f401 1f404 1f405 1f407 1f408 1f409 1f40b 1f40c 1f40e 1f410 1f411 1f412 1f414 1f415 1f416 1f418 1f41a 1f41b 1f41c 1f41d 1f41f 1f420 1f422 1f424 1f427 1f42d 1f430 1f431 1f432 1f436 1f437 1f438 1f439 1f444 1f44d 1f451 1f45c 1f478 1f47b 1f497 1f4a1 1f4d6 1f4da 1f4e6 1f4fa 1f550 1f570 1f578 1f58a 1f5bc 1f5fa 1f5fc 1f680 1f682 1f68c 1f690 1f692 1f697 1f69a 1f6a2 1f6a9 1f6cb 1f6cf 1f6d6 1f6e3 1f916 1f934 1f941 1f950 1f95a 1f95b 1f980 1f981 1f984 1f986 1f987 1f988 1f98a 1f992 1f993 1f9a9 1f9b4 1f9b6 1f9b8 1f9c0 1f9d1-200d-1f680 1f9d9 1f9da 1f9dc 1f9e2 1f9e5 1f9e6 1f9f0 1f9f8 1fa81 1fa91 1fa99 1faa8 1fab4 1fae7 2600 2601 2603 2615 26bd 26cf 26ea 26f2 26f5 26fa 270b 2b50 33-20e3'.split(' '));
+const EMO_ALIAS={'1f431':'1f408','1f436':'1f415','1f437':'1f416','1f42e':'1f404','1f42d':'1f401','1f430':'1f407','1f42f':'1f405','1f434':'1f40e','1f435':'1f412','1f411':'1f411'};
+const emoKey=e=>{const k=[...e].map(c=>c.codePointAt(0)).filter(c=>c!==0xfe0f).map(c=>c.toString(16)).join('-');return EMO_ALIAS[k]&&EMO.has(EMO_ALIAS[k])?EMO_ALIAS[k]:k};
+const emoSrc=e=>{const k=emoKey(e);return EMO.has(k)?'img/'+k+'.webp':null};
+const EMO_RX=/(?:[0-9#*]\uFE0F?\u20E3)|(?:\p{Extended_Pictographic}(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}]|\u200D\p{Extended_Pictographic}\uFE0F?)*)/gu;
+function picturize(root){
+  if(!root||root.nodeType!==1||root.closest&&root.closest('script,style,textarea,.noimg'))return;
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),hits=[];let n;
+  while((n=tw.nextNode())){EMO_RX.lastIndex=0;if(EMO_RX.test(n.data)&&!n.parentNode.closest('script,style,textarea,svg,.noimg'))hits.push(n)}
+  hits.forEach(t=>{const fr=document.createDocumentFragment();let last=0,m;EMO_RX.lastIndex=0;const d=t.data;
+    while((m=EMO_RX.exec(d))){const src=emoSrc(m[0]);if(!src)continue;if(m.index>last)fr.appendChild(document.createTextNode(d.slice(last,m.index)));
+      const im=document.createElement('img');im.className='emo';im.src=src;im.alt='';im.draggable=false;im.dataset.e=m[0];im.onerror=()=>im.replaceWith(document.createTextNode(m[0]));fr.appendChild(im);last=m.index+m[0].length}
+    if(!last)return;if(last<d.length)fr.appendChild(document.createTextNode(d.slice(last)));t.replaceWith(fr)});
+}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){if(m.target.parentNode)picturize(m.target.parentNode)}else m.addedNodes.forEach(x=>{if(x.nodeType===1)picturize(x);else if(x.nodeType===3&&x.parentNode)picturize(x.parentNode)})}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+document.addEventListener('DOMContentLoaded',()=>picturize(document.body));setTimeout(()=>picturize(document.body),0);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=(a,n)=>shuffle(a).slice(0,n);
@@ -1290,13 +1310,15 @@ const W3=(()=>{
   function emojiTex(e,f){
     const k=e+'|'+f;if(texC[k])return texC[k];
     const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
-    x.font='100px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='alphabetic';
-    x.fillText(e,64,108);
-    if(f){const d=x.getImageData(0,0,128,128),p=d.data,M=fmat(f);
+    const t=new THREE.CanvasTexture(c);t.anisotropy=2;texC[k]=t;
+    const tint=()=>{if(f){const d=x.getImageData(0,0,128,128),p=d.data,M=fmat(f);
       for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const r=p[i],g=p[i+1],b=p[i+2];
         p[i]=M[0]*r+M[1]*g+M[2]*b;p[i+1]=M[3]*r+M[4]*g+M[5]*b;p[i+2]=M[6]*r+M[7]*g+M[8]*b}
-      x.putImageData(d,0,0)}
-    const t=new THREE.CanvasTexture(c);t.anisotropy=2;return texC[k]=t;
+      x.putImageData(d,0,0)}t.needsUpdate=true};
+    const glyph=()=>{x.font='100px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='alphabetic';x.fillText(e,64,108);tint()};
+    const src=emoSrc(e);
+    if(src){const im=new Image();im.onload=()=>{x.clearRect(0,0,128,128);x.drawImage(im,4,4,120,120);try{tint()}catch(_){t.needsUpdate=true}};im.onerror=glyph;im.src=src}else glyph();
+    return t;
   }
   function textTex(s){
     const c=document.createElement('canvas');c.width=256;c.height=96;const x=c.getContext('2d');
@@ -2338,9 +2360,11 @@ const LEVELS=[
  {make:()=>{const x=ri(105,795),y=ri(15,999-x);return coin()?sAdd(x,y,PL.dec,2):sSub(x+y,ri(12,x),PL.dec,2)}},
  {make:()=>{if(coin()){const x=ri(12,99),y=ri(11,99);return sMul(x,y,PL.whole4)}const y=ri(11,25),x=ri(4,Math.floor(999/y));return sDiv(x,y,PL.whole4)}},
  {make:()=>coin()?sq(ri(3,15)):(p=>pct(p,p===25||p===75?4*ri(3,40):p===20?5*ri(3,40):10*ri(2,30)))(rnd([10,20,25,50,75]))}];
-const START={little:4,big:13};
+// one grade ahead: little is in grade 1 (starts at Grade 2, level 4), big is in grade 5 (starts at Grade 6, level 14)
+const START={little:4,big:14};
 const ML=()=>{const p=P();if(!p.math)p.math={max:START[S.mode]};
-  if(p.math.v!==3){p.math.max=Math.max([0,1,2,3,4,5,6,7,7][Math.min(8,p.math.max||1)]||1,START[S.mode]);p.math.cur=p.math.max;p.math.v=3;save()}
+  if(!p.math.v||p.math.v<3)p.math.max=[0,1,2,3,4,5,6,7,7][Math.min(8,p.math.max||1)]||1;
+  if((p.math.v||0)<4){p.math.max=Math.max(p.math.max||1,START[S.mode]);p.math.cur=p.math.max;p.math.v=4;save()}
   p.math.cur=Math.min(p.math.cur||p.math.max,p.math.max);return p.math};
 const lv=()=>LEVELS[ML().cur-1];
 const usesChoice=()=>!!lv().choice||X.phase==='ask'&&!X.q.stamp&&X.left<=20&&ML().cur<=2;
