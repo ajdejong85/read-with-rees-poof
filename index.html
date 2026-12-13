@@ -306,6 +306,16 @@ button.tile.wig{animation:shake .35s}
 .nextb{min-width:200px}
 @keyframes mpop{40%{transform:scale(1.35)}}
 #mxshelf{flex:1;display:flex;flex-direction:column;gap:12px}#mxshelf h2{font-size:clamp(22px,5vw,30px);color:var(--deep);flex:1}
+#math .frac{display:inline-flex;flex-direction:column;align-items:center;font-size:.62em;line-height:1}#math .frac b:first-child{border-bottom:3px solid currentColor;padding:0 4px}
+#math sup{font-size:.55em;align-self:flex-start}
+.mgrade{grid-column:1/-1;margin:0;font:600 16px Fredoka,sans-serif;opacity:.8}
+.mhrow{display:flex;gap:8px;flex-wrap:wrap}
+.pad.dec .go{grid-column:1/-1}
+.mhelp{position:absolute;inset:10px;display:grid;place-items:center;background:rgba(18,52,58,.45);border-radius:20px;z-index:5}
+.mhelp .hin{background:var(--panel);color:var(--ink);border-radius:24px;padding:16px;width:min(520px,100%);display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.mhelp .hh{display:flex;align-items:center;gap:10px}.mhelp .hh svg{width:56px;height:56px}.mhelp .hh b{flex:1;font:600 20px Fredoka,sans-serif}
+.mhelp .hstep{font:600 clamp(18px,4vw,24px)/1.35 Fredoka,sans-serif;margin:0}
+.mhelp .hbtns{display:flex;gap:10px}.mhelp .hbtns .btn{flex:1}
 #mxend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
 #mxend svg.big{width:min(220px,50vw)}
 #mxend h2{font-size:clamp(34px,8vw,50px);color:var(--deep)}
@@ -419,6 +429,7 @@ button.tile.wig{animation:shake .35s}
       <canvas id="mxcv"></canvas>
       <div class="mpip"><svg id="mxpip" viewBox="0 0 200 200"><use href="#rees"/></svg><div class="bub" id="mxbub"></div></div>
       <div class="mans" id="mxans"></div>
+      <div class="mhelp hide" id="mxhelpbox"></div>
     </div>
   </section>
 
@@ -2208,33 +2219,37 @@ function crush(){
 /* ---------- math: block tower sums (Rees builds a tower, the child knocks blocks off with a ball) ---------- */
 const MT={
  en:{math:'Math',shelf:'Choose your math work',level:(n,x)=>`Level ${n}: ${x}`,practice:['Block towers','Solve the sum, Rees builds the tower, then knock blocks off'],test:'Level test',testD:n=>`Pass it to open level ${n}`,testLast:'Show what you know',
+  grade:g=>g===0?'Kindergarten':`Grade ${g}`,
   shelfbub:n=>`Hello ${n}! Which math work would you like to do?`,revisit:'Practising an easier level is a great idea too.',
-  levels:['Up to 10','Up to 20','Tens up to 50','Up to 100','Times tables 2, 5 and 10','All times tables','Sharing equally','Dividing up to 100'],
-  ask:{'+':'How many blocks are there? Count them if you like.','×':'How many blocks are there in all?','÷':n=>`Rees will share them into ${n} equal rows. How many in each row?`,'-':'Take away the crossed-out blocks. How many are left?'},
-  say:{'+':(a,b)=>`${a} plus ${b} is how many?`,'×':(a,b)=>`${a} times ${b} is how many?`,'÷':(a,b)=>`${a} divided by ${b} is how many?`,'-':(a,b)=>`${a} minus ${b} is how many?`},
-  sayAns:{'+':(a,b,c)=>`${a} plus ${b} is ${c}`,'×':(a,b,c)=>`${a} times ${b} is ${c}`,'÷':(a,b,c)=>`${a} divided by ${b} is ${c}`,'-':(a,b,c)=>`${a} minus ${b} is ${c}`},
+  levels:['Up to 10','Up to 20','Tens and ones to 100','Hundreds up to 1000','Equal groups of 2, 5 and 10','All times tables','Sharing and dividing','Thousands with exchanging','Multiply big numbers','Long division','Fractions of a number','Decimals','Two-digit multiply and divide','Squares and percentages'],
+  ask:{'+':'How much is it altogether?','×':'How much is it altogether?','÷':n=>`Share it into ${n} equal parts. How much is in each part?`,'-':'Take away. How much is left?','of':'How many blocks is that?','²':'How many blocks make this square?','%':'Work out the percentage.'},
+  say:{'+':(a,b)=>`${a} plus ${b} is how much?`,'×':(a,b)=>`${a} times ${b} is how much?`,'÷':(a,b)=>`${a} divided by ${b} is how much?`,'-':(a,b)=>`${a} minus ${b} is how much?`,'of':(a,b)=>`${a} of ${b} is how many?`,'²':a=>`${a} squared is how much?`,'%':(a,b)=>`${a} percent of ${b} is how much?`},
+  sayAns:{'+':(a,b,c)=>`${a} plus ${b} is ${c}`,'×':(a,b,c)=>`${a} times ${b} is ${c}`,'÷':(a,b,c)=>`${a} divided by ${b} is ${c}`,'-':(a,b,c)=>`${a} minus ${b} is ${c}`,'of':(a,b,c)=>`${a} of ${b} is ${c}`,'²':(a,b,c)=>`${a} squared is ${c}`,'%':(a,b,c)=>`${a} percent of ${b} is ${c}`},
   build:'Yes! Watch me build the tower.',aim:'Pull the ball back, aim at the tower, and let go.',aimBig:'Pull back, aim, and let go.',
   short:'Almost! Pull back a bit further.',high:'Too high! Try a little softer.',low:'Aim a little higher.',held:'The tower wobbled but stayed up. Throw a bit harder!',
-  fell:n=>n===1?'1 block fell off. How many are left?':`${n} blocks fell off. How many are left?`,
-  count:'Count with me',countOK:'Count them again',retry:['Let\'s count them together.','Have another look.'],retryLeft:'Count the blocks that are still on the crate.',
-  praise:['Yes, that is it.','You worked it out.','That\'s right, well counted.','Yes! You found it.'],
+  fell:v=>`You knocked off ${v}. How much is left on the crate?`,
+  count:'Count with me',countOK:'Count them again',help:'Show me how',retry:['Let\'s count them together.','Have another look.','Tap Show me how and I\'ll help.'],retryLeft:'Count the blocks that are still on the crate.',
+  praise:['Yes, that is it.','You worked it out.','That\'s right, well done.','Yes! You found it.'],
   next:'Next tower',nextQ:'Next',finish:'Finish',fin:'You finished your math work.',endp:(n,b)=>`You earned ${n} stars. You have ${b} stars to spend in your world.`,again:'Do it again',home:'Choose other work',toworld:'Go to my world',
   testGo:'Show me what you know. Take your time.',pass:n=>`You passed! Level ${n} is open now.`,passLast:'You passed the last level. You are a math hero!',passp:'You earned 3 extra stars.',notyet:'Not quite yet. Practise with the block towers, then try again.',notyetp:'Every try makes your brain stronger.',
-  enter:'OK',del:'Delete',nophys:'The throwing game needs an internet connection the first time. Please try again later.'},
+  enter:'OK',del:'Delete',nophys:'The throwing game needs an internet connection the first time. Please try again later.',
+  hb:{back:'Back',next:'Next',go:'Let me try',title:'Rees shows you how'}},
  nl:{math:'Rekenen',shelf:'Kies je rekenwerkje',level:(n,x)=>`Niveau ${n}: ${x}`,practice:['Blokkentorens','Los de som op, Rees bouwt de toren, gooi dan blokken eraf'],test:'Niveautoets',testD:n=>`Haal hem en niveau ${n} gaat open`,testLast:'Laat zien wat je kunt',
+  grade:g=>`Groep ${g+2}`,
   shelfbub:n=>`Hoi ${n}! Welk rekenwerkje wil je doen?`,revisit:'Een makkelijker niveau oefenen is ook een goed idee.',
-  levels:['Tot 10','Tot 20','Tientallen tot 50','Tot 100','Tafels van 2, 5 en 10','Alle tafels','Eerlijk verdelen','Delen tot 100'],
-  ask:{'+':'Hoeveel blokken zijn er? Je mag ze tellen.','×':'Hoeveel blokken zijn er samen?','÷':n=>`Rees verdeelt ze in ${n} gelijke rijen. Hoeveel komen er in elke rij?`,'-':'Haal de doorgestreepte blokken weg. Hoeveel blijven er over?'},
-  say:{'+':(a,b)=>`${a} plus ${b} is hoeveel?`,'×':(a,b)=>`${a} keer ${b} is hoeveel?`,'÷':(a,b)=>`${a} gedeeld door ${b} is hoeveel?`,'-':(a,b)=>`${a} min ${b} is hoeveel?`},
-  sayAns:{'+':(a,b,c)=>`${a} plus ${b} is ${c}`,'×':(a,b,c)=>`${a} keer ${b} is ${c}`,'÷':(a,b,c)=>`${a} gedeeld door ${b} is ${c}`,'-':(a,b,c)=>`${a} min ${b} is ${c}`},
+  levels:['Tot 10','Tot 20','Tientallen en eenheden tot 100','Honderdtallen tot 1000','Groepjes van 2, 5 en 10','Alle tafels','Verdelen en delen','Duizendtallen met inwisselen','Grote getallen vermenigvuldigen','Staartdelen','Breuken van een getal','Kommagetallen','Vermenigvuldigen en delen met twee cijfers','Kwadraten en procenten'],
+  ask:{'+':'Hoeveel is het samen?','×':'Hoeveel is het samen?','÷':n=>`Verdeel het in ${n} gelijke delen. Hoeveel is elk deel?`,'-':'Haal weg. Hoeveel blijft er over?','of':'Hoeveel blokken is dat?','²':'Hoeveel blokken maken dit vierkant?','%':'Reken het percentage uit.'},
+  say:{'+':(a,b)=>`${a} plus ${b} is hoeveel?`,'×':(a,b)=>`${a} keer ${b} is hoeveel?`,'÷':(a,b)=>`${a} gedeeld door ${b} is hoeveel?`,'-':(a,b)=>`${a} min ${b} is hoeveel?`,'of':(a,b)=>`${a} van ${b} is hoeveel?`,'²':a=>`${a} in het kwadraat is hoeveel?`,'%':(a,b)=>`${a} procent van ${b} is hoeveel?`},
+  sayAns:{'+':(a,b,c)=>`${a} plus ${b} is ${c}`,'×':(a,b,c)=>`${a} keer ${b} is ${c}`,'÷':(a,b,c)=>`${a} gedeeld door ${b} is ${c}`,'-':(a,b,c)=>`${a} min ${b} is ${c}`,'of':(a,b,c)=>`${a} van ${b} is ${c}`,'²':(a,b,c)=>`${a} in het kwadraat is ${c}`,'%':(a,b,c)=>`${a} procent van ${b} is ${c}`},
   build:'Ja! Kijk, ik bouw de toren.',aim:'Trek de bal naar achteren, mik op de toren en laat los.',aimBig:'Trek naar achteren, mik en laat los.',
   short:'Bijna! Trek iets verder naar achteren.',high:'Te hoog! Probeer het iets zachter.',low:'Mik iets hoger.',held:'De toren wiebelde maar bleef staan. Gooi iets harder!',
-  fell:n=>n===1?'Er is 1 blok gevallen. Hoeveel zijn er nog over?':`Er zijn ${n} blokken gevallen. Hoeveel zijn er nog over?`,
-  count:'Tel met mij',countOK:'Tel nog een keer',retry:['Laten we samen tellen.','Kijk nog eens goed.'],retryLeft:'Tel de blokken die nog op de kist staan.',
-  praise:['Ja, dat klopt.','Je hebt het uitgerekend.','Goed geteld.','Ja! Je hebt het gevonden.'],
+  fell:v=>`Je hebt ${v} eraf gegooid. Hoeveel staat er nog op de kist?`,
+  count:'Tel met mij',countOK:'Tel nog een keer',help:'Laat zien hoe',retry:['Laten we samen tellen.','Kijk nog eens goed.','Tik op Laat zien hoe, dan help ik je.'],retryLeft:'Tel de blokken die nog op de kist staan.',
+  praise:['Ja, dat klopt.','Je hebt het uitgerekend.','Goed gedaan.','Ja! Je hebt het gevonden.'],
   next:'Volgende toren',nextQ:'Volgende',finish:'Klaar',fin:'Je rekenwerkje is af.',endp:(n,b)=>`Je hebt ${n} sterren verdiend. Je hebt ${b} sterren om uit te geven in je wereld.`,again:'Nog een keer',home:'Ander werkje kiezen',toworld:'Naar mijn wereld',
   testGo:'Laat maar zien wat je kunt. Neem je tijd.',pass:n=>`Je bent geslaagd! Niveau ${n} is nu open.`,passLast:'Je hebt het laatste niveau gehaald. Je bent een rekenheld!',passp:'Je krijgt 3 extra sterren.',notyet:'Nog niet helemaal. Oefen met de blokkentorens en probeer het daarna opnieuw.',notyetp:'Elke poging maakt je brein sterker.',
-  enter:'OK',del:'Wissen',nophys:'Het gooispel heeft de eerste keer internet nodig. Probeer het later nog eens.'}};
+  enter:'OK',del:'Wissen',nophys:'Het gooispel heeft de eerste keer internet nodig. Probeer het later nog eens.',
+  hb:{back:'Terug',next:'Verder',go:'Ik probeer het',title:'Rees laat zien hoe het moet'}}};
 {
 const mt=()=>MT[L()];
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -2245,40 +2260,76 @@ function tone(f,d,type,vol,f2,delay){const a=ac();if(!a)return;const t0=a.curren
 const sfx={throw:()=>tone(300,.25,'triangle',.08,700),hit:()=>{tone(140,.25,'sine',.3,60);tone(90,.18,'square',.05,50)},
  ok:()=>{tone(660,.18,'sine',.15);tone(880,.3,'sine',.15,null,.14)},tick:n=>tone(500+n*18,.09,'sine',.08),soft:()=>tone(260,.2,'sine',.08,200),place:n=>tone(330+n*12,.08,'triangle',.07)};
 
-/* ---------- levels: each makes one question; the tower is built from its blocks ---------- */
-// Colours follow the Montessori bead material: bead-stair colours for 1 to 9, gold for ten.
+/* ---------- numbers ---------- */
+// Values are kept as whole numbers of the smallest place (hundredths on the decimals level), so sums stay exact.
+const fmtV=(v,dp)=>{let s=dp?(v/10**dp).toFixed(dp):String(v);return L()==='nl'?s.replace('.',','):s};
+// Bead-stair colours for 1 to 9 and gold for ten (unit blocks); stamp-game colours for place values (Montessori).
 const BEAD={1:'#e53935',2:'#43a047',3:'#f06ba8',4:'#fdd835',5:'#4fc3f7',6:'#8e44ad',7:'#f4f1ea',8:'#8d5a3b',9:'#1f3f99',10:'#f2b705'};
-const GOLD='#f2b705',TEAL='#21a3a3',NLV=8,TESTN=6,PASSN=5;
-const addQ=(c,a,cols,ca,cb)=>({op:'+',a,b:c-a,ans:c,n:c,cols,groups:[{n:a,c:ca,per:cols},{n:c-a,c:cb,per:cols}]});
-const subQ=(c,k,cols,col)=>({op:'-',a:c,b:k,ans:c-k,n:c,cols,groups:[{n:c-k,c:col,per:cols},{n:k,c:col,per:cols,gone:1}]});
-const mulQ=(a,b)=>({op:'×',a,b,ans:a*b,n:a*b,cols:b,groups:Array.from({length:a},()=>({n:b,c:BEAD[b],per:b}))});
-const divQ=(a,b)=>({op:'÷',a:a*b,b:a,ans:b,n:a*b,cols:b,groups:[{n:a*b,c:'#d9cbb0',per:a}],buildC:BEAD[b]});
+const GOLD='#f2b705',TEAL='#21a3a3',SAND='#d9cbb0';
+const PLACE={1000:'#1f7a3a',100:'#e0393e',10:'#2f6fdf',1:'#3aa655',0.1:'#2f6fdf',0.01:'#e0393e'};
+const PN={en:{1000:['thousands','thousand'],100:['hundreds','hundred'],10:['tens','ten'],1:['ones','one'],0.1:['tenths','tenth'],0.01:['hundredths','hundredth']},
+ nl:{1000:['duizendtallen','duizendtal'],100:['honderdtallen','honderdtal'],10:['tientallen','tiental'],1:['eenheden','eenheid'],0.1:['tienden','tiende'],0.01:['honderdsten','honderdste']}};
+const NLV=14,TESTN=6,PASSN=5;
+const GRADE=[0,1,1,2,2,3,3,4,4,4,4,5,5,6];
+// unit blocks: a group of n blocks laid in rows of `per`
+const ug=(n,c,per,gone)=>({items:Array.from({length:n},(_,k)=>({c,gx:k%per,gy:Math.floor(k/per),gone:!!gone,val:1}))});
+// stamp blocks: one column per place value, like the Montessori stamp game
+const PL={whole3:[100,10,1],whole4:[1000,100,10,1],dec:[1,0.1,0.01]};
+function digitsOf(v,places,dp){const u=places.map(p=>Math.round(p*10**dp));let r=v;return u.map(x=>{const d=Math.floor(r/x);r-=d*x;return d})}
+function sg(v,places,dp){const ds=digitsOf(v,places,dp),items=[];places.forEach((p,ci)=>{for(let k=0;k<ds[ci];k++)items.push({c:PLACE[p],label:String(p).replace('.',L()==='nl'?',':'.'),val:Math.round(p*10**dp),gx:ci,gy:k})});return {items}}
+const unitTower=(n,cols,colorOf)=>Array.from({length:n},(_,k)=>({c:colorOf(k),val:1,col:k%cols,row:Math.floor(k/cols)}));
+function stampTower(v,places,dp){return sg(v,places,dp).items.map(it=>({c:it.c,label:it.label,val:it.val,col:it.gx,row:it.gy}))}
+
+/* ---------- question makers ---------- */
+// q: op, a, b (shown), ans (value), dp, groups (the pile), tower (blocks Rees builds), cols
+function uAdd(c,a,cols,ca,cb){return {op:'+',a,b:c-a,ans:c,groups:[ug(a,ca,cols),ug(c-a,cb,cols)],cols,tower:unitTower(c,cols,k=>k<a?ca:cb)}}
+function uSub(c,k,cols,col){return {op:'-',a:c,b:k,ans:c-k,groups:[{items:[...ug(c-k,col,cols).items,...ug(k,col,cols,1).items.map((it,j)=>({...it,gx:(c-k+j)%cols,gy:Math.floor((c-k+j)/cols)}))]}],cols,tower:unitTower(c-k,cols,()=>col)}}
+function uMul(a,b){return {op:'×',a,b,ans:a*b,groups:Array.from({length:a},()=>ug(b,BEAD[b],b)),cols:b,tower:unitTower(a*b,b,()=>BEAD[b])}}
+function uDiv(a,b){return {op:'÷',a:a*b,b:a,ans:b,groups:[ug(a*b,SAND,a)],cols:b,tower:unitTower(a*b,b,()=>BEAD[b]),recolor:1}}
+function sAdd(x,y,places,dp){dp=dp||0;return {op:'+',a:x,b:y,ans:x+y,dp,groups:[sg(x,places,dp),sg(y,places,dp)],cols:places.length,places,tower:stampTower(x+y,places,dp),stamp:1}}
+function sSub(x,y,places,dp){dp=dp||0;return {op:'-',a:x,b:y,ans:x-y,dp,groups:[sg(x,places,dp)],cols:places.length,places,tower:stampTower(x-y,places,dp),stamp:1}}
+function sMul(x,y,places){return {op:'×',a:x,b:y,ans:x*y,groups:y<=4?Array.from({length:y},()=>sg(x,places,0)):[],cols:places.length,places,tower:stampTower(x*y,places,0),stamp:1}}
+function sDiv(x,y,places){return {op:'÷',a:x*y,b:y,ans:x,groups:[sg(x*y,places,0)],cols:places.length,places,tower:stampTower(x,places,0),stamp:1}}
+function fracOf(n,d,m){const per=m/d;return {op:'of',a:`${n}/${d}`,num:n,den:d,b:m,ans:n*per,groups:[{items:Array.from({length:m},(_,k)=>({c:Math.floor(k/per)<n?'#ff8a3d':SAND,gx:k%per,gy:Math.floor(k/per),val:1}))}],cols:per,tower:unitTower(n*per,per,()=>'#ff8a3d')}}
+function sq(n){return {op:'²',a:n,b:2,ans:n*n,groups:n<=9?[ug(n*n,BEAD[n]||GOLD,n)]:[],cols:n<=9?n:4,places:n<=9?null:PL.whole3,tower:n<=9?unitTower(n*n,n,()=>BEAD[n]):stampTower(n*n,PL.whole3,0),stamp:n>9?1:0}}
+function pct(p,m){return {op:'%',a:p,b:m,ans:p*m/100,groups:[],cols:3,places:PL.whole3,tower:stampTower(p*m/100,PL.whole3,0),stamp:1}}
+const coin=()=>Math.random()<.5;
 const LEVELS=[
- {choice:1,make:t=>{const c=ri(4,10),a=ri(1,c-1);return t&&Math.random()<.5?subQ(c,ri(1,c-1),5,BEAD[c]||GOLD):addQ(c,a,2,BEAD[a],BEAD[c-a])}},
- {choice:1,make:t=>{const c=ri(11,20),a=ri(3,c-3);return t&&Math.random()<.5?subQ(c,ri(2,c-2),5,TEAL):addQ(c,a,5,GOLD,TEAL)}},
- {make:t=>{const c=ri(21,50),a=ri(10,c-6);return t&&Math.random()<.5?subQ(c,ri(5,c-10),10,TEAL):addQ(c,a,10,GOLD,TEAL)}},
- {make:t=>{const c=ri(45,100),a=ri(15,c-12);return t&&Math.random()<.5?subQ(c,ri(8,c-20),10,TEAL):addQ(c,a,10,GOLD,TEAL)}},
- {make:()=>{const b=rnd([2,5,10]);return mulQ(ri(2,b===10?5:6),b)}},
- {make:()=>mulQ(ri(2,9),ri(2,9))},
- {make:()=>divQ(ri(2,5),ri(2,6))},
- {make:t=>t&&Math.random()<.4?mulQ(ri(3,9),ri(3,9)):divQ(ri(2,9),ri(2,9))}];
-const ML=()=>{const p=P();if(!p.math)p.math={max:S.mode==='big'?3:1};p.math.cur=Math.min(p.math.cur||p.math.max,p.math.max);return p.math};
+ {choice:1,make:t=>{const c=ri(4,10),a=ri(1,c-1);return t&&coin()?uSub(c,ri(1,c-1),5,BEAD[c]||GOLD):uAdd(c,a,2,BEAD[a],BEAD[c-a])}},
+ {choice:1,make:t=>{const c=ri(11,20),a=ri(3,c-3);return t&&coin()?uSub(c,ri(2,c-2),5,TEAL):uAdd(c,a,5,GOLD,TEAL)}},
+ {make:t=>{const c=ri(30,100),a=ri(11,c-11);return t&&coin()?uSub(c,ri(8,c-12),10,TEAL):uAdd(c,a,10,GOLD,TEAL)}},
+ {make:()=>{const x=ri(120,780),y=ri(30,999-x);return coin()?sAdd(x,y,PL.whole3):sSub(x+y,ri(25,x),PL.whole3)}},
+ {make:()=>{const b=rnd([2,5,10]);return uMul(ri(2,b===10?5:6),b)}},
+ {make:()=>uMul(ri(2,9),ri(2,9))},
+ {make:t=>t&&Math.random()<.3?uMul(ri(3,9),ri(3,9)):uDiv(ri(2,9),ri(2,9))},
+ {make:()=>{const x=ri(1200,6500),y=ri(400,9999-x);return coin()?sAdd(x,y,PL.whole4):sSub(x+y,ri(300,x),PL.whole4)}},
+ {make:()=>{const y=ri(2,9),x=ri(102,Math.floor(9999/y));return sMul(x,y,PL.whole4)}},
+ {make:()=>{const y=ri(2,9),x=ri(12,Math.floor(999/y));return sDiv(x,y,PL.whole4)}},
+ {make:()=>{const d=rnd([2,3,4,5,6,8,10]),n=ri(1,d-1),per=ri(2,d>=8?4:6);return fracOf(n,d,d*per)}},
+ {make:()=>{const x=ri(105,795),y=ri(15,999-x);return coin()?sAdd(x,y,PL.dec,2):sSub(x+y,ri(12,x),PL.dec,2)}},
+ {make:()=>{if(coin()){const x=ri(12,99),y=ri(11,99);return sMul(x,y,PL.whole4)}const y=ri(11,25),x=ri(4,Math.floor(999/y));return sDiv(x,y,PL.whole4)}},
+ {make:()=>coin()?sq(ri(3,15)):(p=>pct(p,p===25||p===75?4*ri(3,40):p===20?5*ri(3,40):10*ri(2,30)))(rnd([10,20,25,50,75]))}];
+const START={little:4,big:13};
+const ML=()=>{const p=P();if(!p.math)p.math={max:START[S.mode]};
+  if(p.math.v!==3){p.math.max=Math.max([0,1,2,3,4,5,6,7,7][Math.min(8,p.math.max||1)]||1,START[S.mode]);p.math.cur=p.math.max;p.math.v=3;save()}
+  p.math.cur=Math.min(p.math.cur||p.math.max,p.math.max);return p.math};
 const lv=()=>LEVELS[ML().cur-1];
-const usesChoice=()=>!!lv().choice||X.phase==='ask'&&S.mode==='little'&&X.left<=20;
+const usesChoice=()=>!!lv().choice||X.phase==='ask'&&!X.q.stamp&&X.left<=20&&ML().cur<=2;
 const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16,gg=n>>8&255,b=n&255;return (r*299+gg*587+b*114)/1000>150?'#12343a':'#fff'};
 
-const X={round:0,earned:0,q:null,phase:'idle',knocked:0,left:0,typed:'',last:'',counted:[],test:false,first:0,tried:false};
+const X={round:0,earned:0,q:null,phase:'idle',knocked:0,left:0,total:0,typed:'',last:'',counted:[],test:false,first:0,tried:false};
 const target=()=>X.phase==='add'?X.q.ans:X.left;
+const dp=()=>X.q&&X.q.dp||0;
 
 /* ---------- math shelf: level path, block towers, level test ---------- */
 function mathShelf(){
   const tt=mt(),m=ML();X.phase='idle';
   $('mxsht').textContent=tt.level(m.cur,tt.levels[m.cur-1]);$('mxshbal').textContent=bal();
   $('mxpath').innerHTML=tt.levels.map((x,i)=>{const n=i+1,cls=n<m.max?'ok':n===m.max?'now':'lock';return `<button class="pt ${cls}${n===m.cur?' cur':''}" data-s="${n}" ${n>m.max?'disabled':''} aria-label="${esc(tt.level(n,x))}">${n<m.max?'✓':n}</button>`}).join('');
-  const ic=['+','−','×','÷'],pv=m.cur<=4?ic[0]+' '+ic[1]:m.cur<=6?ic[2]:ic[3];
-  $('mxworks').innerHTML=`<button class="work" data-w="practice"><div class="pv" style="font-size:44px">${pv}</div><b>${esc(tt.practice[0])}</b><span>${esc(tt.practice[1])}</span></button>`
-   +`<button class="work test" data-w="test">${m.cur<m.max?'<span class="dn">✓</span>':''}<div class="pv"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M12 2l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 15.5 6.7 18.4l1.2-6L3.4 8.3l6-.7z" fill="#ffd23f" stroke="#c99700" stroke-width="1.2"/></svg></div><b>${esc(tt.test)}</b><span>${esc(m.cur<NLV?tt.testD(m.cur+1):tt.testLast)}</span></button>`;
-  $('mxshbub').textContent=m.cur<m.max?tt.revisit:tt.shelfbub(heroName());
+  const c=m.cur,pv=c<=4||c===8||c===12?'+ −':c<=6||c===9?'×':c===11?'½':c===14?'%':'÷';
+  $('mxworks').innerHTML=`<p class="mgrade">${esc(tt.grade(GRADE[c-1]))}</p><button class="work" data-w="practice"><div class="pv" style="font-size:44px">${pv}</div><b>${esc(tt.practice[0])}</b><span>${esc(tt.practice[1])}</span></button>`
+   +`<button class="work test" data-w="test">${c<m.max?'<span class="dn">✓</span>':''}<div class="pv"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M12 2l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 15.5 6.7 18.4l1.2-6L3.4 8.3l6-.7z" fill="#ffd23f" stroke="#c99700" stroke-width="1.2"/></svg></div><b>${esc(tt.test)}</b><span>${esc(c<NLV?tt.testD(c+1):tt.testLast)}</span></button>`;
+  $('mxshbub').textContent=c<m.max?tt.revisit:tt.shelfbub(heroName());
   show('mxshelf');
 }
 window.startMath=mathShelf;
@@ -2286,25 +2337,31 @@ $('mxpath').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)r
 $('mxworks').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;ac();X.test=b.dataset.w==='test';beginMath()};
 $('mxshquit').onclick=()=>home();
 function beginMath(){X.round=0;X.earned=0;X.first=0;show('math');if(!window.Matter&&!X.test){bub(mt().nophys);return}newRound()}
-$('mxquit').onclick=()=>{X.phase='idle';mathShelf()};
+$('mxquit').onclick=()=>{X.phase='idle';closeHelp();mathShelf()};
 $('mxagain').onclick=beginMath;$('mxhome').onclick=mathShelf;$('mxworld').onclick=()=>world();
 
 function bub(x,m){$('mxbub').textContent=x;if(m)mood(m)}
 const chip=(n,c,st)=>`<span class="n${st?' pop':''}"${c?` style="background:${c};color:${ink(c)}"`:''}>${n}</span>`;
 const OPS={'+':'+','-':'−','×':'×','÷':'÷'};
-function eqQ(show){const q=X.q,g=q.groups,ca=q.op==='+'?g[0].c:q.op==='×'?null:null,cb=q.op==='+'?g[1].c:q.op==='×'?BEAD[q.b]:null;
-  $('mxeq').innerHTML=`${chip(q.a,ca)}<span>${OPS[q.op]}</span>${chip(q.b,cb)}<span>=</span>${show?chip(q.ans,null,1):`<span class="gap">${X.typed||'?'}</span>`}`}
-function eqSub(ans){$('mxeq').innerHTML=`${chip(X.q.n)}<span>−</span>${chip(X.knocked,'#ff5a5f',1)}<span>=</span>${ans==null?`<span class="gap">${X.typed||'?'}</span>`:chip(ans,'#1fae6b',1)}`}
+const fv=v=>fmtV(v,dp());
+function eqQ(show){const q=X.q,ans=show?chip(fv(q.ans),null,1):`<span class="gap">${X.typed||'?'}</span>`;let h;
+  if(q.op==='of')h=`<span class="frac"><b>${q.num}</b><b>${q.den}</b></span><span>${L()==='nl'?'van':'of'}</span>${chip(q.b)}`;
+  else if(q.op==='²')h=`${chip(q.a)}<sup>2</sup>`;
+  else if(q.op==='%')h=`${chip(q.a+'%')}<span>${L()==='nl'?'van':'of'}</span>${chip(q.b)}`;
+  else{const g=q.groups,ca=q.op==='+'&&!q.stamp?g[0].items[0].c:null,cb=q.op==='+'&&!q.stamp?g[1].items[0].c:q.op==='×'&&!q.stamp?BEAD[q.b]:null;h=`${chip(fv(q.a),ca)}<span>${OPS[q.op]}</span>${chip(fv(q.b),cb)}`}
+  $('mxeq').innerHTML=`${h}<span>=</span>${ans}`}
+function eqSub(ans){$('mxeq').innerHTML=`${chip(fv(X.total))}<span>−</span>${chip(fv(X.knocked),'#ff5a5f',1)}<span>=</span>${ans==null?`<span class="gap">${X.typed||'?'}</span>`:chip(fv(ans),'#1fae6b',1)}`}
 const rounds=()=>X.test?TESTN:5;
 function progress(){$('mxprog').style.width=(X.round/rounds()*100)+'%';$('mxrs').textContent=X.earned}
+const spokenQ=q=>{const s=mt().say[q.op];return q.op==='of'?s(`${q.num} ${L()==='nl'?'van de':'out of'} ${q.den}`,q.b):s(fv(q.a),fv(q.b))};
 
 function newRound(){
   let q,k=0;do{q=lv().make(X.test);k++}while(q.op+q.a+q.b===X.last&&k<20);X.last=q.op+q.a+q.b;
-  X.q=q;X.knocked=0;X.left=q.n;X.typed='';X.phase='add';X.tried=false;countHi=null;
+  X.q=q;X.knocked=0;X.left=X.total=q.ans;X.typed='';X.phase='add';X.tried=false;countHi=null;closeHelp();
   progress();eqQ(false);answerUI();
-  const tt=mt(),ask=q.op==='÷'?tt.ask['÷'](q.b):tt.ask[q.op];bub(X.round===0&&X.test?tt.testGo+' '+ask:ask);mood('idle');
+  const tt=mt(),ask=q.op==='÷'?tt.ask['÷'](fv(q.b)):tt.ask[q.op];bub(X.round===0&&X.test?tt.testGo+' '+ask:ask);mood('idle');
   layout();buildWorld();layPile();
-  setTimeout(()=>{if(X.phase==='add')say(tt.say[q.op](q.a,q.b))},350);
+  setTimeout(()=>{if(X.phase==='add')say(spokenQ(q))},350);
 }
 
 /* ---------- physics world ---------- */
@@ -2318,7 +2375,7 @@ const reesImg=new Image();reesImg.src='data:image/svg+xml;charset=utf-8,'+encode
 function layout(){
   const r=$('mxplay').getBoundingClientRect();if(!r.width)return false;
   W=r.width;H=r.height;DPR=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-  const q=X.q;cols=q.cols;const rows=Math.max(3,Math.ceil(q.n/cols));
+  const q=X.q;cols=q.cols;const rows=Math.max(3,...q.tower.map(t=>t.row+1));
   ground=H*.88;
   const top=Math.min(H*.3,130),tableH=Math.max(26,Math.min(60,H*.1));
   bs=Math.min((W*(W<560?.6:.42))/Math.max(cols,2),(ground-tableH-top)/rows,64);
@@ -2346,40 +2403,47 @@ function buildWorld(){
     M.Bodies.rectangle(tableX+tableW/2,tableTop+(ground-tableTop)/2,tableW,ground-tableTop,{...st,label:'table'}),
     M.Bodies.rectangle(W+60,-H/2,120,H*4,{...st,label:'edge'}),M.Bodies.rectangle(-60,-H/2,120,H*4,{...st,label:'edge'})]);
   M.Events.on(engine,'collisionStart',ev=>{if(!shot||!ball)return;for(const p of ev.pairs){const o=p.bodyA===ball?p.bodyB:p.bodyB===ball?p.bodyA:null;if(!o)continue;
-    if(o.label==='block'&&!shot.touched){shot.touched=true;shot.hitAt=performance.now();sfx.hit();for(let k=0;k<14;k++)sparks.push({x:ball.position.x,y:ball.position.y,vx:(Math.random()-.5)*500,vy:(Math.random()-.8)*420,life:.6+Math.random()*.4})}
+    if(o.label==='block'&&!shot.touched){shot.touched=true;shot.hitAt=performance.now();blocks.forEach(b=>M.Sleeping.set(b,false));sfx.hit();for(let k=0;k<14;k++)sparks.push({x:ball.position.x,y:ball.position.y,vx:(Math.random()-.5)*500,vy:(Math.random()-.8)*420,life:.6+Math.random()*.4})}
     if(o.label==='ground'&&!shot.touched&&!shot.landed)shot.landed=ball.position.x<wallX?'short':'high';
     const v=Math.hypot(ball.velocity.x,ball.velocity.y);if(v>2)tone(160+Math.random()*80,.06,'sine',.04*Math.min(1,v/10))}});
 }
-const slot=i=>({x:wallX+(i%cols)*bs+bs/2,y:tableTop-Math.floor(i/cols)*bs-bs/2-.5});
-// the blocks wait in their groups above the crate (side by side or stacked, whichever gives bigger blocks)
+const slot=t=>({x:wallX+t.col*bs+bs/2,y:tableTop-t.row*bs-bs/2-.5});
+// the question's blocks wait in their groups above the crate (side by side or stacked, whichever gives bigger blocks)
 function layPile(){
-  const gs=X.q.groups,dims=gs.map(g=>({w:Math.min(g.n,g.per),h:Math.ceil(g.n/g.per)}));
+  const gs=X.q.groups.filter(g=>g.items.length);if(!gs.length)return;
+  const dims=gs.map(g=>({w:Math.max(...g.items.map(i=>i.gx))+1,h:Math.max(...g.items.map(i=>i.gy))+1}));
   const ar=$('mxans').getBoundingClientRect(),pr=$('mxplay').getBoundingClientRect(),bb=$('mxpip').parentNode.getBoundingClientRect();
-  const y0=bb.bottom-pr.top+10,y1=Math.min(tableTop-8,ar.top-pr.top-10),x0=12,rw=W-24,rh=Math.max(40,y1-y0),gap=.6;
+  const y0=bb.bottom-pr.top+10,y1=Math.min(tableTop-8,ar.top-pr.top-10),x0=12,rw=W-24,rh=Math.max(40,y1-y0),gap=.6,vg=gs.length>3?.5:1;
   const sw=dims.reduce((a,d)=>a+d.w,0)+gap*(dims.length-1),sh=Math.max(...dims.map(d=>d.h));
-  const tw=Math.max(...dims.map(d=>d.w)),th=dims.reduce((a,d)=>a+d.h,0)+gap*(dims.length-1)*(gs.length>3?.5:1);
+  const tw=Math.max(...dims.map(d=>d.w)),th=dims.reduce((a,d)=>a+d.h,0)+gap*vg*(dims.length-1);
   const gSide=Math.min(rw/sw,rh/sh),gStack=Math.min(rw/tw,rh/th),side=gSide>gStack,g=Math.min(side?gSide:gStack,64,Math.max(bs*1.6,30));
-  let ox=side?x0+(rw-sw*g)/2:x0+(rw-tw*g)/2,oy=Math.min(y1,y0+rh),idx=0;const vg=gs.length>3?.5:1;
-  gs.forEach((gr,gi)=>{for(let k=0;k<gr.n;k++){const cx=ox+(k%gr.per)*g+g/2,cy=oy-Math.floor(k/gr.per)*g-g/2;pile.push({i:idx++,col:gr.c,gone:!!gr.gone,position:{x:cx,y:cy},size:g,angle:0,t:-1})}
+  let ox=side?x0+(rw-sw*g)/2:x0+(rw-tw*g)/2,oy=Math.min(y1,y0+rh),idx=0;
+  gs.forEach((gr,gi)=>{for(const it of gr.items){const cx=ox+it.gx*g+g/2,cy=oy-it.gy*g-g/2;pile.push({i:idx++,col:it.c,label:it.label,val:it.val,gone:!!it.gone,position:{x:cx,y:cy},size:g,angle:0,t:-1})}
     if(side)ox+=(dims[gi].w+gap)*g;else oy-=(dims[gi].h+gap*vg)*g});
 }
-// Rees carries each block onto the crate, counting as she goes
+// Rees builds the tower: blocks fly from the pile when it matches the tower, otherwise Rees brings new ones
 function buildTower(){
   X.phase='build';countHi=null;$('mxans').innerHTML='';bub(mt().build,'happy');
-  const lit=X.q.n<=10,gap=reduce?0:lit?650:Math.max(45,Math.min(110,4000/X.q.n)),fly=reduce?.01:lit?.45:.3,bc=X.q.buildC;
-  pile.forEach((p,k)=>{p.from={...p.position};p.to=slot(k);p.delay=k*gap/1000;p.t=0;p.dur=fly;if(bc)p.newCol=bc});
-  const total=(pile.length-1)*gap/1000+fly+.2;
-  if(lit&&!reduce)pile.forEach((p,k)=>setTimeout(()=>{if(X.phase==='build')say(String(k+1))},k*gap+fly*900));
+  const q=X.q,tw=q.tower,n=tw.length,lit=n<=10&&!q.stamp,gap=reduce?0:lit?650:Math.max(45,Math.min(140,4000/Math.max(1,n))),fly=reduce?.01:lit?.45:.3;
+  const same=!q.stamp&&!q.recolor&&q.op!=='-'&&q.op!=='of'&&pile.length===n;
+  if(!same){pile.forEach(p=>p.fade=1);if(q.recolor&&pile.length===n)pile.forEach(p=>{p.fade=0})}
+  const keep=pile.filter(p=>!p.fade);const fromRees=()=>({x:rees.x,y:ground-rees.size*.7});
+  const flyers=tw.map((t,k)=>{const src=keep[k];const f=src||{i:k,col:t.c,label:t.label,val:t.val,position:fromRees(),size:bs*.8,angle:0,fresh:1};
+    f.from={...f.position};f.to=slot(t);f.delay=k*gap/1000;f.t=0;f.dur=fly;f.newCol=t.c;f.label=t.label;f.val=t.val;return f});
+  pile=pile.filter(p=>p.fade).concat(flyers);
+  const total=(n-1)*gap/1000+fly+.2;
+  if(lit&&!reduce)tw.forEach((t,k)=>setTimeout(()=>{if(X.phase==='build')say(String(k+1))},k*gap+fly*900));
   setTimeout(()=>{if(X.phase!=='build')return;
     const M=Matter;blocks=[];
-    pile.forEach(p=>{const b=M.Bodies.rectangle(p.to.x,p.to.y,bs*.98,bs*.98,{friction:.7,frictionStatic:1,restitution:.05,density:.002,chamfer:{radius:Math.min(6,bs*.12)},label:'block',sleepThreshold:30});
-      b.col=p.col;b.idx=p.i;M.Sleeping.set(b,true);blocks.push(b)});
-    M.Composite.add(engine.world,blocks);pile=[];
+    tw.forEach(t=>{const s=slot(t);const b=M.Bodies.rectangle(s.x,s.y,bs*.98,bs*.98,{friction:.7,frictionStatic:1,restitution:.05,density:.002,chamfer:{radius:Math.min(6,bs*.12)},label:'block',sleepThreshold:30});
+      b.col=t.c;b.lab=t.label;b.val=t.val;M.Sleeping.set(b,true);blocks.push(b)});
+    M.Composite.add(engine.world,blocks);pile=[];X.total=q.ans;
     rees.tx=Math.max(rees.size*.5+4,rest.x-BR*2-rees.size*.5);
     X.phase='aim';bub(cols<=2?mt().aim:mt().aimBig);
   },total*1000);
 }
 const onTable=b=>b.position.y<tableTop&&b.position.x>tableX-2&&b.position.x<tableX+tableW+2;
+const sumV=a=>a.reduce((s,b)=>s+(b.val||1),0);
 
 /* aiming: pull back like a slingshot; a dotted line shows the path */
 function ptr(e){const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
@@ -2404,13 +2468,13 @@ function watchShot(now){
   const calm=blocks.every(b=>b.isSleeping||b.speed<.12&&b.angularSpeed<.01);
   const ballGone=ball.position.x>W+BR||ball.position.x<-BR||ball.speed<.3||shot.landed&&!shot.touched;
   if(!(shot.touched?(since>900&&calm&&ballGone)||since>5000:(ballGone&&el>400)||el>4000))return;
-  const M=Matter,left=blocks.filter(onTable).length,knocked=X.q.n-left;
+  const M=Matter,left=sumV(blocks.filter(onTable)),knocked=X.total-left;
   if(knocked===0){sfx.soft();bub(shot.touched?mt().held:mt()[shot.landed||'high'],'think');M.Composite.remove(engine.world,ball);ball=null;shot=null;X.phase='aim';return}
   X.knocked=knocked;X.left=left;
   // blocks left hanging on the edge drop to the grass, so the picture is as clear as the sum
   blocks.forEach(b=>{if(!onTable(b)&&b.position.y<ground-bs*.75){b.collisionFilter={group:0,category:2,mask:4};M.Sleeping.set(b,false);M.Body.setVelocity(b,{x:b.position.x>tableX+tableW/2?1.5:-1.5,y:0})}});
   setTimeout(()=>{if(ball){M.Composite.remove(engine.world,ball);ball=null}},1500);
-  shot=null;X.phase='ask';X.typed='';eqSub();bub(mt().fell(knocked));say(mt().fell(knocked));answerUI();
+  shot=null;X.phase='ask';X.tried=false;X.typed='';eqSub();bub(mt().fell(fv(knocked)));say(mt().fell(fv(knocked)));answerUI();
 }
 
 /* ---------- answers ---------- */
@@ -2420,54 +2484,127 @@ function answerUI(){
     const st=X.q.op==='×'&&X.phase==='add'?X.q.b:1,o=new Set([a]);
     for(const x of shuffle([a-st,a+st,a-2*st,a+2*st,a+1,a-1].filter(x=>x>=0))){if(o.size>=3)break;o.add(x)}
     html=`<div class="opts">${shuffle([...o]).map(x=>`<button class="opt" data-n="${x}">${x}</button>`).join('')}</div>`;
-  }else html=`<div class="pad" id="mxpad">${[1,2,3,4,5,6,7,8,9].map(x=>`<button data-k="${x}">${x}</button>`).join('')}<button data-k="del" aria-label="${esc(tt.del)}">⌫</button><button data-k="0">0</button><button data-k="ok" class="go">${esc(tt.enter)}</button></div>`;
-  $('mxans').innerHTML=html+`<button class="chip" id="mxcount">${esc(tt.count)}</button>`;
+  }else{const dot=dp()?`<button data-k=".">${L()==='nl'?',':'.'}</button>`:'';
+    html=`<div class="pad${dp()?' dec':''}" id="mxpad">${[1,2,3,4,5,6,7,8,9].map(x=>`<button data-k="${x}">${x}</button>`).join('')}${dot}<button data-k="0">0</button><button data-k="del" aria-label="${esc(tt.del)}">⌫</button><button data-k="ok" class="go">${esc(tt.enter)}</button></div>`}
+  $('mxans').innerHTML=html+`<div class="mhrow"><button class="chip" id="mxcount">${esc(tt.count)}</button>${X.test?'':`<button class="chip hlp" id="mxhelp">${esc(tt.help)}</button>`}</div>`;
   $('mxans').classList.toggle('low',X.phase==='add');
 }
+const typedV=()=>{const s=X.typed.replace(',','.');if(!s||s==='.')return NaN;return Math.round(parseFloat(s)*10**dp())};
 $('mxans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ac();
   if(b.id==='mxcount'){countAlong();return}
+  if(b.id==='mxhelp'){openHelp();return}
   if(b.id==='mxnext'){X.round++;progress();if(X.round>=rounds())mathEnd();else newRound();return}
   if(X.phase!=='ask'&&X.phase!=='add')return;
   if(b.dataset.n!=null){if(+b.dataset.n===target()){b.classList.add('ok');right()}else{b.classList.add('no');b.disabled=true;wrong()}return}
   const k=b.dataset.k;if(!k)return;
   if(k==='del')X.typed=X.typed.slice(0,-1);
-  else if(k==='ok'){if(!X.typed)return;if(+X.typed===target()){right();return}X.typed='';const p=$('mxpad');p.classList.remove('wig');void p.offsetWidth;p.classList.add('wig');wrong()}
-  else if(X.typed.length<3){X.typed+=k;tone(400+ +k*30,.06,'sine',.06)}
+  else if(k==='ok'){if(!X.typed)return;if(typedV()===target()){right();return}X.typed='';const p=$('mxpad');p.classList.remove('wig');void p.offsetWidth;p.classList.add('wig');wrong()}
+  else if(k==='.'){if(!/[.,]/.test(X.typed)&&X.typed.length<6)X.typed+=(X.typed?'':'0')+(L()==='nl'?',':'.')}
+  else if(X.typed.replace(/\D/g,'').length<6){X.typed+=k;tone(400+ +k*30,.06,'sine',.06)}
   if(X.phase==='add')eqQ(false);else eqSub();
 });
-function wrong(){X.tried=true;sfx.soft();const m=X.phase==='add'?rnd(mt().retry):rnd([...mt().retry,mt().retryLeft]);bub(m,'think');say(m);if(!countHi)setTimeout(countAlong,500)}
+function wrong(){X.tried=true;sfx.soft();const rt=X.test?mt().retry.slice(0,2):mt().retry,m=X.phase==='add'?rnd(rt):rnd([...rt,mt().retryLeft]);bub(m,'think');say(m);if(!countHi&&!X.q.stamp&&target()<=40)setTimeout(countAlong,500)}
 function nextBtn(label){$('mxans').innerHTML=`<button class="btn b1 nextb" id="mxnext">${esc(label)}</button>`}
 function right(){
-  sfx.ok();X.typed='';const tt=mt(),q=X.q;
+  sfx.ok();X.typed='';closeHelp();const tt=mt(),q=X.q;
   if(X.phase==='add'){
-    eqQ(true);say(tt.sayAns[q.op](q.a,q.b,q.ans));
+    eqQ(true);say(q.op==='of'?tt.sayAns.of(`${q.num} ${L()==='nl'?'van de':'out of'} ${q.den}`,q.b,q.ans):tt.sayAns[q.op](fv(q.a),fv(q.b),fv(q.ans)));
     if(X.test){X.phase='done';countHi=null;if(!X.tried)X.first++;bub(rnd(tt.praise),'happy');nextBtn(X.round+1>=rounds()?tt.finish:tt.nextQ);return}
     if(!window.Matter){X.phase='done';P().stars=(+P().stars||0)+1;save();X.earned++;progress();bub(rnd(tt.praise),'happy');nextBtn(X.round+1>=rounds()?tt.finish:tt.nextQ);return}
     setTimeout(buildTower,600);return}
   X.phase='done';countHi=null;P().stars=(+P().stars||0)+1;save();X.earned++;eqSub(X.left);progress();
-  bub(rnd(tt.praise),'happy');say(tt.sayAns['-'](q.n,X.knocked,X.left));
+  bub(rnd(tt.praise),'happy');say(tt.sayAns['-'](fv(X.total),fv(X.knocked),fv(X.left)));
   nextBtn(X.round+1>=rounds()?tt.finish:tt.next);
   const tb=blocks.filter(onTable);floaters.push({x:tableX+tableW/2,y:tb.length?Math.min(...tb.map(b=>b.position.y))-bs:tableTop-bs,life:1.4});
 }
-// count along. Plain counting goes in tens past 20; times counts in groups (skip counting); sharing deals one block to each row per step.
+// count along: unit blocks count one by one (tens past 20); times counts in jumps; sharing deals one round at a time; stamp blocks add up their values
 function countAlong(){
   if(!['ask','done','add'].includes(X.phase))return;
-  const q=X.q,add=X.phase==='add';
-  X.counted=add?pile.filter(p=>!p.gone).concat(pile.filter(p=>p.gone)):blocks.filter(onTable).sort((a,b)=>Math.round((b.position.y-a.position.y)/(bs*.6))||a.position.x-b.position.x);
-  const steps=[],lab=[];
-  if(add&&q.op==='×'){for(let i=1;i<=q.a;i++){steps.push([i*q.b,i*q.b]);lab[i*q.b-1]=String(i*q.b)}}
+  const q=X.q,add=X.phase==='add',steps=[],lab=[];
+  let list=add?pile.filter(p=>!p.gone&&!p.fade):blocks.filter(onTable).sort((a,b)=>Math.round((b.position.y-a.position.y)/(bs*.6))||a.position.x-b.position.x);
+  if(q.stamp||list.some(b=>(b.val||1)>1)){list=list.slice().sort((a,b)=>(b.val||1)-(a.val||1));let s=0;list.forEach((b,k)=>{s+=b.val||1;steps.push([k+1,fv(s)])})}
+  else if(add&&q.op==='×'){for(let i=1;i<=q.a;i++){steps.push([i*q.b,i*q.b]);lab[i*q.b-1]=String(i*q.b)}}
   else if(add&&q.op==='÷'){for(let i=1;i<=q.ans;i++){steps.push([i*q.b,i]);for(let k=(i-1)*q.b;k<i*q.b;k++)lab[k]=String(i)}}
-  else{const n=add&&q.op==='-'?q.ans:add?q.n:X.left;
+  else if(add&&q.op==='of'){list=list.filter(b=>b.col!==SAND);for(let k=1;k<=list.length;k++){steps.push([k,k]);lab[k-1]=String(k)}}
+  else{const n=list.length;
     if(n>20){let k=0;const parts=add&&q.op==='+'?[q.a,q.b]:[n];for(const part of parts){const end=k+part;while(end-k>=10){k+=10;steps.push([k,k]);lab[k-1]=String(k)}while(k<end){k++;steps.push([k,k]);lab[k-1]=String(k)}}}
     else for(let k=1;k<=n;k++){steps.push([k,k]);lab[k-1]=String(k)}}
+  X.counted=list;
   const run=Symbol();countHi={run,upto:0,lab};let i=0;
   const b=$('mxcount');if(b)b.textContent=mt().countOK;
   if(!steps.length){say('0');return}
-  const slow=q.op==='×'||q.op==='÷'||steps.length&&steps[steps.length-1][0]>20;
+  const slow=q.stamp||q.op==='×'||q.op==='÷'||steps[steps.length-1][0]>20;
   const tick=()=>{if(!countHi||countHi.run!==run)return;if(i>=steps.length){setTimeout(()=>{if(countHi&&countHi.run===run)countHi.fade=true},1400);return}
     countHi.upto=steps[i][0];countHi.say=steps[i][1];sfx.tick(i);say(String(steps[i][1]));i++;setTimeout(tick,slow?1000:780)};
   tick();
 }
+
+/* ---------- help: Rees walks through a worked example, then the child's own problem ---------- */
+// column work, place by place, with Montessori exchanging (10 of a place for 1 of the next)
+function columnSteps(A,B,op,places,d){
+  const nm=PN[L()],nl=L()==='nl',pl=places.slice().reverse(),u=pl.map(p=>Math.round(p*10**d)),out=[];let carry=0;
+  const dig=(v,i)=>Math.floor(v/u[i])%10;
+  pl.forEach((p,i)=>{const a=dig(A,i),b=dig(B,i),last=i===pl.length-1;
+    if(op==='+'){const s=a+b+carry,c=carry?(nl?' plus 1 ingewisseld':' plus 1 exchanged'):'';
+      out.push(s>=10&&!last?(nl?`${nm[p][0]}: ${a} + ${b}${c} = ${s}. Dat is 10 of meer, dus wissel 10 ${nm[p][0]} in voor 1 ${nm[pl[i+1]][1]}. Er blijven ${s-10} ${nm[p][0]} over.`:`${nm[p][0]}: ${a} + ${b}${c} = ${s}. That is 10 or more, so exchange 10 ${nm[p][0]} for 1 ${nm[pl[i+1]][1]}. ${s-10} ${nm[p][0]} stay.`)
+        :(nl?`${nm[p][0]}: ${a} + ${b}${c} = ${s}.`:`${nm[p][0]}: ${a} + ${b}${c} = ${s}.`));carry=s>=10&&!last?1:0}
+    else{let x=a-carry;carry=0;
+      if(x<b&&!last){out.push(nl?`${nm[p][0]}: ${x} − ${b} gaat niet. Wissel 1 ${nm[pl[i+1]][1]} in voor 10 ${nm[p][0]}: ${x+10} − ${b} = ${x+10-b}.`:`${nm[p][0]}: ${x} take away ${b} is not possible. Exchange 1 ${nm[pl[i+1]][1]} for 10 ${nm[p][0]}: ${x+10} − ${b} = ${x+10-b}.`);carry=1}
+      else out.push(`${nm[p][0]}: ${x} − ${b} = ${x-b}.`)}});
+  return out;
+}
+function longDivSteps(N,dv){const nl=L()==='nl',s=String(N),out=[];let r=0,started=false;const names=['duizendtallen','honderdtallen','tientallen','eenheden'],en=['thousands','hundreds','tens','ones'];
+  [...s].forEach((ch,i)=>{const pos=4-s.length+i,cur=r*10+ +ch,q=Math.floor(cur/dv);r=cur%dv;if(!started&&q===0&&i<s.length-1){r=cur;return}started=true;
+    out.push(nl?`${names[pos]}: ${cur} delen door ${dv} is ${q} elk${r?`, ${r} over. Wissel de rest in voor 10 keer zoveel van de volgende plaats.`:'.'}`:`${en[pos]}: share ${cur} into ${dv} parts, that is ${q} each${r?`, with ${r} left over. Exchange the leftover for 10 times as many of the next place.`:'.'}`)});
+  return out}
+function solveSteps(q){
+  const nl=L()==='nl',a=q.a,b=q.b,d=q.dp||0,F=v=>fmtV(v,d);
+  switch(q.op){
+    case '+':
+      if(q.stamp)return [nl?`Zet de getallen onder elkaar, elke plaats in een eigen kolom. Begin rechts.`:`Line up the numbers so each place is in its own column. Start on the right.`,...columnSteps(a,b,'+',q.places,d),`${F(a)} + ${F(b)} = ${F(q.ans)}.`];
+      if(q.ans<=20){const big=Math.max(a,b),sm=Math.min(a,b),need=10-big;return [nl?`Begin bij het grootste getal: ${big}.`:`Start with the bigger number: ${big}.`,
+        big<10&&big+sm>10?(nl?`Maak eerst 10: ${big} + ${need} = 10. Van de ${sm} blijven er ${sm-need} over.`:`Make a ten first: ${big} + ${need} = 10. From the ${sm}, ${sm-need} are left.`):(nl?`Tel ${sm} verder: ${Array.from({length:sm},(_,k)=>big+k+1).join(', ')}.`:`Count on ${sm} more: ${Array.from({length:sm},(_,k)=>big+k+1).join(', ')}.`),
+        big<10&&big+sm>10?`10 + ${sm-need} = ${q.ans}.`:`${a} + ${b} = ${q.ans}.`]}
+      {const at=Math.floor(a/10)*10,bt=Math.floor(b/10)*10;return [nl?`Splits in tientallen en eenheden: ${a} = ${at} + ${a%10}, ${b} = ${bt} + ${b%10}.`:`Split into tens and ones: ${a} = ${at} + ${a%10}, ${b} = ${bt} + ${b%10}.`,nl?`Tientallen samen: ${at} + ${bt} = ${at+bt}.`:`Add the tens: ${at} + ${bt} = ${at+bt}.`,nl?`Eenheden samen: ${a%10} + ${b%10} = ${a%10+b%10}.`:`Add the ones: ${a%10} + ${b%10} = ${a%10+b%10}.`,`${at+bt} + ${a%10+b%10} = ${q.ans}.`]}
+    case '-':
+      if(q.stamp)return [nl?`Zet het kleinste getal onder het grootste. Begin rechts.`:`Put the smaller number under the bigger one. Start on the right.`,...columnSteps(a,b,'-',q.places,d),`${F(a)} − ${F(b)} = ${F(q.ans)}.`];
+      if(a<=20)return [nl?`Begin bij ${a} en tel ${b} terug.`:`Start at ${a} and count back ${b}.`,Array.from({length:b},(_,k)=>a-k-1).join(', ')+'.',`${a} − ${b} = ${q.ans}.`];
+      {const bt=Math.floor(b/10)*10;return [nl?`Haal eerst de tientallen weg: ${a} − ${bt} = ${a-bt}.`:`Take away the tens first: ${a} − ${bt} = ${a-bt}.`,nl?`Haal dan de eenheden weg: ${a-bt} − ${b%10} = ${q.ans}.`:`Then take away the ones: ${a-bt} − ${b%10} = ${q.ans}.`]}
+    case '×':
+      if(!q.stamp)return [nl?`${a} × ${b} betekent ${a} groepjes van ${b}.`:`${a} × ${b} means ${a} groups of ${b}.`,nl?`Tel met sprongen van ${b}: ${Array.from({length:a},(_,k)=>(k+1)*b).join(', ')}.`:`Skip count by ${b}: ${Array.from({length:a},(_,k)=>(k+1)*b).join(', ')}.`,`${a} × ${b} = ${q.ans}.`];
+      if(b<10){const parts=[1000,100,10,1].map(p=>Math.floor(a/p)%10*p).filter(x=>x);return [nl?`Vermenigvuldig elke plaats van ${a} met ${b}.`:`Multiply each place of ${a} by ${b}.`,...parts.map(x=>`${x} × ${b} = ${x*b}`),nl?`Tel alles op: ${parts.map(x=>x*b).join(' + ')} = ${q.ans}.`:`Add them up: ${parts.map(x=>x*b).join(' + ')} = ${q.ans}.`]}
+      {const bt=Math.floor(b/10)*10,bo=b%10;return [nl?`Splits ${b} in ${bt} en ${bo}.`:`Split ${b} into ${bt} and ${bo}.`,`${a} × ${bt} = ${a*bt}`,`${a} × ${bo} = ${a*bo}`,nl?`Tel op: ${a*bt} + ${a*bo} = ${q.ans}.`:`Add: ${a*bt} + ${a*bo} = ${q.ans}.`]}
+    case '÷':
+      if(!q.stamp)return [nl?`Verdeel ${a} eerlijk in ${b} rijen: elke ronde krijgt elke rij 1 blok.`:`Share ${a} fairly into ${b} rows: each round, every row gets 1 block.`,nl?`Na ${q.ans} rondes zijn alle ${a} blokken op.`:`After ${q.ans} rounds all ${a} blocks are used.`,nl?`Controleer: ${b} × ${q.ans} = ${a}.`:`Check: ${b} × ${q.ans} = ${a}.`];
+      if(b<10)return [nl?`Deel plaats voor plaats, van links naar rechts.`:`Share place by place, from left to right.`,...longDivSteps(a,b),nl?`Controleer: ${q.ans} × ${b} = ${a}.`:`Check: ${q.ans} × ${b} = ${a}.`];
+      {const t=Math.floor(q.ans/10)*10;return [nl?`Hoe vaak past ${b} in ${a}? Schat eerst met tientallen.`:`How many ${b}s fit in ${a}? Estimate with tens first.`,t?`${t} × ${b} = ${t*b}. ${nl?'Er blijft':'That leaves'} ${a} − ${t*b} = ${a-t*b}.`:(nl?`Minder dan 10 keer, want 10 × ${b} = ${10*b}.`:`Fewer than 10, because 10 × ${b} = ${10*b}.`),`${q.ans-t} × ${b} = ${(q.ans-t)*b}.`,nl?`Samen: ${t} + ${q.ans-t} = ${q.ans}.`:`Together: ${t} + ${q.ans-t} = ${q.ans}.`]}
+    case 'of':{const per=b/q.den;return [nl?`Verdeel ${b} in ${q.den} gelijke delen: ${b} ÷ ${q.den} = ${per}.`:`Split ${b} into ${q.den} equal parts: ${b} ÷ ${q.den} = ${per}.`,nl?`Neem er ${q.num} van: ${q.num} × ${per} = ${q.ans}.`:`Take ${q.num} of them: ${q.num} × ${per} = ${q.ans}.`]}
+    case '²':return [nl?`${a}² betekent ${a} × ${a}: een vierkant van ${a} rijen van ${a}.`:`${a}² means ${a} × ${a}: a square of ${a} rows of ${a}.`,`${a} × ${a} = ${q.ans}.`];
+    case '%':{const rule={10:nl?'10% is 1 tiende: deel door 10.':'10% is one tenth: divide by 10.',20:nl?'20% is 2 keer 10%.':'20% is two lots of 10%.',25:nl?'25% is een kwart: deel door 4.':'25% is a quarter: divide by 4.',50:nl?'50% is de helft: deel door 2.':'50% is half: divide by 2.',75:nl?'75% is drie kwart: deel door 4, keer 3.':'75% is three quarters: divide by 4, then times 3.'}[a];
+      const work={10:`${b} ÷ 10 = ${q.ans}.`,20:`${b} ÷ 10 = ${b/10}, ${b/10} × 2 = ${q.ans}.`,25:`${b} ÷ 4 = ${q.ans}.`,50:`${b} ÷ 2 = ${q.ans}.`,75:`${b} ÷ 4 = ${b/4}, ${b/4} × 3 = ${q.ans}.`}[a];return [rule,work]}
+  }return []}
+// a first step for the child's own problem, without giving the answer away
+function yourTurn(q){const nl=L()==='nl',F=v=>fmtV(v,q.dp||0);
+  const s=solveSteps(q);const first=s.length>1?s[0]:'';
+  return (nl?`Nu jij: ${q.op==='of'?`${q.num}/${q.den} van ${q.b}`:q.op==='²'?q.a+'²':q.op==='%'?`${q.a}% van ${q.b}`:`${F(q.a)} ${OPS[q.op]} ${F(q.b)}`}. `:`Your turn: ${q.op==='of'?`${q.num}/${q.den} of ${q.b}`:q.op==='²'?q.a+'²':q.op==='%'?`${q.a}% of ${q.b}`:`${F(q.a)} ${OPS[q.op]} ${F(q.b)}`}. `)+first+(nl?' Doe het stap voor stap.':' Go step by step.')}
+function exampleLike(q){let e,k=0;do{e=X.phase==='ask'?subLike():lv().make(q.op==='-')}while((e.op!==q.op||e.a===q.a&&e.b===q.b)&&++k<40);return e.op===q.op?e:null}
+function subLike(){const tot=X.total,kn=X.knocked;const t2=Math.max(2,tot+rnd([-3,-2,2,3])*(tot>100?10:1)),k2=Math.max(1,Math.min(t2-1,kn+rnd([-1,1])*(kn>20?5:1)));
+  const q=X.q;return q.stamp?sSub(t2,k2,q.places||PL.whole4,q.dp||0):{op:'-',a:t2,b:k2,ans:t2-k2}}
+let HB=null;
+function openHelp(){
+  const tt=mt(),q=X.phase==='ask'?{...subLike(),a:X.total,b:X.knocked,ans:X.left,dp:dp(),stamp:X.q.stamp,places:X.q.places}:X.q,ex=X.phase==='ask'?subLike():exampleLike(q);
+  const F=v=>fmtV(v,ex&&ex.dp||0),exq=ex?(ex.op==='of'?`${ex.num}/${ex.den} ${L()==='nl'?'van':'of'} ${ex.b}`:ex.op==='²'?ex.a+'²':ex.op==='%'?`${ex.a}% ${L()==='nl'?'van':'of'} ${ex.b}`:`${F(ex.a)} ${OPS[ex.op]} ${F(ex.b)}`):'';
+  const steps=ex?[(L()==='nl'?'Kijk, ik doe er eerst een voor: ':'Watch, I\'ll do one first: ')+exq,...solveSteps(ex),yourTurn(q)]:[yourTurn(q)];
+  if(typeof window.reesWalk==='function'){window.reesWalk({title:tt.hb.title,steps:steps.map(t=>({t})),done:tt.hb.go});return}
+  HB={steps,i:0};$('mxhelpbox').classList.remove('hide');drawHelp();mood('happy');
+}
+function drawHelp(){const tt=mt().hb,s=HB.steps,i=HB.i;
+  $('mxhelpbox').innerHTML=`<div class="hin"><div class="hh"><svg viewBox="0 0 200 200"><use href="#rees"/></svg><b>${esc(tt.title)}</b><span>${i+1} / ${s.length}</span></div><p class="hstep">${esc(s[i])}</p>
+   <div class="hbtns"><button class="btn b3" id="hbk" ${i?'':'disabled'}>${esc(tt.back)}</button>${i<s.length-1?`<button class="btn b2" id="hnx">${esc(tt.next)}</button>`:`<button class="btn b1" id="hgo">${esc(tt.go)}</button>`}</div></div>`;
+  say(s[i]);}
+function closeHelp(){HB=null;const b=$('mxhelpbox');if(b){b.classList.add('hide');b.innerHTML=''}}
+$('mxhelpbox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!HB)return;if(b.id==='hbk'&&HB.i>0)HB.i--;else if(b.id==='hnx')HB.i++;else if(b.id==='hgo'){closeHelp();return}drawHelp()});
+
 function mathEnd(){
   const tt=mt(),m=ML();let h=tt.fin,p=tt.endp(X.earned,bal()),n=X.earned;
   if(X.test){const ok=X.first>=PASSN;
@@ -2491,7 +2628,7 @@ function drawBlock(x,y,c,hi,label,z,gone){
   ctx.strokeStyle='rgba(0,0,0,.28)';ctx.lineWidth=Math.max(1,z*.035);rr(x,y,s,s,r);ctx.stroke();
   if(gone){ctx.globalAlpha=1;ctx.strokeStyle='#e2383e';ctx.lineWidth=Math.max(2,z*.09);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+s*.2,y+s*.2);ctx.lineTo(x+s*.8,y+s*.8);ctx.moveTo(x+s*.8,y+s*.2);ctx.lineTo(x+s*.2,y+s*.8);ctx.stroke()}
   if(hi){ctx.strokeStyle='#ff5a5f';ctx.lineWidth=Math.max(3,z*.1);rr(x,y,s,s,r);ctx.stroke()}
-  if(label){ctx.fillStyle=ink(c);ctx.font=`700 ${Math.round(z*(label.length>2?.38:.5))}px Fredoka,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x+s/2,y+s/2)}
+  if(label&&z>=16){ctx.fillStyle=ink(c);ctx.font=`700 ${Math.round(z*(label.length>3?.3:label.length>2?.36:.5))}px Fredoka,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x+s/2,y+s/2)}
 }
 function drawScene(now){
   ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -2529,17 +2666,20 @@ function frame(now){
   if(engine){acc+=dt*1000;let n=0;while(acc>=STEP&&n<4){Matter.Engine.update(engine,STEP);acc-=STEP;n++}if(n===4)acc=0}
   watchShot(now);drawScene(now);
   const hiSet=new Map();if(countHi&&!countHi.fade)X.counted.forEach((b,k)=>{if(k<countHi.upto)hiSet.set(b,k+1)});
-  const lab=k=>k&&countHi&&(countHi.lab[k-1]||'')&&(X.q.op==='÷'||cols<=5||k===countHi.upto||k%10===0||X.q.op==='×')?countHi.lab[k-1]:'';
+  const lab=k=>k&&countHi&&countHi.lab[k-1]&&(X.q.op==='÷'||cols<=5||k===countHi.upto||k%10===0||X.q.op==='×')?countHi.lab[k-1]:'';
   if(!X.test)drawRees(now,dt);
-  for(const b of blocks){const k=hiSet.get(b);ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);drawBlock(-bs*.49,-bs*.49,b.col,!!k,bs>=20?lab(k):'');ctx.restore()}
-  // the waiting pile, and blocks flying from the pile onto the crate
+  for(const b of blocks){const k=hiSet.get(b);ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);drawBlock(-bs*.49,-bs*.49,b.col,!!k,b.lab||(bs>=20?lab(k):''));ctx.restore()}
+  // the waiting pile, and blocks flying onto the crate
   for(const p of pile){let z=p.size;
-    if(p.t>=0){if(p.delay>0)p.delay-=dt;else{p.t=Math.min(1,p.t+dt/p.dur);const e=p.t<.5?2*p.t*p.t:1-(-2*p.t+2)**2/2;
+    if(p.fade){p.fade=Math.max(0,p.fade-dt*1.5);if(!p.fade)continue;ctx.globalAlpha=p.fade}
+    if(p.t>=0&&!p.fade){if(p.delay>0){p.delay-=dt;if(p.fresh)continue}else{p.t=Math.min(1,p.t+dt/p.dur);const e=p.t<.5?2*p.t*p.t:1-(-2*p.t+2)**2/2;
       p.position={x:p.from.x+(p.to.x-p.from.x)*e,y:p.from.y+(p.to.y-p.from.y)*e-Math.sin(p.t*Math.PI)*Math.max(40,bs*1.5)};z=p.size+(bs-p.size)*e;
       if(p.t>=1&&!p.landed){p.landed=1;rees.hop=1;sfx.place(p.i%20);if(p.newCol)p.col=p.newCol}}}
-    const k=hiSet.get(p);drawBlock(p.position.x-z*.49,p.position.y-z*.49,p.col,!!k,z>=20?lab(k):'',z,p.gone)}
-  if(countHi&&!countHi.fade&&X.counted.length&&(cols>5||X.q.op!=='+'&&X.q.op!=='-')){const top=X.counted.reduce((m,b)=>b.position.y<m.position.y?b:m),x=X.phase==='add'?W/2:tableX+tableW/2,ys=Math.max(30,top.position.y-bs*1.4);
-    ctx.fillStyle='#fff';rr(x-40,ys-22,80,42,14);ctx.fill();ctx.fillStyle='#12343a';ctx.font='700 28px Fredoka,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(countHi.say,x,ys)}
+    const k=hiSet.get(p);drawBlock(p.position.x-z*.49,p.position.y-z*.49,p.col,!!k,p.label||(z>=20?lab(k):''),z,p.gone);ctx.globalAlpha=1}
+  pile=pile.filter(p=>!(p.fade===0&&p.fade!==undefined&&p.fade<=0&&p.t<0));
+  if(countHi&&!countHi.fade&&X.counted.length&&(cols>5||X.q.stamp||X.q.op!=='+'&&X.q.op!=='-')){const top=X.counted.reduce((m,b)=>b.position.y<m.position.y?b:m),x=X.phase==='add'?W/2:tableX+tableW/2,ys=Math.max(30,top.position.y-bs*1.4);
+    ctx.font='700 28px Fredoka,sans-serif';const tw=Math.max(80,ctx.measureText(String(countHi.say)).width+30);
+    ctx.fillStyle='#fff';rr(x-tw/2,ys-22,tw,42,14);ctx.fill();ctx.fillStyle='#12343a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(countHi.say,x,ys)}
   if(ball)drawBall(ball.position.x,ball.position.y);
   else if(X.phase==='aim'){
     const bx=rest.x+(drag?drag.dx:0),by=rest.y+(drag?drag.dy:0);
