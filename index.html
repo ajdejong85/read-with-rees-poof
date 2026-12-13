@@ -693,7 +693,34 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const pick=(a,n)=>shuffle(a).slice(0,n);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const canSpeak=(()=>{try{return 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined'}catch(e){return false}})();
-function say(t){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=L()==='nl'?'nl-NL':'en-US';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+/* voice: pick the best installed voice and speak with mood-based expression */
+const VOICE={list:[],best:{}};
+function scoreVoice(v,lang){const n=(v.name+' '+(v.voiceURI||'')).toLowerCase();const vl=(v.lang||'').toLowerCase().replace('_','-');
+  if(!vl.startsWith(lang))return -1;let s=0;
+  if(/premium/.test(n))s+=60;if(/enhanced|verbeterd/.test(n))s+=45;if(/siri/.test(n))s+=50;if(/neural|natural|online/.test(n))s+=40;if(/google/.test(n))s+=20;
+  if(lang==='en'){if(/\b(ava|zoe|samantha|allison|susan|evan|nathan|karen|moira|tessa|serena|aria|jenny|libby|sonia|emma)\b/.test(n))s+=15;if(vl==='en-us'||vl==='en-gb')s+=5}
+  else{if(/\b(xander|claire|ellen|fenna|colette|maarten)\b/.test(n))s+=15;if(vl==='nl-nl')s+=5}
+  if(/compact|espeak|novelty|bad news|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|bahh|fred|junior|ralph|kathy|grandma|grandpa|rocko|shelley|flo|eddy|reed|sandy/.test(n))s-=80;
+  if(v.localService)s+=2;return s}
+function loadVoices(){if(!canSpeak)return;VOICE.list=speechSynthesis.getVoices()||[];['en','nl'].forEach(l=>{let b=null,bs=-1;VOICE.list.forEach(v=>{const x=scoreVoice(v,l);if(x>bs){bs=x;b=v}});VOICE.best[l]=b})}
+if(canSpeak){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}}
+let voiceMood='idle';
+const PROS={idle:{p:1.06,r:.9},happy:{p:1.18,r:.97},purr:{p:1.1,r:.84},think:{p:1.0,r:.84},help:{p:1.04,r:.85},sleep:{p:.92,r:.78}};
+function say(t,o){if(!canSpeak||t==null)return;try{
+  speechSynthesis.cancel();t=String(t);const lang=L()==='nl'?'nl':'en';if(!VOICE.list.length)loadVoices();const v=VOICE.best[lang];
+  const md=(o&&o.mood)||voiceMood,base=PROS[md]||PROS.idle;
+  const short=t.trim().split(/\s+/).length<=2;
+  /* split into sentences so each one gets its own melody */
+  const parts=short?[t]:(t.match(/[^.!?…]+[.!?…]*\s*/g)||[t]).map(x=>x.trim()).filter(Boolean);
+  parts.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);if(v){u.voice=v;u.lang=v.lang}else u.lang=lang==='nl'?'nl-NL':'en-US';
+    let pi=base.p,ra=base.r;
+    if(short){ra=Math.min(ra,.8);pi=1.08}                 /* single letters/words: slow and clear */
+    else if(/\?\s*$/.test(x)){pi+=.08;ra-=.02}             /* questions lift */
+    else if(/!\s*$/.test(x)){pi+=.06;ra+=.04}               /* cheering is brighter */
+    if(!short&&i===parts.length-1&&parts.length>1)ra-=.03;  /* settle at the end */
+    pi+=((i%2)?-.04:.03);                                   /* small natural variation */
+    u.pitch=Math.max(.5,Math.min(2,pi));u.rate=Math.max(.6,Math.min(1.3,ra));u.volume=1;speechSynthesis.speak(u)});
+}catch(e){}}
 const KEY='pip-read-v1';
 const fresh=()=>({stars:0,spent:0,lang:'en',owned:{},placed:[],init:false});
 const S={p:{little:fresh(),big:fresh()},mode:'little',qs:[],i:0,rs:0,tried:false,done:false,shopCat:'animals'};
@@ -942,7 +969,7 @@ function reesify(svg){const k=++rn;svg.innerHTML=REES.replace(/id="(r[hb])"/g,`i
 document.querySelectorAll('svg use[href="#rees"]').forEach(u=>reesify(u.parentNode));
 let moodT=0,lastAct=Date.now(),asleep=false;
 function mood(m,ms){
-  clearTimeout(moodT);asleep=m==='sleep';
+  clearTimeout(moodT);asleep=m==='sleep';voiceMood=m||'idle';
   document.querySelectorAll('svg.rees').forEach(r=>{r.classList.remove('happy','think','help','sleep','purr');if(m&&m!=='idle'){void r.getBoundingClientRect();r.classList.add(m)}});
   if(m&&m!=='idle'&&m!=='sleep')moodT=setTimeout(()=>mood('idle'),ms||1800);
 }
