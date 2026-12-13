@@ -2,6 +2,10 @@ name: Make Rees Poof voice clips
 
 # Run by hand from the Actions tab. Needs the repository secret ELEVENLABS_API_KEY.
 on:
+  # Temporary: a push to this test branch makes the sample clips.
+  push:
+    branches: [claude/project-thread-97putg]
+    paths: [.github/workflows/voice.yml]
   workflow_dispatch:
     inputs:
       mode:
@@ -47,13 +51,13 @@ jobs:
         working-directory: tools/voice
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: node generate.js "${{ inputs.mode }}" "${{ inputs.language }}" "${{ inputs.force }}"
+        run: node generate.js "${{ inputs.mode || 'sample' }}" "${{ inputs.language || 'en' }}" "${{ inputs.force || false }}"
       - name: Save clips to the site
-        if: ${{ always() && (inputs.mode == 'sample' || inputs.mode == 'all') }}
+        if: ${{ always() && (inputs.mode == 'sample' || inputs.mode == 'all' || github.event_name == 'push') }}
         run: |
           git config user.name "rees-voice-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add voice
           if git diff --cached --quiet; then echo "No new clips."; exit 0; fi
-          git commit -m "Voice clips (${{ inputs.mode }}, ${{ inputs.language }})"
+          git commit -m "Voice clips (${{ inputs.mode || 'sample' }}, ${{ inputs.language || 'en' }})"
           git push
