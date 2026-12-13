@@ -56,4 +56,5 @@ jobs:
           git add voice voice-compare 2>/dev/null || git add voice
           if git diff --cached --quiet; then echo "No new clips."; exit 0; fi
           git commit -m "Voice clips (${{ inputs.mode }}, ${{ inputs.language }})"
-          git push
+          for i in 1 2 3 4 5; do git pull --rebase --no-edit origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep $((i*5)); done
+          exit 1
