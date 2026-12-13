@@ -332,6 +332,11 @@ button.tile.wig{animation:shake .35s}
 #mxend h2{font-size:clamp(34px,8vw,50px);color:var(--deep)}
 @media(max-width:560px) and (min-height:521px){.mans:not(.low){bottom:auto;top:clamp(96px,16vh,130px);max-width:calc(100% - 20px)}}
 @media(max-height:520px){#math .eq{min-height:48px;font-size:28px;padding:4px 10px}.mpip svg{width:48px;height:48px}#math{min-height:calc(100dvh - 20px)}}
+.parentb{display:block;margin:16px auto 0;min-height:46px;font-size:18px}
+.par .card{margin-bottom:14px}.par h3{margin:0 0 8px}.par h3 small{font-weight:400;opacity:.7}.par .kv{font-size:17px;margin:6px 0}.par ul.kv{padding-left:22px}
+.par textarea{width:100%;min-height:84px;font:13px/1.3 monospace;border-radius:12px;padding:8px;border:2px solid #cde;box-sizing:border-box}
+.par select,.par input{font-size:18px;padding:8px 10px;border-radius:12px;border:2px solid #cde}
+.par .row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.par .row2 .btn{flex:1 1 150px}
 /* ===== critters css: begin ===== */
 .ccbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ccwave{font:600 18px Fredoka,sans-serif;color:var(--deep)}
@@ -390,12 +395,19 @@ button.tile.wig{animation:shake .35s}
 .ccteam{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
 .ccteamb{background:var(--soft);border-radius:18px;padding:8px;display:flex;flex-direction:column;align-items:center;min-width:84px;border:3px solid transparent}.ccteamb.on{border-color:var(--acc);background:#fff3c4;color:#12343a}.ccteamb .ccpic{font-size:40px}
 #ccpick .win{color:#12343a}#ccpick .wbtns{display:flex;gap:10px}#ccpick .wbtns .btn{flex:1}#ccpick .ccteamb{color:#12343a}
+.ccbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}#ccslow{background:#7ad3ff;color:#12343a}#ccslow:disabled{opacity:.5}
+button.cccrit{position:relative;cursor:pointer;font:inherit;color:inherit}button.cccrit .sug{position:absolute;top:-8px;right:-4px;background:var(--acc);color:#fff;border-radius:12px;padding:2px 8px;font:600 13px Fredoka,sans-serif}
+.ccsk{font-size:20px;min-height:24px}
+.ccskills{display:flex;flex-direction:column;gap:10px}
+.ccskill{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:20px;padding:10px 14px;box-shadow:0 4px 0 rgba(0,0,0,.12);opacity:.65}
+.ccskill.open,.ccskill.has{opacity:1}.ccskill.has{background:#dff5e4;color:#12343a}
+.ccskill>div{flex:1;display:flex;flex-direction:column}.ccskill b{font:600 20px Fredoka,sans-serif}.ccskill span{font-size:15px;line-height:1.3}
+.ccski{font-size:34px!important;flex:none}.ccok{font:600 16px Fredoka,sans-serif;color:#2e9e52;flex:none}.cclock{font:600 15px Fredoka,sans-serif;flex:none;opacity:.8}
+.ccskill .btn{min-height:48px;flex:none}
+.ccteach{align-items:center;text-align:center}.ccteach .opts{width:100%}
+.ccqword{font:700 clamp(30px,8vw,46px) Andika,sans-serif;color:var(--deep)}.ccqword u{text-decoration-color:#c2185b;text-decoration-thickness:4px;color:#c2185b}
+.ccjoy{animation:btjump .8s ease 3}
 /* ===== critters css: end ===== */
-.parentb{display:block;margin:16px auto 0;min-height:46px;font-size:18px}
-.par .card{margin-bottom:14px}.par h3{margin:0 0 8px}.par h3 small{font-weight:400;opacity:.7}.par .kv{font-size:17px;margin:6px 0}.par ul.kv{padding-left:22px}
-.par textarea{width:100%;min-height:84px;font:13px/1.3 monospace;border-radius:12px;padding:8px;border:2px solid #cde;box-sizing:border-box}
-.par select,.par input{font-size:18px;padding:8px 10px;border-radius:12px;border:2px solid #cde}
-.par .row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.par .row2 .btn{flex:1 1 150px}
 </style>
 </head>
 <body>
@@ -1765,7 +1777,7 @@ const W3=(()=>{
         if(moves)movers.push({g,s,cr,x,z,tx:x,tz:z,wait:Math.random()*2,fly,float,boat:it.id==='boat',sp,ph:Math.random()*6,yaw:Math.random()*6,base:s?s.scale.x:1});
         else if(fly||float)movers.push({g,s,cr,x,z,tx:x,tz:z,wait:1e9,fly,float,sp:0,ph:Math.random()*6,yaw:0,base:s?s.scale.x:1});
       }
-      g.position.set(x,0,z);g.userData.pl=pl;g.userData.it=it;user.add(g);picks.push(g);
+      g.position.set(x,0,z);g.userData.pl=pl;g.userData.it=it;user.add(g);picks.push(g);/*cc-hook*/if(window.ccWorldAdd)try{window.ccWorldAdd(g,pl,it)}catch(e){}/*cc-end*/
     });
     /* the hero's own house grows with every level passed */
     {const hm=model('myhouse'),hg=new THREE.Group();const [hx,hz]=freeSpot(-3.4,-2.2,hm.userData.r);hg.position.set(hx,0,hz);hg.add(hm);
@@ -1957,7 +1969,7 @@ const W3=(()=>{
   function frame(){
     raf=requestAnimationFrame(frame);
     const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
-    movers.forEach(m=>step(m,dt,t));step(rees,dt,t);stepMentor(dt,t);
+    movers.forEach(m=>step(m,dt,t));/*cc-hook*/if(window.ccWorldTick)try{window.ccWorldTick()}catch(e){}/*cc-end*/step(rees,dt,t);stepMentor(dt,t);
     if(pet){const ox=rees.x+.9,oz=rees.z+.7,dx=ox-pet.x,dz=oz-pet.z,d=Math.hypot(dx,dz),mv=d>.35;if(mv){const sp=Math.min(d,(d>2?4.5:2.6)*dt);pet.x+=dx/d*sp;pet.z+=dz/d*sp;let df=Math.atan2(dx,dz)-pet.yaw;df=Math.atan2(Math.sin(df),Math.cos(df));pet.yaw+=df*Math.min(1,dt*8)}
       pet.g.position.set(pet.x,(rees.alt||0)*.7,pet.z);pet.cr.g.rotation.y=pet.yaw;animate(pet.cr,t,mv,pet.ph)}
     if(dcount%15===0&&mode==='explore'){let best=null,bd=2.3;user.children.forEach(o=>{if(!o.userData.word&&!o.userData.myhouse)return;const dd=Math.hypot(o.position.x-rees.x,o.position.z-rees.z);if(dd<bd){bd=dd;best=o}});
@@ -3072,6 +3084,59 @@ function frame(now){
 requestAnimationFrame(frame);
 }
 
+/* ---------- parents: adult gate, progress, level override, backup ---------- */
+const KN={pic:'Picture words',build:'Building words',sent:'Sentences',hear:'Listening',vfill:'Words in sentences',vmean:'Word meanings',story:'Story questions',mc:'Word skills'};
+function parentGate(){
+  const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);
+  gShow(`<section class="gs par">${gTop('For parents')}<div class="card"><p class="ask">Grown-ups only. What is ${a} × ${b}?</p>
+   <div class="row2"><input id="pgate" inputmode="numeric" autocomplete="off" aria-label="Answer"><button class="btn b1" id="pgo">Open</button></div><p id="pgmsg"></p></div></section>`);
+  document.querySelector('.gback').onclick=home;
+  const go=()=>{if(+$('pgate').value===a*b)parentPanel();else{$('pgmsg').textContent='Not quite. Ask a grown-up to open this.';$('pgate').value=''}};
+  $('pgo').onclick=go;$('pgate').onkeydown=e=>{if(e.key==='Enter')go()};
+}
+function backupJSON(){return JSON.stringify({app:'read-with-rees-poof',v:2,saved:new Date().toISOString(),p:S.p})}
+function readBackup(txt){txt=(txt||'').trim();if(!txt)return null;let d=null;
+  try{d=JSON.parse(txt)}catch(e){try{d=JSON.parse(decodeURIComponent(escape(atob(txt.replace(/\s+/g,'')))))}catch(e2){d=null}}
+  return d&&d.p&&(d.p.little||d.p.big)?d:null}
+function parentPanel(){
+  const fmt=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+  const kid=m=>{const p=S.p[m],nm=p.avatar&&p.avatar.name?p.avatar.name:(m==='little'?'Younger child':'Older child'),rl=Math.min(9,p.stage||DEF[m]);
+    const tr=(p.trials||[]).slice(-6).reverse().map(x=>`<li>${x.k==='read'?'Reading':'Maths'} level ${x.s}: ${x.sc} of ${x.n}, ${x.pass?'passed':'not yet'} (${fmt(x.d)})</li>`).join('')||'<li>No Hero trials yet.</li>';
+    const ks=Object.entries(p.kst||{}).filter(([k,v])=>v[0]>=4).map(([k,v])=>[k,v[1]/v[0],v[0]]).sort((x,y)=>x[1]-y[1]);
+    const weak=ks.filter(x=>x[1]<.7).map(x=>`${KN[x[0]]||x[0]} (${Math.round(x[1]*100)}% right first try, ${x[2]} done)`);
+    const strong=ks.filter(x=>x[1]>=.85).map(x=>KN[x[0]]||x[0]);
+    const mx=p.math&&p.math.max?`Maths level ${p.math.max}`:'Maths not started';
+    return `<div class="card"><h3>${esc(nm)} <small>(${m==='little'?'younger':'older'} child)</small></h3>
+     <p class="kv"><b>Reading:</b> level ${rl}, ${esc(STAGES[rl-1].en)} (${esc(STAGES[rl-1].age)})${p.rplace?`, placed at level ${p.rplace.lv} on ${fmt(p.rplace.d)}`:''}. <b>${esc(mx)}.</b> Stars earned: ${p.stars}.</p>
+     <p class="kv"><b>Practise more:</b> ${weak.length?esc(weak.join('; ')):'Nothing stands out yet.'}</p>
+     ${strong.length?`<p class="kv"><b>Going well:</b> ${esc(strong.join(', '))}</p>`:''}
+     <p class="kv"><b>Recent Hero trials:</b></p><ul class="kv">${tr}</ul>
+     <div class="row2"><label>Reading level <select data-lvm="${m}">${STAGES.map((x,i)=>`<option value="${i+1}"${i+1===rl?' selected':''}>${i+1}: ${esc(x.age)}</option>`).join('')}</select></label><button class="btn b2" data-setlv="${m}">Set level</button><button class="btn b3" data-replace="${m}">Redo placement</button></div></div>`};
+  gShow(`<section class="gs par">${gTop('For parents')}${kid('little')}${kid('big')}
+   <div class="card"><h3>Backup and restore</h3><p class="kv">Progress lives on this device. Save a backup now and then, or to move to another device.</p>
+    <div class="row2"><button class="btn b1" id="pdl">Download backup file</button><button class="btn b2" id="pcode">Show backup code</button></div>
+    <textarea id="pbox" placeholder="Paste a backup code here, or pick a backup file below"></textarea>
+    <div class="row2"><input type="file" id="pfile" accept=".json,application/json"><button class="btn b3" id="prest">Restore</button></div><p class="kv" id="pmsg"></p>
+    <p class="kv">Tip: on an iPad or iPhone, open the app in Safari, tap Share, then Add to Home Screen. The app then keeps its progress more safely and works offline.</p></div></section>`);
+  document.querySelector('.gback').onclick=home;
+  const sc=$('gscreen'),msg=x=>$('pmsg').textContent=x;
+  sc.querySelectorAll('[data-setlv]').forEach(b=>b.onclick=()=>{const m=b.dataset.setlv,n=+sc.querySelector(`[data-lvm="${m}"]`).value,p=S.p[m];p.stage=n;p.cur=n;p.rplace=p.rplace||{lv:n,d:Date.now()};if(p.tlock)delete p.tlock[n];save();parentPanel()});
+  sc.querySelectorAll('[data-replace]').forEach(b=>b.onclick=()=>{const p=S.p[b.dataset.replace];delete p.rplace;p.stage=DEF[b.dataset.replace];p.cur=p.stage;save();b.textContent='Placement runs at the next reading visit'});
+  $('pdl').onclick=async()=>{const fn='rees-poof-backup-'+new Date().toISOString().slice(0,10)+'.json';
+    if(window.claude&&window.claude.use){let dl=null;try{dl=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),2000))])}catch(e){}
+      if(dl){try{await dl.save({filename:fn,data:backupJSON()});msg('Backup file saved. Keep it somewhere safe, such as Files or iCloud Drive.')}catch(e){msg('The file was not saved. Use Show backup code instead.')}return}}
+    const u=URL.createObjectURL(new Blob([backupJSON()],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);msg('Backup file saved. Keep it somewhere safe, such as Files or iCloud Drive.')};
+  $('pcode').onclick=()=>{const c=btoa(unescape(encodeURIComponent(backupJSON())));$('pbox').value=c;$('pbox').select();try{navigator.clipboard.writeText(c).then(()=>msg('Backup code copied. Paste it into a note or a message to yourself.'),()=>msg('Select the code above and copy it.'))}catch(e){msg('Select the code above and copy it.')}};
+  let pending=null;
+  const ask=d=>{pending=d;$('prest').textContent='Yes, replace progress on this device';msg('This replaces all progress on this device with the backup from '+(d.saved?fmt(d.saved):'the code')+'. Tap again to confirm.')};
+  $('pfile').onchange=()=>{const f=$('pfile').files[0];if(!f)return;f.text().then(x=>{const d=readBackup(x);if(d)ask(d);else msg('That file is not a Rees Poof backup.')})};
+  $('prest').onclick=()=>{if(pending){const d=pending;pending=null;S.p={little:fresh(),big:fresh()};restore(d);save();msg('Progress restored.');setTimeout(home,900);return}
+    const d=readBackup($('pbox').value);if(d)ask(d);else msg('Paste a backup code or pick a backup file first.')};
+}
+$('parentb').onclick=parentGate;
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+
 /* ===== critters: begin =====
    Owned by the "Clash of Critters ideas" thread. Source: src/critters-module.js, CSS: src/critters-module.css.
    1. Critter Guard: a lane sorting game. Muddles carry words or numbers; the child drags each one to the critter that guards its group
@@ -3149,11 +3214,19 @@ function ccNext(e){const c=ccP().cnt[e.sub],w=c.w-e.w0,t=c.t-e.t0,k=ccTier(e);if
 function ccSync(){const cc=ccP(),p=P(),out=[];
   for(const id in cc.eggs){const e=cc.eggs[id],k=ccTier(e);
     if(k>(e.tier||0)){
-      if(!e.tier&&k>=1){const it=BYID[id];if(it){p.owned[id]=(p.owned[id]||0)+1;try{place(id)}catch(x){}}out.push(`Your egg hatched! Meet ${CBY[id].nm} the ${CBY[id].an} in your Critter nest.`)}
+      if(!e.tier&&k>=1){const it=BYID[id];if(it){p.owned[id]=(p.owned[id]||0)+1;try{place(id);p.placed[p.placed.length-1].cc=id}catch(x){}}out.push(`Your egg hatched! Meet ${CBY[id].nm} the ${CBY[id].an} in your Critter nest.`)}
       else out.push(`${CBY[id].nm} the ${CBY[id].an} grew! A new card is waiting.`);
       if(k>=3&&CBY[id].grow&&!(e.grown)){e.grown=1;const g=CBY[id].grow;if(BYID[g]){p.owned[g]=(p.owned[g]||0)+1;try{place(g)}catch(x){}}}
       e.tier=k}}
+  for(const id in cc.eggs)if((cc.eggs[id].tier||0)>=1)ccTag(id);
   if(out.length){cc.news=out.concat(cc.news).slice(0,4)}save();return out}
+/* ---------- skills: each is taught in a lesson where the child shows the critter how to sort (4 of 5 right first time) ---------- */
+const SKILLS=[{k:'hop',nm:'Hop',tier:1,ic:'🐾',d:'Hops around your city, and jumps for joy in Critter Guard when it catches a Muddle.'},
+ {k:'slow',nm:'Slow-mo',tier:2,ic:'⏱',d:'In Critter Guard, use it once per wave: every Muddle walks slowly for 8 seconds, so you have time to think.'},
+ {k:'spin',nm:'Spin',tier:3,ic:'🌀',d:'Spins around in your city, and its catches in Critter Guard make rainbow sparkles.'},
+ {k:'fly',nm:'Fly',tier:4,ic:'🪽',d:'Flies up over your city and glows like gold.'}];
+const ccHas=(id,k)=>{const e=ccP().eggs[id];return !!(e&&(e.sk||[]).includes(k))};
+function ccTag(id){const p=P();if(p.placed.some(x=>x.cc===id))return;const ex=p.placed.find(x=>x.id===id&&!x.cc);if(ex)ex.cc=id}
 const ccHatched=sub=>Object.entries(ccP().eggs).filter(([id,e])=>(e.tier||0)>=1&&(!sub||e.sub===sub)).map(([id,e])=>({c:CBY[id],e}));
 const ccEgg=()=>Object.entries(ccP().eggs).find(([id,e])=>!(e.tier||0));
 function ccWork(sub){ccP().cnt[sub].w++;return ccSync()}
@@ -3275,7 +3348,7 @@ function ccImg(e){if(GUARD_IMG[e])return GUARD_IMG[e];const src=emoSrc(e);const 
 function ccGuard(sub){
   const cc=ccP();cc.lv[sub]=cc.lv[sub]||1;
   const title=sub==='read'?'Critter Guard: words':'Critter Guard: numbers';
-  gShow(`<section class="gs ccg">${gTop(title)}<div class="ccbar"><span class="ccwave" id="ccwave"></span><button class="chip hlp" id="cchow">Show me how</button></div><div class="ccfield" id="ccfield"><canvas id="cccv"></canvas><div class="ccover hide" id="ccover"></div></div>${gRees('ccb')}</section>`);
+  gShow(`<section class="gs ccg">${gTop(title)}<div class="ccbar"><span class="ccwave" id="ccwave"></span><span class="ccbtns"><button class="chip hide" id="ccslow">⏱ Slow-mo</button><button class="chip hlp" id="cchow">Show me how</button></span></div><div class="ccfield" id="ccfield"><canvas id="cccv"></canvas><div class="ccover hide" id="ccover"></div></div>${gRees('ccb')}</section>`);
   document.querySelectorAll('#gscreen .gback').forEach(b=>b.onclick=()=>{CG=null;sub==='math'?window.startMath():shelf()});
   CG={sub,cv:$('cccv'),wave:0,lastT:0,run:Symbol()};
   CG.x=CG.cv.getContext('2d');
@@ -3284,7 +3357,7 @@ function ccGuard(sub){
   ccPointer();
   const run=CG.run;const loop=t=>{if(!CG||CG.run!==run||!CG.cv.isConnected){return}ccStep(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);
 }
-window.ccGuard=ccGuard;window.__ccDebug=()=>({CG,cc:ccP(),BT});
+window.ccGuard=ccGuard;window.__ccDebug=()=>({CG,cc:ccP(),BT,CW:typeof CW!=="undefined"?CW:null});
 function ccFit(){const cv=CG.cv,r=cv.parentNode.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);
   CG.W=Math.max(280,r.width);CG.H=Math.max(240,r.height);cv.width=CG.W*d;cv.height=CG.H*d;cv.style.width=CG.W+'px';cv.style.height=CG.H+'px';CG.x.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',()=>{if(CG&&CG.cv.isConnected)ccFit()});
@@ -3311,6 +3384,9 @@ function ccNewWave(){
   CG.queue=shuffle(items);CG.mud=[];CG.caught=0;CG.total=CG.queue.length;CG.bounces=0;CG.spawnT=1.2;CG.paused=false;CG.done=false;CG.parts=[];CG.walked=false;CG.bossOut=false;
   if(boss&&CG.queue.length>=3){const st=CG.queue.splice(0,3);CG.bossQ={stack:st};CG.total=CG.queue.length+3}else CG.bossQ=null;
   $('ccwave').textContent=`Wave ${CG.wave} · ${nl} lanes`;
+  const sl=CG.lanes.find(l=>ccHas(l.cid,'slow'));CG.slowBy=sl?CBY[sl.cid].nm:null;CG.slowT=0;
+  const sb=$('ccslow');sb.classList.toggle('hide',!sl);sb.disabled=false;sb.textContent=sl?`⏱ ${CG.slowBy}'s Slow-mo`:'';
+  sb.onclick=()=>{if(!CG||CG.slowT||CG.done)return;CG.slowT=8;sb.disabled=true;const m=`${CG.slowBy} slows the Muddles down. Take your time to think.`;ccBub(m,'happy');say(m)};
   $('ccover').classList.add('hide');
   ccBub(CG.wave===1?deck.intro:boss?'A big Muddle is coming! It carries three, one after another.':rnd(['Here come more Muddles!','Read each sign, then sort.','Take your time and check each one.']),'happy');
   if(CG.wave===1)say(deck.intro);
@@ -3332,10 +3408,11 @@ const gX=()=>Math.min(.3,118/CG.W);   // guard column (fraction of width)
 function ccStep(t){
   const dt=Math.min(.05,CG.lastT?(t-CG.lastT)/1000:0);CG.lastT=t;
   if(!CG.paused&&!CG.done){
-    CG.spawnT-=dt;if(CG.spawnT<=0){ccSpawn();CG.spawnT=2.6-ccP().lv[CG.sub]*.35}
+    if(CG.slowT>0)CG.slowT=Math.max(.001,CG.slowT-dt);
+    CG.spawnT-=dt*(CG.slowT>.001?.3:1);if(CG.spawnT<=0){ccSpawn();CG.spawnT=2.6-ccP().lv[CG.sub]*.35}
     const n=CG.lanes.length,v=ccV();
     for(const m of CG.mud){m.t+=dt;m.wob+=dt*6;
-      if(m.st==='walk'&&!m.hold){m.x-=v*dt*(m.big?.8:1)*(m.slow>0?.2:1);if(m.slow>0)m.slow-=dt;
+      if(m.st==='walk'&&!m.hold){m.x-=v*dt*(m.big?.8:1)*(m.slow>0?.2:1)*(CG.slowT>0?.3:1);if(m.slow>0)m.slow-=dt;
         const ty=(m.lane+.5)/n;m.y+=(ty-m.y)*Math.min(1,dt*10);
         if(m.x<=gX()+.06)ccArrive(m)}
       else if(m.st==='back'){m.x+=dt*.9;const ty=(m.lane+.5)/n;m.y+=(ty-m.y)*Math.min(1,dt*8);if(m.x>=.98){m.x=.98;m.st='walk';m.locked=false}}
@@ -3344,14 +3421,14 @@ function ccStep(t){
     CG.mud=CG.mud.filter(m=>m.st!=='gone');
     if(!CG.queue.length&&!CG.mud.length&&(!CG.bossQ||CG.bossQ.stack.length===0)&&!CG.done)ccWaveDone();
   }
-  CG.lanes.forEach(l=>{l.shake=Math.max(0,l.shake-dt);l.zap=Math.max(0,l.zap-dt);if(l.glow>0&&!CG.paused)l.glow=Math.max(0,l.glow-dt*.12)});
+  CG.lanes.forEach(l=>{l.shake=Math.max(0,l.shake-dt);l.hop=Math.max(0,(l.hop||0)-dt);l.zap=Math.max(0,l.zap-dt);if(l.glow>0&&!CG.paused)l.glow=Math.max(0,l.glow-dt*.12)});
   CG.parts=CG.parts.filter(p=>(p.life-=dt)>0);CG.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=200*dt});
   ccDraw();
 }
 function ccArrive(m,carried){
   const l=CG.lanes[m.lane],ok=l.cat.k===m.it.cat;
-  if(ok){l.zap=.5;m.st='pop';m.pop=0;CG.caught++;
-    const X0=m.x*CG.W,Y0=m.y*CG.H;for(let i=0;i<14;i++)CG.parts.push({x:X0,y:Y0,vx:(Math.random()-.5)*260,vy:-Math.random()*240,life:.8,c:rnd(['#ffd23f','#ff7ab6','#7ad3ff','#8be36a'])});
+  if(ok){l.zap=.5;m.st='pop';m.pop=0;CG.caught++;if(ccHas(l.cid,'hop'))l.hop=.6;
+    const X0=m.x*CG.W,Y0=m.y*CG.H,rb=ccHas(l.cid,'spin');for(let i=0;i<(rb?28:14);i++)CG.parts.push({x:X0,y:Y0,vx:(Math.random()-.5)*(rb?380:260),vy:-Math.random()*(rb?320:240),life:rb?1.1:.8,c:rb?`hsl(${i*26},90%,60%)`:rnd(['#ffd23f','#ff7ab6','#7ad3ff','#8be36a'])});
     try{sfxOk()}catch(e){}say(m.it.say||m.it.t);
     if(!carried&&m.b===1)ccBub('You fixed it yourself. Well done!','happy');else if(!carried&&!m.b&&Math.random()<.35)ccBub(rnd(['Yes! Sorted.','Good reading!','Caught it!','That critter knows it!']),'happy');
     if(m.big){CG.bossQ.stack.shift();if(CG.bossQ.stack.length){const nx=CG.bossQ.stack[0];const nm=ccMud(nx,true);nm.x=1.02;CG.mud.push(nm)}}
@@ -3453,13 +3530,14 @@ function ccDraw(){
     x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,i*lh,gx,1);
     const c=CBY[l.cid],e=ccItem(c).e,im=ccImg(e),sz=Math.min(lh*.5,gx*.62,70);
     if(l.zap>0){x.strokeStyle='#ffd23f';x.lineWidth=6;x.beginPath();x.arc(cx,cy-sz*.25,sz*.62,0,7);x.stroke()}
-    const iy=cy-sz*.25-sz/2,f=ccItem(c).f;if(im.complete&&im.naturalWidth){if(f&&'filter' in x)x.filter=f;x.drawImage(im,cx-sz/2,iy,sz,sz);x.filter='none'}else{x.font=`${sz*.8}px serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(e,cx,cy-sz*.25)}
+    const iy=cy-sz*.25-sz/2-(l.hop?Math.abs(Math.sin(l.hop/.6*Math.PI*2))*lh*.12:0),f=ccItem(c).f;if(im.complete&&im.naturalWidth){if(f&&'filter' in x)x.filter=f;x.drawImage(im,cx-sz/2,iy,sz,sz);x.filter='none'}else{x.font=`${sz*.8}px serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(e,cx,cy-sz*.25)}
     if(l.shake>0){x.fillStyle='#ff5a5f';x.font='700 22px Fredoka,sans-serif';x.textAlign='center';x.fillText('✋',cx+sz*.45,iy+8)}
     // badge with the group
     const fs=Math.max(13,Math.min(20,lh*.16));x.font=`700 ${fs}px Fredoka,sans-serif`;const lab=l.cat.label,lw=Math.min(gx-8,x.measureText(lab).width+(l.cat.sym?fs*1.3:0)+14),by=cy+sz*.3;
     ccRR(x,'#0b5d66',cx-lw/2,by,lw,fs*1.5,fs*.5);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
     if(l.cat.sym){x.fillStyle='#fffaf0';ccRR(x,'#fffaf0',cx-lw/2+4,by+3,fs*1.15,fs*1.5-6,4);ccSym(x,l.cat.k,cx-lw/2+4+fs*.58,by+fs*.75,fs*.42);x.fillStyle='#fff';x.fillText(lab,cx+fs*.6,by+fs*.78,lw-fs*1.4)}
     else x.fillText(lab,cx,by+fs*.78,lw-8)}
+  if(CG.slowT>.001){x.fillStyle='rgba(122,211,255,.18)';x.fillRect(gx,0,W-gx,H)}
   x.strokeStyle='rgba(11,93,102,.35)';x.setLineDash([6,8]);x.lineWidth=2;x.beginPath();x.moveTo(gx+4,0);x.lineTo(gx+4,H);x.stroke();x.setLineDash([]);
   const r=Math.max(14,Math.min(lh*.23,34));
   const order=CG.mud.slice().sort((a,b)=>(a.hold?1:0)-(b.hold?1:0));
@@ -3495,7 +3573,7 @@ function ccNest(from,tab){
       if(free.length)body+=`<h3 class="wsec">Choose an egg to look after</h3><p class="note" style="text-align:left;margin:0">A reading egg grows with reading work. A math egg grows with math work. What is inside is a surprise!</p><div class="cceggs">${['read','math'].map(s=>free.some(c=>c.sub===s)?`<button class="work ccpick" data-egg="${s}">${eggSVG(s,0)}<b>${s==='read'?'Reading egg':'Math egg'}</b><span>${free.filter(c=>c.sub===s).length} critters left to find</span></button>`:'').join('')}</div>`;
       else body+=`<p class="note">You found every critter. Amazing!</p>`}
     const hs=ccHatched();
-    body+=`<h3 class="wsec">Your critters</h3>`+(hs.length?`<div class="cccrits">${hs.map(({c,e})=>`<div class="cccrit">${ccPic(c,e.tier)}<b>${ccE(c.nm)} the ${ccE(c.an)}</b><span class="cctier">${'★'.repeat(e.tier)}${'☆'.repeat(4-e.tier)}</span><span>${ccE(ccNext(e))}</span></div>`).join('')}</div>`:`<p class="note" style="text-align:left">No critters yet. Look after an egg and it will hatch.</p>`);
+    body+=`<h3 class="wsec">Your critters</h3>`+(hs.length?`<div class="cccrits">${hs.map(({c,e})=>{const can=SKILLS.filter(x=>x.tier<=e.tier&&!(e.sk||[]).includes(x.k)).length;return `<button class="cccrit" data-crit="${c.id}">${can?`<span class="sug">Can learn ${can===1?'a skill':can+' skills'}</span>`:''}${ccPic(c,e.tier)}<b>${ccE(c.nm)} the ${ccE(c.an)}</b><span class="cctier">Level ${e.tier} ${'★'.repeat(e.tier)}${'☆'.repeat(4-e.tier)}</span><span class="ccsk">${(e.sk||[]).map(k=>SKILLS.find(x=>x.k===k).ic).join(' ')}</span><span>${ccE(ccNext(e))}</span></button>`}).join('')}</div>`:`<p class="note" style="text-align:left">No critters yet. Look after an egg and it will hatch.</p>`);
     if(cc.news.length)body=`<div class="ccnewsbox">${cc.news.map(x=>`<p>${ccE(x)}</p>`).join('')}</div>`+body;
     cc.news=[];save();
   }else{
@@ -3512,6 +3590,7 @@ function ccNest(from,tab){
   gs.querySelectorAll('[data-cct]').forEach(b=>b.onclick=()=>ccNest(from,b.dataset.cct));
   gs.querySelectorAll('[data-egg]').forEach(b=>b.onclick=()=>{const s=b.dataset.egg,free=CRIT.filter(c=>!cc.eggs[c.id]&&c.sub===s),c=rnd(free),n=cc.cnt[s];
     cc.eggs[c.id]={sub:s,w0:n.w,t0:n.t,tier:0};save();say('You chose a '+(s==='read'?'reading':'math')+' egg. Finish work to keep it warm!');mood('happy');ccNest(from)});
+  gs.querySelectorAll('[data-crit]').forEach(b=>b.onclick=()=>ccCritter(from,b.dataset.crit));
   gs.querySelectorAll('.cccard[data-c]').forEach(b=>b.onclick=()=>ccCard(from,CBY[b.dataset.c],+b.dataset.k));
   const mb=$('ccmatch');if(mb)mb.onclick=()=>ccMatch(from);
 }
@@ -3541,6 +3620,51 @@ function ccCard(from,c,k){
         if(miss>=2){$('ccfact').textContent=plain;asking=false;const m='Here is the card again. Read it, then choose the word.';$('cccb').textContent=m;say(m);setTimeout(()=>{if(document.getElementById('ccfact')&&!$('ccopts').querySelector('.ok')){$('ccfact').innerHTML=gap;asking=true}},4000)}
         else{const m=`Put that word in the gap and read the sentence. Is that what the card said about the ${c.an}?`;$('cccb').textContent=m;say(m)}}}};
 }
+/* a critter's own page: level, skills, teach a skill, see it in the city */
+function ccCritter(from,id){
+  const c=CBY[id],e=ccP().eggs[id];if(!c||!e)return ccNest(from);const sk=e.sk||[];
+  const row=x=>{const has=sk.includes(x.k),open=x.tier<=e.tier;
+    return `<div class="ccskill${has?' has':open?' open':''}"><span class="ccski">${x.ic}</span><div><b>${ccE(x.nm)}</b><span>${ccE(x.d)}</span></div>${has?'<span class="ccok">Learned ✓</span>':open?`<button class="btn b1" data-teach="${x.k}">Teach</button>`:`<span class="cclock">At level ${x.tier}</span>`}</div>`};
+  gShow(`<section class="gs">${gTop(c.nm+' the '+c.an)}<div class="card ccmain">${ccPic(c,e.tier,'big')}<div><h3>Level ${e.tier} <span class="cctier">${'★'.repeat(e.tier)}${'☆'.repeat(4-e.tier)}</span></h3><p>${ccE(ccNext(e))}.</p><p class="note" style="text-align:left">${c.nm} levels up when you finish ${c.sub==='read'?'reading':'math'} work and pass Hero trials. You teach it new skills yourself.</p>
+    <button class="btn b2" id="ccsee">See ${ccE(c.nm)} in my city</button></div></div><h3 class="wsec">Skills</h3><div class="ccskills">${SKILLS.map(row).join('')}</div>${gRees('cccrb')}</section>`);
+  document.querySelectorAll('#gscreen .gback').forEach(b=>b.onclick=()=>ccNest(from));
+  $('cccrb').textContent=SKILLS.some(x=>x.tier<=e.tier&&!sk.includes(x.k))?`To teach ${c.nm} a skill, you show ${c.nm} how to sort five Muddles. Get four right the first time and ${c.nm} learns it!`:`Keep working and ${c.nm} will reach the next level.`;
+  $('ccsee').onclick=()=>{ccTag(id);save();window.ccFocus=id;world()};
+  $('gscreen').querySelectorAll('[data-teach]').forEach(b=>b.onclick=()=>ccTeach(from,id,b.dataset.teach));
+}
+function ccTeach(from,id,k){
+  const c=CBY[id],sk=SKILLS.find(x=>x.k===k),sub=c.sub;
+  const decks=sub==='read'?readDecks(ccReadStage()):mathDecks(ccMathGrade()),deck=rnd(decks);
+  let cats=pick(deck.cats,Math.min(3,deck.cats.length));
+  if(deck.multi){cats=[];for(const q of shuffle(deck.cats)){if(cats.length>=3)break;if(cats.every(o=>o.k%q.k&&q.k%o.k))cats.push(q)}}
+  let pool=[];cats.forEach(q=>deck.items(q,cats).forEach(it=>pool.push({...it,cat:q.k})));
+  const qs=pick(pool,5);let i=0,right=0,miss=0;
+  const draw=()=>{const it=qs[i];
+    gShow(`<section class="gs">${gTop('Teach '+c.nm+': '+sk.nm)}<div class="bar"><i style="width:${i/5*100}%"></i></div>
+     <div class="card ccteach">${ccPic(c,ccP().eggs[id].tier)}<p class="ask">Show ${ccE(c.nm)} which group this belongs to:</p>
+     <div class="ccqword">${it.ctx?ccE(ccPlain(it.ctx)).replace(ccE(it.t),`<u>${ccE(it.t)}</u>`):ccE(it.t)}</div>
+     <div class="opts long" id="cctq">${cats.map((q,j)=>`<button class="opt" data-j="${j}">${ccE(q.label)}${q.sym?'':''}</button>`).join('')}</div><div id="ccta"></div></div>${gRees('cctb')}</section>`);
+    document.querySelectorAll('#gscreen .gback').forEach(b=>b.onclick=()=>ccCritter(from,id));
+    $('cctb').textContent=i?`${right} of ${i} right the first time.`:`${c.nm} is watching you closely. Take your time.`;
+    if(it.say)setTimeout(()=>say(it.say),200);
+    $('cctq').onclick=ev=>{const b=ev.target.closest('.opt');if(!b||b.disabled)return;const q=cats[+b.dataset.j];
+      if(q.k===it.cat){b.classList.add('ok');$('cctq').querySelectorAll('.opt').forEach(x=>x.disabled=true);if(!miss)right++;mood('happy');
+        const w=deck.why(it,q);$('cctb').textContent=miss?w:rnd([`${c.nm} gets it now!`,'Great teaching!',`${c.nm} nods happily.`]);say(miss?w:it.say||it.t);
+        $('ccta').innerHTML=`<button class="btn b1" id="cctn" style="width:100%">${i<4?'Next':'Finish'}</button>`;$('cctn').onclick=()=>{i++;miss=0;i<5?draw():end()}}
+      else{miss++;shake(b);mood('think');lockFor($('cctq'),1600);
+        if(miss>=2){const R=cats.find(x=>x.k===it.cat);const w=deck.why(it,R);$('cctb').textContent=w;say(w);$('cctq').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(cats[+x.dataset.j].k===it.cat)x.classList.add('ok')});
+          $('ccta').innerHTML=`<button class="btn b1" id="cctn" style="width:100%">${i<4?'Next':'Finish'}</button>`;$('cctn').onclick=()=>{i++;miss=0;i<5?draw():end()}}
+        else{const m=deck.check(it,q);$('cctb').textContent=m;say(m)}}}};
+  const end=()=>{const ok=right>=4,e=ccP().eggs[id];
+    if(ok){e.sk=e.sk||[];if(!e.sk.includes(k))e.sk.push(k);gStar(1);save()}
+    gShow(`<section class="gs">${gTop('Teach '+c.nm+': '+sk.nm)}<div class="card cccardbig">${ccPic(c,e.tier,'big'+(ok?' ccjoy':''))}<h2>${ok?`${ccE(c.nm)} learned ${ccE(sk.nm)}!`:`${ccE(c.nm)} needs a little more practice`}</h2>
+      <p class="f" style="font-size:20px;margin:0">${ok?ccE(sk.d):`You got ${right} of 5 right the first time. ${c.nm} learns when you get 4. Practise in Critter Guard, then teach again.`}</p>
+      <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${ok&&k!=='slow'?`<button class="btn b2" id="ccsee2">See it in my city</button>`:''}<button class="btn b1" id="ccbk">${ok?'Back to '+ccE(c.nm):'Try again'}</button></div></div>${gRees('cctb')}</section>`);
+    document.querySelectorAll('#gscreen .gback').forEach(b=>b.onclick=()=>ccCritter(from,id));
+    $('cctb').textContent=ok?'Teaching is the best way to learn. You are a great teacher!':'Mistakes help us learn. Let\'s try again soon.';say(ok?`${c.nm} learned ${sk.nm}!`:'Almost! Let\'s practise and try again.');mood(ok?'happy':'think',3000);
+    $('ccbk').onclick=()=>ok?ccCritter(from,id):ccTeach(from,id,k);const s2=$('ccsee2');if(s2)s2.onclick=()=>{ccTag(id);save();window.ccFocus=id;world()}};
+  draw();
+}
 /* Montessori three-part cards: pictures, labels, then check with the control cards */
 function ccMatch(from){
   const hs=shuffle(ccHatched()).slice(0,4).map(x=>x.c);if(hs.length<2)return ccNest(from,'cards');
@@ -3567,6 +3691,31 @@ function ccMatch(from){
   };
   draw();
 }
+
+/* ---------- critters in the 3D city: name tags, and the tricks they learned (hooks called from the world code) ---------- */
+const CW=[];
+function ccTagTex(txt){const c=document.createElement('canvas');c.width=320;c.height=72;const x=c.getContext('2d');x.font='700 34px Fredoka, sans-serif';
+  const w=Math.min(310,x.measureText(txt).width+30);x.fillStyle='rgba(11,93,102,.92)';x.beginPath();x.moveTo(160-w/2+18,6);x.arcTo(160+w/2,6,160+w/2,66,18);x.arcTo(160+w/2,66,160-w/2,66,18);x.arcTo(160-w/2,66,160-w/2,6,18);x.arcTo(160-w/2,6,160+w/2,6,18);x.fill();
+  x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,160,38,300);const t=new THREE.CanvasTexture(c);return t}
+function ccHalo(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(255,240,150,.9)');g.addColorStop(.5,'rgba(255,210,63,.35)');g.addColorStop(1,'rgba(255,210,63,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
+window.ccWorldAdd=(g,pl,it)=>{if(!window.THREE||!pl||!pl.cc)return;const e=ccP().eggs[pl.cc],c=CBY[pl.cc];if(!e||!c)return;
+  const wrap=new THREE.Group();[...g.children].forEach(ch=>{g.remove(ch);wrap.add(ch)});g.add(wrap);
+  const h=(g.userData.h||1.3);const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:ccTagTex(`${c.nm} ${'★'.repeat(e.tier||1)}`),depthTest:false,transparent:true}));tag.scale.set(2.3,.52,1);tag.position.y=h+.45;tag.renderOrder=5;g.add(tag);
+  let halo=null;if((e.sk||[]).includes('fly')||e.tier>=4){halo=new THREE.Sprite(new THREE.SpriteMaterial({map:ccHalo(),depthWrite:false,transparent:true}));halo.scale.set(1.8,1.8,1);halo.position.y=h*.5;wrap.add(halo)}
+  for(let i=CW.length-1;i>=0;i--)if(CW[i].pl===pl)CW.splice(i,1);
+  CW.push({g,wrap,tag,halo,pl,id:pl.cc,h,next:performance.now()/1000+(window.ccFocus===pl.cc?1.2:2+Math.random()*4),trick:null,t0:0})};
+const ccInScene=o=>{while(o.parent)o=o.parent;return o.type==='Scene'};
+window.ccWorldTick=()=>{const now=performance.now()/1000;
+  for(let i=CW.length-1;i>=0;i--){const w=CW[i];if(!ccInScene(w.g)){CW.splice(i,1);continue}
+    const sk=(ccP().eggs[w.id]||{}).sk||[];const tricks=sk.filter(k=>k!=='slow');
+    if(!w.trick&&now>w.next&&tricks.length){w.trick=rnd(tricks);w.t0=now}
+    let y=0,ry=0;const d=now-w.t0;
+    if(w.trick==='hop'){y=Math.abs(Math.sin(d*Math.PI*2.5))*.55;if(d>1.2)w.trick=null}
+    else if(w.trick==='spin'){ry=Math.min(1,d/1.2)*Math.PI*2;y=Math.sin(Math.min(1,d/1.2)*Math.PI)*.3;if(d>1.2)w.trick=null}
+    else if(w.trick==='fly'){const k=Math.min(1,d/5);y=Math.sin(k*Math.PI)*2.4+Math.sin(d*4)*.08;ry=Math.sin(d*2)*.3;if(d>5)w.trick=null}
+    if(!w.trick&&w.t0&&d>.01&&w.next<now){w.next=now+5+Math.random()*7}
+    w.wrap.position.y=y;w.wrap.rotation.y=ry;w.tag.position.y=w.h+.45+y;
+    if(w.halo){const s=1.6+Math.sin(now*3)*.2;w.halo.scale.set(s,s,1)}}};
 
 /* ---------- boss trials: the Muddle King on every Hero trial ---------- */
 const BT={on:false};
@@ -3651,11 +3800,12 @@ show=function(id){
     if(id!=='gscreen'&&CG)CG=null;
     if(id==='shelf')ccCards('read');
     if(id==='mxshelf'){ccCards('math');MX.test=false;btUnmount()}
-    if(id==='game'){if(S.test){if(prev!=='game'||!BT.on)btStart('read',PASS);else btMount()}else btUnmount()}
+    if(id==='game'){if(S.test&&S.work==='test'){if(prev!=='game'||!BT.on)btStart('read',PASS);else btMount()}else btUnmount()}
     else if(id==='math'){if(MX.test){if(prev!=='math'||!BT.on)btStart('math',5);else btMount()}else btUnmount()}
     else if(id==='end'){
       const host=$('end');host.querySelectorAll('.ccendnote').forEach(x=>x.remove());let news=[];
-      if(S.test){const passed=S.score>=PASS;if(BT.on)btEndNote(passed,host);if(passed&&RT.wasTop)news=ccTrial('read')}
+      if(S.work==='place'){}
+      else if(S.test){const passed=S.score>=PASS;if(BT.on)btEndNote(passed,host);if(passed&&RT.wasTop)news=ccTrial('read')}
       else news=ccWork('read');
       btUnmount();ccEndNews(host,news,'read')}
     else if(id==='mxend'){
@@ -3673,59 +3823,6 @@ function ccEndNews(host,news,sub){
   const row=host.querySelector('.row');host.insertBefore(el,row||null)}
 }
 /* ===== critters: end ===== */
-/* ---------- parents: adult gate, progress, level override, backup ---------- */
-const KN={pic:'Picture words',build:'Building words',sent:'Sentences',hear:'Listening',vfill:'Words in sentences',vmean:'Word meanings',story:'Story questions',mc:'Word skills'};
-function parentGate(){
-  const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);
-  gShow(`<section class="gs par">${gTop('For parents')}<div class="card"><p class="ask">Grown-ups only. What is ${a} × ${b}?</p>
-   <div class="row2"><input id="pgate" inputmode="numeric" autocomplete="off" aria-label="Answer"><button class="btn b1" id="pgo">Open</button></div><p id="pgmsg"></p></div></section>`);
-  document.querySelector('.gback').onclick=home;
-  const go=()=>{if(+$('pgate').value===a*b)parentPanel();else{$('pgmsg').textContent='Not quite. Ask a grown-up to open this.';$('pgate').value=''}};
-  $('pgo').onclick=go;$('pgate').onkeydown=e=>{if(e.key==='Enter')go()};
-}
-function backupJSON(){return JSON.stringify({app:'read-with-rees-poof',v:2,saved:new Date().toISOString(),p:S.p})}
-function readBackup(txt){txt=(txt||'').trim();if(!txt)return null;let d=null;
-  try{d=JSON.parse(txt)}catch(e){try{d=JSON.parse(decodeURIComponent(escape(atob(txt.replace(/\s+/g,'')))))}catch(e2){d=null}}
-  return d&&d.p&&(d.p.little||d.p.big)?d:null}
-function parentPanel(){
-  const fmt=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short'});
-  const kid=m=>{const p=S.p[m],nm=p.avatar&&p.avatar.name?p.avatar.name:(m==='little'?'Younger child':'Older child'),rl=Math.min(9,p.stage||DEF[m]);
-    const tr=(p.trials||[]).slice(-6).reverse().map(x=>`<li>${x.k==='read'?'Reading':'Maths'} level ${x.s}: ${x.sc} of ${x.n}, ${x.pass?'passed':'not yet'} (${fmt(x.d)})</li>`).join('')||'<li>No Hero trials yet.</li>';
-    const ks=Object.entries(p.kst||{}).filter(([k,v])=>v[0]>=4).map(([k,v])=>[k,v[1]/v[0],v[0]]).sort((x,y)=>x[1]-y[1]);
-    const weak=ks.filter(x=>x[1]<.7).map(x=>`${KN[x[0]]||x[0]} (${Math.round(x[1]*100)}% right first try, ${x[2]} done)`);
-    const strong=ks.filter(x=>x[1]>=.85).map(x=>KN[x[0]]||x[0]);
-    const mx=p.math&&p.math.max?`Maths level ${p.math.max}`:'Maths not started';
-    return `<div class="card"><h3>${esc(nm)} <small>(${m==='little'?'younger':'older'} child)</small></h3>
-     <p class="kv"><b>Reading:</b> level ${rl}, ${esc(STAGES[rl-1].en)} (${esc(STAGES[rl-1].age)})${p.rplace?`, placed at level ${p.rplace.lv} on ${fmt(p.rplace.d)}`:''}. <b>${esc(mx)}.</b> Stars earned: ${p.stars}.</p>
-     <p class="kv"><b>Practise more:</b> ${weak.length?esc(weak.join('; ')):'Nothing stands out yet.'}</p>
-     ${strong.length?`<p class="kv"><b>Going well:</b> ${esc(strong.join(', '))}</p>`:''}
-     <p class="kv"><b>Recent Hero trials:</b></p><ul class="kv">${tr}</ul>
-     <div class="row2"><label>Reading level <select data-lvm="${m}">${STAGES.map((x,i)=>`<option value="${i+1}"${i+1===rl?' selected':''}>${i+1}: ${esc(x.age)}</option>`).join('')}</select></label><button class="btn b2" data-setlv="${m}">Set level</button><button class="btn b3" data-replace="${m}">Redo placement</button></div></div>`};
-  gShow(`<section class="gs par">${gTop('For parents')}${kid('little')}${kid('big')}
-   <div class="card"><h3>Backup and restore</h3><p class="kv">Progress lives on this device. Save a backup now and then, or to move to another device.</p>
-    <div class="row2"><button class="btn b1" id="pdl">Download backup file</button><button class="btn b2" id="pcode">Show backup code</button></div>
-    <textarea id="pbox" placeholder="Paste a backup code here, or pick a backup file below"></textarea>
-    <div class="row2"><input type="file" id="pfile" accept=".json,application/json"><button class="btn b3" id="prest">Restore</button></div><p class="kv" id="pmsg"></p>
-    <p class="kv">Tip: on an iPad or iPhone, open the app in Safari, tap Share, then Add to Home Screen. The app then keeps its progress more safely and works offline.</p></div></section>`);
-  document.querySelector('.gback').onclick=home;
-  const sc=$('gscreen'),msg=x=>$('pmsg').textContent=x;
-  sc.querySelectorAll('[data-setlv]').forEach(b=>b.onclick=()=>{const m=b.dataset.setlv,n=+sc.querySelector(`[data-lvm="${m}"]`).value,p=S.p[m];p.stage=n;p.cur=n;p.rplace=p.rplace||{lv:n,d:Date.now()};if(p.tlock)delete p.tlock[n];save();parentPanel()});
-  sc.querySelectorAll('[data-replace]').forEach(b=>b.onclick=()=>{const p=S.p[b.dataset.replace];delete p.rplace;p.stage=DEF[b.dataset.replace];p.cur=p.stage;save();b.textContent='Placement runs at the next reading visit'});
-  $('pdl').onclick=async()=>{const fn='rees-poof-backup-'+new Date().toISOString().slice(0,10)+'.json';
-    if(window.claude&&window.claude.use){let dl=null;try{dl=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),2000))])}catch(e){}
-      if(dl){try{await dl.save({filename:fn,data:backupJSON()});msg('Backup file saved. Keep it somewhere safe, such as Files or iCloud Drive.')}catch(e){msg('The file was not saved. Use Show backup code instead.')}return}}
-    const u=URL.createObjectURL(new Blob([backupJSON()],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);msg('Backup file saved. Keep it somewhere safe, such as Files or iCloud Drive.')};
-  $('pcode').onclick=()=>{const c=btoa(unescape(encodeURIComponent(backupJSON())));$('pbox').value=c;$('pbox').select();try{navigator.clipboard.writeText(c).then(()=>msg('Backup code copied. Paste it into a note or a message to yourself.'),()=>msg('Select the code above and copy it.'))}catch(e){msg('Select the code above and copy it.')}};
-  let pending=null;
-  const ask=d=>{pending=d;$('prest').textContent='Yes, replace progress on this device';msg('This replaces all progress on this device with the backup from '+(d.saved?fmt(d.saved):'the code')+'. Tap again to confirm.')};
-  $('pfile').onchange=()=>{const f=$('pfile').files[0];if(!f)return;f.text().then(x=>{const d=readBackup(x);if(d)ask(d);else msg('That file is not a Rees Poof backup.')})};
-  $('prest').onclick=()=>{if(pending){const d=pending;pending=null;S.p={little:fresh(),big:fresh()};restore(d);save();msg('Progress restored.');setTimeout(home,900);return}
-    const d=readBackup($('pbox').value);if(d)ask(d);else msg('Paste a backup code or pick a backup file first.')};
-}
-$('parentb').onclick=parentGate;
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
-try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-
 /* ---------- start ---------- */
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 function boot(data){restore(data&&data.p?data:load());home()}
