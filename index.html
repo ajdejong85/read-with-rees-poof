@@ -2292,7 +2292,7 @@ const MT={
  en:{math:'Math',shelf:'Choose your math work',level:(n,x)=>`Level ${n}: ${x}`,practice:['Block towers','Solve the sum, Rees builds the tower, then knock blocks off'],test:'Level test',testD:n=>`Pass it to open level ${n}`,testLast:'Show what you know',
   grade:g=>g===0?'Kindergarten':`Grade ${g}`,
   shelfbub:n=>`Hello ${n}! Which math work would you like to do?`,revisit:'Practising an easier level is a great idea too.',
-  levels:['Up to 10','Up to 20','Tens and ones to 100','Hundreds up to 1000','Equal groups of 2, 5 and 10','All times tables','Sharing and dividing','Thousands with exchanging','Multiply big numbers','Long division','Fractions of a number','Decimals','Two-digit multiply and divide','Squares and percentages'],
+  levels:['Up to 10','Up to 20','Tens and ones to 100','Hundreds up to 1000','Equal groups of 2, 5 and 10','All times tables','Sharing and dividing','Fractions that are the same','Thousands with exchanging','Multiply big numbers','Long division','Fractions of a number','Adding fractions, same bottom','Decimals','Two-digit multiply and divide','Adding fractions, different bottoms','Multiplying fractions','Squares and percentages','Ratios and dividing by fractions','Negative numbers','Order of operations and equations'],
   ask:{'+':'How much is it altogether?','×':'How much is it altogether?','÷':n=>`Share it into ${n} equal parts. How much is in each part?`,'-':'Take away. How much is left?','of':'How many blocks is that?','²':'How many blocks make this square?','%':'Work out the percentage.'},
   say:{'+':(a,b)=>`${a} plus ${b} is how much?`,'×':(a,b)=>`${a} times ${b} is how much?`,'÷':(a,b)=>`${a} divided by ${b} is how much?`,'-':(a,b)=>`${a} minus ${b} is how much?`,'of':(a,b)=>`${a} of ${b} is how many?`,'²':a=>`${a} squared is how much?`,'%':(a,b)=>`${a} percent of ${b} is how much?`},
   sayAns:{'+':(a,b,c)=>`${a} plus ${b} is ${c}`,'×':(a,b,c)=>`${a} times ${b} is ${c}`,'÷':(a,b,c)=>`${a} divided by ${b} is ${c}`,'-':(a,b,c)=>`${a} minus ${b} is ${c}`,'of':(a,b,c)=>`${a} of ${b} is ${c}`,'²':(a,b,c)=>`${a} squared is ${c}`,'%':(a,b,c)=>`${a} percent of ${b} is ${c}`},
@@ -2308,7 +2308,7 @@ const MT={
  nl:{math:'Rekenen',shelf:'Kies je rekenwerkje',level:(n,x)=>`Niveau ${n}: ${x}`,practice:['Blokkentorens','Los de som op, Rees bouwt de toren, gooi dan blokken eraf'],test:'Niveautoets',testD:n=>`Haal hem en niveau ${n} gaat open`,testLast:'Laat zien wat je kunt',
   grade:g=>`Groep ${g+2}`,
   shelfbub:n=>`Hoi ${n}! Welk rekenwerkje wil je doen?`,revisit:'Een makkelijker niveau oefenen is ook een goed idee.',
-  levels:['Tot 10','Tot 20','Tientallen en eenheden tot 100','Honderdtallen tot 1000','Groepjes van 2, 5 en 10','Alle tafels','Verdelen en delen','Duizendtallen met inwisselen','Grote getallen vermenigvuldigen','Staartdelen','Breuken van een getal','Kommagetallen','Vermenigvuldigen en delen met twee cijfers','Kwadraten en procenten'],
+  levels:['Tot 10','Tot 20','Tientallen en eenheden tot 100','Honderdtallen tot 1000','Groepjes van 2, 5 en 10','Alle tafels','Verdelen en delen','Gelijkwaardige breuken','Duizendtallen met inwisselen','Grote getallen vermenigvuldigen','Staartdelen','Breuken van een getal','Breuken optellen, zelfde noemer','Kommagetallen','Vermenigvuldigen en delen met twee cijfers','Breuken optellen, verschillende noemers','Breuken vermenigvuldigen','Kwadraten en procenten','Verhoudingen en delen door breuken','Negatieve getallen','Volgorde van bewerkingen en vergelijkingen'],
   ask:{'+':'Hoeveel is het samen?','×':'Hoeveel is het samen?','÷':n=>`Verdeel het in ${n} gelijke delen. Hoeveel is elk deel?`,'-':'Haal weg. Hoeveel blijft er over?','of':'Hoeveel blokken is dat?','²':'Hoeveel blokken maken dit vierkant?','%':'Reken het percentage uit.'},
   say:{'+':(a,b)=>`${a} plus ${b} is hoeveel?`,'×':(a,b)=>`${a} keer ${b} is hoeveel?`,'÷':(a,b)=>`${a} gedeeld door ${b} is hoeveel?`,'-':(a,b)=>`${a} min ${b} is hoeveel?`,'of':(a,b)=>`${a} van ${b} is hoeveel?`,'²':a=>`${a} in het kwadraat is hoeveel?`,'%':(a,b)=>`${a} procent van ${b} is hoeveel?`},
   sayAns:{'+':(a,b,c)=>`${a} plus ${b} is ${c}`,'×':(a,b,c)=>`${a} keer ${b} is ${c}`,'÷':(a,b,c)=>`${a} gedeeld door ${b} is ${c}`,'-':(a,b,c)=>`${a} min ${b} is ${c}`,'of':(a,b,c)=>`${a} van ${b} is ${c}`,'²':(a,b,c)=>`${a} in het kwadraat is ${c}`,'%':(a,b,c)=>`${a} procent van ${b} is ${c}`},
@@ -2340,8 +2340,8 @@ const GOLD='#f2b705',TEAL='#21a3a3',SAND='#d9cbb0';
 const PLACE={1000:'#1f7a3a',100:'#e0393e',10:'#2f6fdf',1:'#3aa655',0.1:'#2f6fdf',0.01:'#e0393e'};
 const PN={en:{1000:['thousands','thousand'],100:['hundreds','hundred'],10:['tens','ten'],1:['ones','one'],0.1:['tenths','tenth'],0.01:['hundredths','hundredth']},
  nl:{1000:['duizendtallen','duizendtal'],100:['honderdtallen','honderdtal'],10:['tientallen','tiental'],1:['eenheden','eenheid'],0.1:['tienden','tiende'],0.01:['honderdsten','honderdste']}};
-const NLV=14,TESTN=6,PASSN=5;
-const GRADE=[0,1,1,2,2,3,3,4,4,4,4,5,5,6];
+const NLV=21,TESTN=6,PASSN=5;
+const GRADE=[0,1,1,2,2,3,3,3,4,4,4,4,4,5,5,5,5,6,6,6,7];
 // unit blocks: a group of n blocks laid in rows of `per`
 const ug=(n,c,per,gone)=>({items:Array.from({length:n},(_,k)=>({c,gx:k%per,gy:Math.floor(k/per),gone:!!gone,val:1}))});
 // stamp blocks: one column per place value, like the Montessori stamp game
@@ -2365,26 +2365,82 @@ function fracOf(n,d,m){const per=m/d;return {op:'of',a:`${n}/${d}`,num:n,den:d,b
 function sq(n){return {op:'²',a:n,b:2,ans:n*n,groups:n<=9?[ug(n*n,BEAD[n]||GOLD,n)]:[],cols:n<=9?n:4,places:n<=9?null:PL.whole3,tower:n<=9?unitTower(n*n,n,()=>BEAD[n]):stampTower(n*n,PL.whole3,0),stamp:n>9?1:0}}
 function pct(p,m){return {op:'%',a:p,b:m,ans:p*m/100,groups:[],cols:3,places:PL.whole3,tower:stampTower(p*m/100,PL.whole3,0),stamp:1}}
 const coin=()=>Math.random()<.5;
+/* fractions, ratios, negative numbers and expressions: the question carries its own display, words and steps */
+const FR=(n,d,c)=>`<span class="frac"${c?` style="color:${c}"`:''}><b>${n}</b><b>${d}</b></span>`;
+const FGAP=d=>`<span class="frac"><b class="gap">${X.typed||'?'}</b><b>${d}</b></span>`;
+const ORANGE='#ff8a3d';
+const bar=(d,f,c)=>({items:Array.from({length:d},(_,k)=>({c:k<f?(c||ORANGE):SAND,label:`1/${d}`,gx:k,gy:0,val:1}))});
+const ftower=(n,d,c)=>Array.from({length:n},(_,k)=>({c:c||ORANGE,label:`1/${d}`,val:1,col:k%Math.min(Math.max(d,2),8),row:Math.floor(k/Math.min(Math.max(d,2),8))}));
+const tcols=(n,d)=>Math.min(Math.max(d,2),8);
+const W2=(en,nl)=>L()==='nl'?nl:en;
+function feqv(n1,d1,d2){const ans=n1*d2/d1;return {op:'eqv',kind:'eqv',a:`${n1}/${d1}`,b:d2,ans,fden:d2,html:FR(n1,d1),plain:`${n1}/${d1} = ?/${d2}`,
+  ask:W2(`Which fraction with ${d2} at the bottom is the same as ${n1}/${d1}?`,`Welke breuk met ${d2} onderaan is evenveel als ${n1}/${d1}?`),
+  speak:W2(`${n1} out of ${d1} is how many out of ${d2}?`,`${n1} van de ${d1} is hoeveel van de ${d2}?`),
+  groups:[bar(d1,n1),bar(d2,0)],cols:tcols(ans,d2),tower:ftower(ans,d2),
+  steps:()=>[W2(`The bottom number goes from ${d1} to ${d2}. That is × ${d2/d1}.`,`De noemer gaat van ${d1} naar ${d2}. Dat is × ${d2/d1}.`),W2(`Do the same to the top: ${n1} × ${d2/d1} = ${ans}.`,`Doe hetzelfde met de teller: ${n1} × ${d2/d1} = ${ans}.`),`${n1}/${d1} = ${ans}/${d2}.`]}}
+function fadd(a,b,d,sub){const ans=sub?a-b:a+b,o=sub?'−':'+';return {op:'fadd',kind:sub?'fsub':'fadd',a,b,ans,fden:d,html:`${FR(a,d)}<span>${o}</span>${FR(b,d)}`,plain:`${a}/${d} ${o} ${b}/${d}`,
+  ask:W2('The bottom numbers are the same. What is the answer?','De noemers zijn gelijk. Wat is het antwoord?'),
+  speak:W2(`${a} ${d}ths ${sub?'minus':'plus'} ${b} ${d}ths`,`${a} ${d}e ${sub?'min':'plus'} ${b} ${d}e`),
+  groups:[bar(d,a),bar(d,b,'#21a3a3')],cols:tcols(ans,d),tower:ftower(ans,d),
+  steps:()=>[W2(`The bottom numbers are both ${d}, so the pieces are the same size.`,`De noemers zijn allebei ${d}, dus de stukjes zijn even groot.`),W2(`Just ${sub?'take away':'add'} the top numbers: ${a} ${o} ${b} = ${ans}.`,`${sub?'Trek':'Tel'} alleen de tellers ${sub?'af':'op'}: ${a} ${o} ${b} = ${ans}.`),W2(`The bottom stays ${d}: ${ans}/${d}.`,`De noemer blijft ${d}: ${ans}/${d}.`)]}}
+function fadd2(a,d1,b,d2){const m=d2/d1,ans=a*m+b;return {op:'fadd2',kind:'fadd2',a,b,ans,fden:d2,html:`${FR(a,d1)}<span>+</span>${FR(b,d2)}`,plain:`${a}/${d1} + ${b}/${d2}`,
+  ask:W2('The bottom numbers are different. Make them the same first.','De noemers zijn verschillend. Maak ze eerst gelijk.'),
+  speak:W2(`${a} out of ${d1} plus ${b} out of ${d2}`,`${a} van de ${d1} plus ${b} van de ${d2}`),
+  groups:[bar(d1,a),bar(d2,b,'#21a3a3')],cols:tcols(ans,d2),tower:ftower(ans,d2),
+  steps:()=>[W2(`Make the bottoms the same: ${d1} × ${m} = ${d2}.`,`Maak de noemers gelijk: ${d1} × ${m} = ${d2}.`),W2(`Do the same to the top: ${a}/${d1} = ${a*m}/${d2}.`,`Doe hetzelfde met de teller: ${a}/${d1} = ${a*m}/${d2}.`),W2(`Now add the tops: ${a*m} + ${b} = ${ans}. So ${ans}/${d2}.`,`Tel nu de tellers op: ${a*m} + ${b} = ${ans}. Dus ${ans}/${d2}.`)]}}
+function fmul(a,b,c,d){const ans=a*c,den=b*d;return {op:'fmul',kind:'fmul',a,b,ans,fden:den,html:`${FR(a,b)}<span>×</span>${FR(c,d)}`,plain:`${a}/${b} × ${c}/${d}`,
+  ask:W2('Multiply the fractions.','Vermenigvuldig de breuken.'),speak:W2(`${a} over ${b} times ${c} over ${d}`,`${a} gedeeld door ${b} keer ${c} gedeeld door ${d}`),
+  groups:[],cols:tcols(ans,den),tower:ftower(ans,den),
+  steps:()=>[W2('To multiply fractions: top times top, bottom times bottom.','Breuken vermenigvuldigen: teller keer teller, noemer keer noemer.'),W2(`Tops: ${a} × ${c} = ${ans}.`,`Tellers: ${a} × ${c} = ${ans}.`),W2(`Bottoms: ${b} × ${d} = ${den}.`,`Noemers: ${b} × ${d} = ${den}.`),`${a}/${b} × ${c}/${d} = ${ans}/${den}.`]}}
+function ratio(r,bl,k){const red=r*k,ans=bl*k;return {op:'ratio',kind:'ratio',a:`${r}:${bl}`,b:red,ans,html:`<span>${W2('red','rood')} : ${W2('blue','blauw')} = ${r} : ${bl}.</span> ${chip(red,'#e53935')} ${W2('red','rood')} →`,plain:`${r} : ${bl}, ${red} ${W2('red','rood')}`,
+  ask:W2(`For every ${r} red there are ${bl} blue. There are ${red} red. How many blue?`,`Bij elke ${r} rode horen ${bl} blauwe. Er zijn ${red} rode. Hoeveel blauwe?`),speak:W2(`For every ${r} red there are ${bl} blue. ${red} red. How many blue?`,`Bij elke ${r} rode horen ${bl} blauwe. ${red} rode. Hoeveel blauwe?`),
+  groups:Array.from({length:k},()=>({items:[...Array.from({length:r},(_,j)=>({c:'#e53935',gx:j,gy:0,val:1})),...Array.from({length:bl},(_,j)=>({c:'#2f6fdf',gx:r+j,gy:0,val:1}))]})),cols:Math.min(10,Math.max(2,bl*2)),tower:unitTower(ans,Math.min(10,Math.max(2,bl*2)),()=>'#2f6fdf'),
+  steps:()=>[W2(`${r} : ${bl} means: for every ${r} red, ${bl} blue. That is one group.`,`${r} : ${bl} betekent: bij elke ${r} rode horen ${bl} blauwe. Dat is één groepje.`),W2(`How many groups? ${red} ÷ ${r} = ${k}.`,`Hoeveel groepjes? ${red} ÷ ${r} = ${k}.`),W2(`Blue: ${k} × ${bl} = ${ans}.`,`Blauw: ${k} × ${bl} = ${ans}.`)]}}
+function fdiv(w,d){const ans=w*d;return {op:'fdiv',kind:'fdiv',a:w,b:`1/${d}`,ans,html:`${chip(w)}<span>÷</span>${FR(1,d)}`,plain:`${w} ÷ 1/${d}`,
+  ask:W2(`How many 1/${d} pieces fit in ${w}?`,`Hoeveel stukjes van 1/${d} passen in ${w}?`),speak:W2(`${w} divided by one ${d}th`,`${w} gedeeld door een ${d}e`),
+  groups:Array.from({length:w},()=>bar(d,d,'#8e44ad')),cols:Math.min(10,d*2),tower:unitTower(ans,Math.min(10,d*2),()=>'#8e44ad'),
+  steps:()=>[W2(`${w} ÷ 1/${d} asks: how many 1/${d} pieces fit in ${w}?`,`${w} ÷ 1/${d} vraagt: hoeveel stukjes van 1/${d} passen in ${w}?`),W2(`One whole has ${d} pieces of 1/${d}.`,`Eén geheel heeft ${d} stukjes van 1/${d}.`),W2(`${w} wholes: ${w} × ${d} = ${ans}.`,`${w} gehelen: ${w} × ${d} = ${ans}.`)]}}
+const sgn=v=>v<0?'−'+(-v):String(v);
+const absTower=v=>{v=Math.abs(v);return v>30?stampTower(v,PL.whole3,0):unitTower(v,5,()=>'#6c7a89')};
+function negq(a,b,sub){const ans=sub?a-b:a+b,o=sub?'−':'+';const tw=absTower(ans);return {op:'neg',kind:'neg',a,b,ans,html:`${chip(sgn(a))}<span>${o}</span>${chip(sgn(b))}`,plain:`${sgn(a)} ${o} ${sgn(b)}`,
+  ask:W2('Use the number line in your head. Below zero is minus.','Gebruik de getallenlijn in je hoofd. Onder nul is min.'),speak:`${sgn(a).replace('−',W2('minus ','min '))} ${sub?W2('minus','min'):'plus'} ${sgn(b).replace('−',W2('minus ','min '))}`,
+  groups:[],cols:tw.length&&tw[0].label?3:5,tower:tw,stamp:Math.abs(ans)>30?1:0,places:PL.whole3,
+  steps:()=>{const dir=(sub?-b:b);return [W2(`Start at ${sgn(a)} on the number line.`,`Begin bij ${sgn(a)} op de getallenlijn.`),dir>=0?W2(`${o} ${sgn(b)} means ${dir} steps to the right.`,`${o} ${sgn(b)} betekent ${dir} stappen naar rechts.`):W2(`${o} ${sgn(b)} means ${-dir} steps to the left.`,`${o} ${sgn(b)} betekent ${-dir} stappen naar links.`),Math.abs(dir)<=12?Array.from({length:Math.abs(dir)},(_,k)=>sgn(a+Math.sign(dir)*(k+1))).join(', ')+'.':W2(`You land on ${sgn(ans)}.`,`Je komt uit op ${sgn(ans)}.`),`${sgn(a)} ${o} ${sgn(b)} = ${sgn(ans)}.`]}}}
+function expr(){const t=ri(0,3);let txt,ans,st,ask;
+  if(t===0){const a=ri(2,9),b=ri(2,9),c=ri(2,9);txt=`${a} + ${b} × ${c}`;ans=a+b*c;st=[W2('Times and divide come before plus and minus.','Keer en delen gaan vóór plus en min.'),W2(`First ${b} × ${c} = ${b*c}.`,`Eerst ${b} × ${c} = ${b*c}.`),W2(`Then ${a} + ${b*c} = ${ans}.`,`Dan ${a} + ${b*c} = ${ans}.`)]}
+  else if(t===1){const a=ri(2,9),b=ri(2,9),c=ri(2,6);txt=`(${a} + ${b}) × ${c}`;ans=(a+b)*c;st=[W2('Brackets always come first.','Haakjes gaan altijd eerst.'),W2(`First ${a} + ${b} = ${a+b}.`,`Eerst ${a} + ${b} = ${a+b}.`),W2(`Then ${a+b} × ${c} = ${ans}.`,`Dan ${a+b} × ${c} = ${ans}.`)]}
+  else if(t===2){const x=ri(3,40),a=ri(2,30);if(coin()){txt=`x + ${a} = ${x+a}`;ans=x;st=[W2(`What plus ${a} makes ${x+a}? Undo the + ${a}.`,`Wat plus ${a} is ${x+a}? Maak de + ${a} ongedaan.`),`${x+a} − ${a} = ${x}.`,`x = ${x}.`]}else{const m=ri(2,9),y=ri(2,12);txt=`${m}x = ${m*y}`;ans=y;st=[W2(`${m}x means ${m} times x. Undo the × ${m}.`,`${m}x betekent ${m} keer x. Maak de × ${m} ongedaan.`),`${m*y} ÷ ${m} = ${y}.`,`x = ${y}.`]}}
+  else{const a=ri(2,9),b=ri(2,9),s=coin();txt=`${s?'−':''}${a} × ${s?'':'−'}${b}`;ans=-a*b;st=[W2('A minus times a plus gives a minus.','Min keer plus geeft min.'),`${a} × ${b} = ${a*b}.`,W2(`So the answer is −${a*b}.`,`Dus het antwoord is −${a*b}.`)]}
+  const eqn=t===2,tw=absTower(ans);
+  return {op:'expr',kind:'expr'+t,a:txt,b:'',ans,html:`<span class="ex">${txt}${eqn?',':''}</span>${eqn?'<span>x</span>':''}`,plain:txt,
+   ask:eqn?W2('Find x.','Zoek x.'):W2('Work it out in the right order.','Reken het uit in de goede volgorde.'),speak:txt.replace(/−/g,W2(' minus ',' min ')).replace(/×/g,W2(' times ',' keer ')).replace(/x/g,' x '),
+   groups:[],cols:tw.length&&tw[0].label?3:5,tower:tw,stamp:Math.abs(ans)>30?1:0,places:PL.whole3,steps:()=>st}}
 const LEVELS=[
- {choice:1,make:t=>{const c=ri(4,10),a=ri(1,c-1);return t&&coin()?uSub(c,ri(1,c-1),5,BEAD[c]||GOLD):uAdd(c,a,2,BEAD[a],BEAD[c-a])}},
- {choice:1,make:t=>{const c=ri(11,20),a=ri(3,c-3);return t&&coin()?uSub(c,ri(2,c-2),5,TEAL):uAdd(c,a,5,GOLD,TEAL)}},
- {make:t=>{const c=ri(30,100),a=ri(11,c-11);return t&&coin()?uSub(c,ri(8,c-12),10,TEAL):uAdd(c,a,10,GOLD,TEAL)}},
- {make:()=>{const x=ri(120,780),y=ri(30,999-x);return coin()?sAdd(x,y,PL.whole3):sSub(x+y,ri(25,x),PL.whole3)}},
- {make:()=>{const b=rnd([2,5,10]);return uMul(ri(2,b===10?5:6),b)}},
- {make:()=>uMul(ri(2,9),ri(2,9))},
- {make:t=>t&&Math.random()<.3?uMul(ri(3,9),ri(3,9)):uDiv(ri(2,9),ri(2,9))},
- {make:()=>{const x=ri(1200,6500),y=ri(400,9999-x);return coin()?sAdd(x,y,PL.whole4):sSub(x+y,ri(300,x),PL.whole4)}},
- {make:()=>{const y=ri(2,9),x=ri(102,Math.floor(9999/y));return sMul(x,y,PL.whole4)}},
- {make:()=>{const y=ri(2,9),x=ri(12,Math.floor(999/y));return sDiv(x,y,PL.whole4)}},
- {make:()=>{const d=rnd([2,3,4,5,6,8,10]),n=ri(1,d-1),per=ri(2,d>=8?4:6);return fracOf(n,d,d*per)}},
- {make:()=>{const x=ri(105,795),y=ri(15,999-x);return coin()?sAdd(x,y,PL.dec,2):sSub(x+y,ri(12,x),PL.dec,2)}},
- {make:()=>{if(coin()){const x=ri(12,99),y=ri(11,99);return sMul(x,y,PL.whole4)}const y=ri(11,25),x=ri(4,Math.floor(999/y));return sDiv(x,y,PL.whole4)}},
- {make:()=>coin()?sq(ri(3,15)):(p=>pct(p,p===25||p===75?4*ri(3,40):p===20?5*ri(3,40):10*ri(2,30)))(rnd([10,20,25,50,75]))}];
-// one grade ahead: little is in grade 1 (starts at Grade 2, level 4), big is in grade 5 (starts at Grade 6, level 14)
-const START={little:4,big:14};
+ {ic:'+ −',choice:1,make:t=>{const c=ri(4,10),a=ri(1,c-1);return t&&coin()?uSub(c,ri(1,c-1),5,BEAD[c]||GOLD):uAdd(c,a,2,BEAD[a],BEAD[c-a])}},
+ {ic:'+ −',choice:1,make:t=>{const c=ri(11,20),a=ri(3,c-3);return t&&coin()?uSub(c,ri(2,c-2),5,TEAL):uAdd(c,a,5,GOLD,TEAL)}},
+ {ic:'+ −',make:t=>{const c=ri(30,100),a=ri(11,c-11);return t&&coin()?uSub(c,ri(8,c-12),10,TEAL):uAdd(c,a,10,GOLD,TEAL)}},
+ {ic:'+ −',make:()=>{const x=ri(120,780),y=ri(30,999-x);return coin()?sAdd(x,y,PL.whole3):sSub(x+y,ri(25,x),PL.whole3)}},
+ {ic:'×',make:()=>{const b=rnd([2,5,10]);return uMul(ri(2,b===10?5:6),b)}},
+ {ic:'×',make:()=>uMul(ri(2,9),ri(2,9))},
+ {ic:'÷',make:t=>t&&Math.random()<.3?uMul(ri(3,9),ri(3,9)):uDiv(ri(2,9),ri(2,9))},
+ {ic:'½',make:()=>{const d1=rnd([2,3,4,5]),m=rnd([2,3]),n1=ri(1,d1-1);return feqv(n1,d1,d1*m)}},
+ {ic:'+ −',make:()=>{const x=ri(1200,6500),y=ri(400,9999-x);return coin()?sAdd(x,y,PL.whole4):sSub(x+y,ri(300,x),PL.whole4)}},
+ {ic:'×',make:()=>{const y=ri(2,9),x=ri(102,Math.floor(9999/y));return sMul(x,y,PL.whole4)}},
+ {ic:'÷',make:()=>{const y=ri(2,9),x=ri(12,Math.floor(999/y));return sDiv(x,y,PL.whole4)}},
+ {ic:'½',make:()=>{const d=rnd([2,3,4,5,6,8,10]),n=ri(1,d-1),per=ri(2,d>=8?4:6);return fracOf(n,d,d*per)}},
+ {ic:'¼',make:()=>{const d=rnd([4,5,6,8,10]),a=ri(1,d-2);if(coin()){const b=ri(1,d-a);return fadd(a,b,d)}const b=ri(1,a);return fadd(a,b,d,1)}},
+ {ic:'0.1',make:()=>{const x=ri(105,795),y=ri(15,999-x);return coin()?sAdd(x,y,PL.dec,2):sSub(x+y,ri(12,x),PL.dec,2)}},
+ {ic:'×',make:()=>{if(coin()){const x=ri(12,99),y=ri(11,99);return sMul(x,y,PL.whole4)}const y=ri(11,25),x=ri(4,Math.floor(999/y));return sDiv(x,y,PL.whole4)}},
+ {ic:'⅓',make:()=>{const d1=rnd([2,3,4,5]),m=rnd([2,3]),d2=d1*m,a=ri(1,d1-1),b=ri(1,Math.max(1,d2-a*m));return fadd2(a,d1,b,d2)}},
+ {ic:'×½',make:()=>{const b=ri(2,5),d=ri(2,5);return fmul(ri(1,b),b,ri(1,d),d)}},
+ {ic:'%',make:()=>coin()?sq(ri(3,15)):(p=>pct(p,p===25||p===75?4*ri(3,40):p===20?5*ri(3,40):10*ri(2,30)))(rnd([10,20,25,50,75]))},
+ {ic:':',make:()=>coin()?ratio(ri(2,5),ri(1,4),ri(2,5)):fdiv(ri(2,5),rnd([2,3,4]))},
+ {ic:'−3',neg:1,make:()=>{const a=ri(-12,12),b=ri(1,15),sub=coin();return negq(a,sub?b:(coin()?b:-b),sub)}},
+ {ic:'x',neg:1,make:()=>expr()}];
+const START={little:4,big:18};
 const ML=()=>{const p=P();if(!p.math)p.math={max:START[S.mode]};
-  if(!p.math.v||p.math.v<3)p.math.max=[0,1,2,3,4,5,6,7,7][Math.min(8,p.math.max||1)]||1;
-  if((p.math.v||0)<4){p.math.max=Math.max(p.math.max||1,START[S.mode]);p.math.cur=p.math.max;p.math.v=4;save()}
+  let v=p.math.v||0;if(v<3)p.math.max=[0,1,2,3,4,5,6,7,7][Math.min(8,p.math.max||1)]||1;
+  if(v<5){p.math.max=Math.max([0,1,2,3,4,5,6,7,9,10,11,12,14,15,18][Math.min(14,p.math.max||1)]||1,START[S.mode]);p.math.cur=p.math.max;p.math.v=5;save()}
   p.math.cur=Math.min(p.math.cur||p.math.max,p.math.max);return p.math};
 const lv=()=>LEVELS[ML().cur-1];
 const usesChoice=()=>!!lv().choice||X.phase==='ask'&&!X.q.stamp&&X.left<=20&&ML().cur<=2;
@@ -2399,13 +2455,13 @@ function mathShelf(){
   const tt=mt(),m=ML();X.phase='idle';
   $('mxsht').textContent=tt.level(m.cur,tt.levels[m.cur-1]);$('mxshbal').textContent=bal();
   $('mxpath').innerHTML=tt.levels.map((x,i)=>{const n=i+1,cls=n<m.max?'ok':n===m.max?'now':'lock';return `<button class="pt ${cls}${n===m.cur?' cur':''}" data-s="${n}" ${n>m.max?'disabled':''} aria-label="${esc(tt.level(n,x))}">${n<m.max?'✓':n}</button>`}).join('');
-  const c=m.cur,pv=c<=4||c===8||c===12?'+ −':c<=6||c===9?'×':c===11?'½':c===14?'%':'÷';
+  const c=m.cur,pv=LEVELS[c-1].ic;
   $('mxworks').innerHTML=`<p class="mgrade">${esc(tt.grade(GRADE[c-1]))}</p><button class="work" data-w="practice"><div class="pv" style="font-size:44px">${pv}</div><b>${esc(tt.practice[0])}</b><span>${esc(tt.practice[1])}</span></button>`
    +`<button class="work test" data-w="test">${c<m.max?'<span class="dn">✓</span>':''}<div class="pv"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M12 2l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 15.5 6.7 18.4l1.2-6L3.4 8.3l6-.7z" fill="#ffd23f" stroke="#c99700" stroke-width="1.2"/></svg></div><b>${esc(tt.test)}</b><span>${esc(c<NLV?tt.testD(c+1):tt.testLast)}</span></button>`;
   $('mxshbub').textContent=c<m.max?tt.revisit:tt.shelfbub(heroName());
   show('mxshelf');
 }
-window.startMath=mathShelf;
+window.startMath=mathShelf;window.__mxAns=()=>target();
 $('mxpath').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;ML().cur=+b.dataset.s;save();mathShelf()};
 $('mxworks').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;ac();X.test=b.dataset.w==='test';beginMath()};
 $('mxshquit').onclick=()=>home();
@@ -2416,23 +2472,25 @@ $('mxagain').onclick=beginMath;$('mxhome').onclick=mathShelf;$('mxworld').onclic
 function bub(x,m){$('mxbub').textContent=x;if(m)mood(m)}
 const chip=(n,c,st)=>`<span class="n${st?' pop':''}"${c?` style="background:${c};color:${ink(c)}"`:''}>${n}</span>`;
 const OPS={'+':'+','-':'−','×':'×','÷':'÷'};
-const fv=v=>fmtV(v,dp());
-function eqQ(show){const q=X.q,ans=show?chip(fv(q.ans),null,1):`<span class="gap">${X.typed||'?'}</span>`;let h;
-  if(q.op==='of')h=`<span class="frac"><b>${q.num}</b><b>${q.den}</b></span><span>${L()==='nl'?'van':'of'}</span>${chip(q.b)}`;
+const fv=v=>X.q&&X.q.fden?`${v}/${X.q.fden}`:X.q&&X.q.html?sgn(v):fmtV(v,dp());
+const gapH=()=>X.q&&X.q.fden?FGAP(X.q.fden):`<span class="gap">${X.typed||'?'}</span>`;
+function eqQ(show){const q=X.q,ans=show?(q.fden?FR(q.ans,q.fden,'#1fae6b'):chip(fv(q.ans),null,1)):gapH();let h;
+  if(q.html)h=q.html;
+  else if(q.op==='of')h=`<span class="frac"><b>${q.num}</b><b>${q.den}</b></span><span>${L()==='nl'?'van':'of'}</span>${chip(q.b)}`;
   else if(q.op==='²')h=`${chip(q.a)}<sup>2</sup>`;
   else if(q.op==='%')h=`${chip(q.a+'%')}<span>${L()==='nl'?'van':'of'}</span>${chip(q.b)}`;
   else{const g=q.groups,ca=q.op==='+'&&!q.stamp?g[0].items[0].c:null,cb=q.op==='+'&&!q.stamp?g[1].items[0].c:q.op==='×'&&!q.stamp?BEAD[q.b]:null;h=`${chip(fv(q.a),ca)}<span>${OPS[q.op]}</span>${chip(fv(q.b),cb)}`}
   $('mxeq').innerHTML=`${h}<span>=</span>${ans}`}
-function eqSub(ans){$('mxeq').innerHTML=`${chip(fv(X.total))}<span>−</span>${chip(fv(X.knocked),'#ff5a5f',1)}<span>=</span>${ans==null?`<span class="gap">${X.typed||'?'}</span>`:chip(fv(ans),'#1fae6b',1)}`}
+function eqSub(ans){$('mxeq').innerHTML=`${chip(fv(X.total))}<span>−</span>${chip(fv(X.knocked),'#ff5a5f',1)}<span>=</span>${ans==null?gapH():chip(fv(ans),'#1fae6b',1)}`}
 const rounds=()=>X.test?TESTN:5;
 function progress(){$('mxprog').style.width=(X.round/rounds()*100)+'%';$('mxrs').textContent=X.earned}
-const spokenQ=q=>{const s=mt().say[q.op];return q.op==='of'?s(`${q.num} ${L()==='nl'?'van de':'out of'} ${q.den}`,q.b):s(fv(q.a),fv(q.b))};
+const spokenQ=q=>{if(q.speak)return q.speak;const s=mt().say[q.op];return q.op==='of'?s(`${q.num} ${L()==='nl'?'van de':'out of'} ${q.den}`,q.b):s(fv(q.a),fv(q.b))};
 
 function newRound(){
   let q,k=0;do{q=lv().make(X.test);k++}while(q.op+q.a+q.b===X.last&&k<20);X.last=q.op+q.a+q.b;
-  X.q=q;X.knocked=0;X.left=X.total=q.ans;X.typed='';X.phase='add';X.tried=false;X.miss=0;X.clean=true;clearTimeout(X.lockT);countHi=null;closeHelp();
+  X.q=q;X.knocked=0;X.left=X.total=sumV(q.tower);X.typed='';X.phase='add';X.tried=false;X.miss=0;X.clean=true;clearTimeout(X.lockT);countHi=null;closeHelp();
   progress();eqQ(false);answerUI();
-  const tt=mt(),ask=q.op==='÷'?tt.ask['÷'](fv(q.b)):tt.ask[q.op];bub(X.round===0&&X.test?tt.testGo+' '+ask:ask);mood('idle');
+  const tt=mt(),ask=q.ask||(q.op==='÷'?tt.ask['÷'](fv(q.b)):tt.ask[q.op]);bub(X.round===0&&X.test?tt.testGo+' '+ask:ask);mood('idle');
   layout();buildWorld();layPile();
   setTimeout(()=>{if(X.phase==='add')say(spokenQ(q))},350);
 }
@@ -2510,7 +2568,7 @@ function buildTower(){
     const M=Matter;blocks=[];
     tw.forEach(t=>{const s=slot(t);const b=M.Bodies.rectangle(s.x,s.y,bs*.98,bs*.98,{friction:.7,frictionStatic:1,restitution:.05,density:.002,chamfer:{radius:Math.min(6,bs*.12)},label:'block',sleepThreshold:30});
       b.col=t.c;b.lab=t.label;b.val=t.val;M.Sleeping.set(b,true);blocks.push(b)});
-    M.Composite.add(engine.world,blocks);pile=[];X.total=q.ans;
+    M.Composite.add(engine.world,blocks);pile=[];X.total=sumV(tw);
     rees.tx=Math.max(rees.size*.5+4,rest.x-BR*2-rees.size*.5);
     X.phase='aim';bub(cols<=2?mt().aim:mt().aimBig);
   },total*1000);
@@ -2557,12 +2615,12 @@ function answerUI(){
     const st=X.q.op==='×'&&X.phase==='add'?X.q.b:1,o=new Set([a]);
     for(const x of shuffle([a-st,a+st,a-2*st,a+2*st,a+1,a-1].filter(x=>x>=0))){if(o.size>=3)break;o.add(x)}
     html=`<div class="opts">${shuffle([...o]).map(x=>`<button class="opt" data-n="${x}">${x}</button>`).join('')}</div>`;
-  }else{const dot=dp()?`<button data-k=".">${L()==='nl'?',':'.'}</button>`:'';
-    html=`<div class="pad${dp()?' dec':''}" id="mxpad">${[1,2,3,4,5,6,7,8,9].map(x=>`<button data-k="${x}">${x}</button>`).join('')}${dot}<button data-k="0">0</button><button data-k="del" aria-label="${esc(tt.del)}">⌫</button><button data-k="ok" class="go">${esc(tt.enter)}</button></div>`}
+  }else{const neg=lv().neg&&X.phase==='add',dot=dp()?`<button data-k=".">${L()==='nl'?',':'.'}</button>`:neg?'<button data-k="-">−</button>':'';
+    html=`<div class="pad${dp()||neg?' dec':''}" id="mxpad">${[1,2,3,4,5,6,7,8,9].map(x=>`<button data-k="${x}">${x}</button>`).join('')}${dot}<button data-k="0">0</button><button data-k="del" aria-label="${esc(tt.del)}">⌫</button><button data-k="ok" class="go">${esc(tt.enter)}</button></div>`}
   $('mxans').innerHTML=html+`<div class="mhrow"><button class="chip" id="mxcount">${esc(tt.count)}</button>${X.test?'':`<button class="chip hlp" id="mxhelp">${esc(tt.help)}</button>`}</div>`;
   $('mxans').classList.toggle('low',X.phase==='add');
 }
-const typedV=()=>{const s=X.typed.replace(',','.');if(!s||s==='.')return NaN;return Math.round(parseFloat(s)*10**dp())};
+const typedV=()=>{const s=X.typed.replace('−','-').replace(',','.');if(!s||s==='.'||s==='-')return NaN;return Math.round(parseFloat(s)*10**dp())};
 $('mxans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ac();
   if(b.id==='mxcount'){countAlong();return}
   if(b.id==='mxhelp'){openHelp();return}
@@ -2572,6 +2630,7 @@ $('mxans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   const k=b.dataset.k;if(!k)return;
   if(k==='del')X.typed=X.typed.slice(0,-1);
   else if(k==='ok'){if(!X.typed)return;if(typedV()===target()){right();return}X.typed='';const p=$('mxpad');p.classList.remove('wig');void p.offsetWidth;p.classList.add('wig');wrong()}
+  else if(k==='-'){X.typed=X.typed.startsWith('−')?X.typed.slice(1):'−'+X.typed}
   else if(k==='.'){if(!/[.,]/.test(X.typed)&&X.typed.length<6)X.typed+=(X.typed?'':'0')+(L()==='nl'?',':'.')}
   else if(X.typed.replace(/\D/g,'').length<6){X.typed+=k;tone(400+ +k*30,.06,'sine',.06)}
   if(X.phase==='add')eqQ(false);else eqSub();
@@ -2597,7 +2656,7 @@ function right(){
   sfx.ok();X.typed='';closeHelp();clearTimeout(X.lockT);X.locked=false;$('mxans').classList.remove('locked');const tt=mt(),q=X.q;
   if(X.miss>=2)X.clean=false;
   if(X.phase==='add'){
-    eqQ(true);say(q.op==='of'?tt.sayAns.of(`${q.num} ${L()==='nl'?'van de':'out of'} ${q.den}`,q.b,q.ans):tt.sayAns[q.op](fv(q.a),fv(q.b),fv(q.ans)));
+    eqQ(true);say(q.html?`${q.speak}. ${q.fden?W2(`${q.ans} out of ${q.fden}`,`${q.ans} van de ${q.fden}`):sgn(q.ans).replace('−',W2('minus ','min '))}`:q.op==='of'?tt.sayAns.of(`${q.num} ${L()==='nl'?'van de':'out of'} ${q.den}`,q.b,q.ans):tt.sayAns[q.op](fv(q.a),fv(q.b),fv(q.ans)));
     if(X.test){X.phase='done';countHi=null;if(!X.tried)X.first++;bub(rnd(tt.praise),'happy');nextBtn(X.round+1>=rounds()?tt.finish:tt.nextQ);return}
     if(!window.Matter){X.phase='done';P().stars=(+P().stars||0)+1;save();X.earned++;progress();bub(rnd(tt.praise),'happy');nextBtn(X.round+1>=rounds()?tt.finish:tt.nextQ);return}
     setTimeout(buildTower,600);return}
@@ -2647,6 +2706,7 @@ function longDivSteps(N,dv){const nl=L()==='nl',s=String(N),out=[];let r=0,start
     out.push(nl?`${names[pos]}: ${cur} delen door ${dv} is ${q} elk${r?`, ${r} over. Wissel de rest in voor 10 keer zoveel van de volgende plaats.`:'.'}`:`${en[pos]}: share ${cur} into ${dv} parts, that is ${q} each${r?`, with ${r} left over. Exchange the leftover for 10 times as many of the next place.`:'.'}`)});
   return out}
 function solveSteps(q){
+  if(q.steps)return q.steps();
   const nl=L()==='nl',a=q.a,b=q.b,d=q.dp||0,F=v=>fmtV(v,d);
   switch(q.op){
     case '+':
@@ -2674,15 +2734,16 @@ function solveSteps(q){
   }return []}
 // a first step for the child's own problem, without giving the answer away
 function yourTurn(q){const nl=L()==='nl',F=v=>fmtV(v,q.dp||0);
+  if(q.plain){const s=solveSteps(q);return W2(`Your turn: ${q.plain}. `,`Nu jij: ${q.plain}. `)+(s.length>1?s[0]:'')+W2(' Go step by step.',' Doe het stap voor stap.')}
   const s=solveSteps(q);const first=s.length>1?s[0]:'';
   return (nl?`Nu jij: ${q.op==='of'?`${q.num}/${q.den} van ${q.b}`:q.op==='²'?q.a+'²':q.op==='%'?`${q.a}% van ${q.b}`:`${F(q.a)} ${OPS[q.op]} ${F(q.b)}`}. `:`Your turn: ${q.op==='of'?`${q.num}/${q.den} of ${q.b}`:q.op==='²'?q.a+'²':q.op==='%'?`${q.a}% of ${q.b}`:`${F(q.a)} ${OPS[q.op]} ${F(q.b)}`}. `)+first+(nl?' Doe het stap voor stap.':' Go step by step.')}
-function exampleLike(q){let e,k=0;do{e=X.phase==='ask'?subLike():lv().make(q.op==='-')}while((e.op!==q.op||e.a===q.a&&e.b===q.b)&&++k<40);return e.op===q.op?e:null}
+function exampleLike(q){let e,k=0;do{e=X.phase==='ask'?subLike():lv().make(q.op==='-')}while(((e.kind||e.op)!==(q.kind||q.op)||e.a===q.a&&e.b===q.b)&&++k<40);return (e.kind||e.op)===(q.kind||q.op)?e:null}
 function subLike(){const tot=X.total,kn=X.knocked;const t2=Math.max(2,tot+rnd([-3,-2,2,3])*(tot>100?10:1)),k2=Math.max(1,Math.min(t2-1,kn+rnd([-1,1])*(kn>20?5:1)));
   const q=X.q;return q.stamp?sSub(t2,k2,q.places||PL.whole4,q.dp||0):{op:'-',a:t2,b:k2,ans:t2-k2}}
 let HB=null;
 function openHelp(){
   const tt=mt(),q=X.phase==='ask'?{...subLike(),a:X.total,b:X.knocked,ans:X.left,dp:dp(),stamp:X.q.stamp,places:X.q.places}:X.q,ex=X.phase==='ask'?subLike():exampleLike(q);
-  const F=v=>fmtV(v,ex&&ex.dp||0),exq=ex?(ex.op==='of'?`${ex.num}/${ex.den} ${L()==='nl'?'van':'of'} ${ex.b}`:ex.op==='²'?ex.a+'²':ex.op==='%'?`${ex.a}% ${L()==='nl'?'van':'of'} ${ex.b}`:`${F(ex.a)} ${OPS[ex.op]} ${F(ex.b)}`):'';
+  const F=v=>fmtV(v,ex&&ex.dp||0),exq=ex?(ex.plain?ex.plain:ex.op==='of'?`${ex.num}/${ex.den} ${L()==='nl'?'van':'of'} ${ex.b}`:ex.op==='²'?ex.a+'²':ex.op==='%'?`${ex.a}% ${L()==='nl'?'van':'of'} ${ex.b}`:`${F(ex.a)} ${OPS[ex.op]} ${F(ex.b)}`):'';
   const steps=ex?[(L()==='nl'?'Kijk, ik doe er eerst een voor: ':'Watch, I\'ll do one first: ')+exq,...solveSteps(ex),yourTurn(q)]:[yourTurn(q)];
   if(typeof window.reesWalk==='function'){window.reesWalk({title:tt.hb.title,steps:steps.map(t=>({t})),done:tt.hb.go});return}
   HB={steps,i:0};$('mxhelpbox').classList.remove('hide');drawHelp();mood('happy');
