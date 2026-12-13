@@ -79,6 +79,15 @@ h1,h2,h3,.f{font-family:Fredoka,"Trebuchet MS",sans-serif;line-height:1.05;margi
 .pipline svg{width:80px;height:80px;flex:none}
 .pipline .bub{flex:1}
 .askb svg{width:22px!important;height:22px!important}
+.askb.how{margin-left:8px;background:#0b5d66;color:#fff}.pipline{flex-wrap:wrap}
+.walk{position:fixed;inset:0;z-index:60;background:rgba(18,52,58,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.walk .win{background:#fffaf0;border-radius:24px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:18px;box-shadow:0 10px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;gap:12px}
+.walk .wtop{display:flex;align-items:center;gap:12px}.walk .wrees{width:84px;height:84px;flex:none}.walk .wtt{font:700 22px Fredoka,sans-serif;color:var(--deep)}
+.walk .wdots{display:flex;gap:6px;margin-top:6px}.walk .wdots i{width:12px;height:12px;border-radius:50%;background:#e6dcc4}.walk .wdots i.on{background:#ff5a5f}.walk .wdots i.ok{background:#1fae6b}
+.walk .wx{margin-left:auto}.walk .wtext{font-size:clamp(19px,4vw,23px);line-height:1.45;margin:0}
+.walk .wex{background:#fff;border-radius:18px;padding:14px;text-align:center;font-size:20px;line-height:1.5}.walk .wex .em{font-size:64px;line-height:1.1}
+.walk .wex .tile.hi{outline:4px solid #ff5a5f}.walk .wex .ok2{color:#1fae6b;font-weight:700}.walk .wex .no2{color:#b0a89a;text-decoration:line-through}
+.walk .wbtns{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}.walk .wbtns .btn{min-height:52px;font-size:18px}
 .bub{background:var(--panel);border-radius:20px;padding:10px 16px;font:600 20px Fredoka,sans-serif;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .bub:before{content:"";position:absolute;left:-10px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:var(--panel);border-left:0}
 .cheer{animation:hop .5s}
@@ -378,7 +387,7 @@ button.tile.wig{animation:shake .35s}
       <span class="st"><svg width="26" height="26"><use href="#star"/></svg><span id="rs">0</span></span>
     </div>
     <div class="card" id="card"></div>
-    <div class="pipline"><svg id="pipmini" viewBox="0 0 200 200"><use href="#rees"/></svg><div class="bub" id="bub"></div><button class="askb" id="askbtn"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5" fill="currentColor"/><circle cx="6" cy="9" r="2.3" fill="currentColor"/><circle cx="10" cy="5.5" r="2.3" fill="currentColor"/><circle cx="14.5" cy="5.5" r="2.3" fill="currentColor"/><circle cx="18.5" cy="9" r="2.3" fill="currentColor"/></svg><span id="askt">Hint</span></button></div>
+    <div class="pipline"><svg id="pipmini" viewBox="0 0 200 200"><use href="#rees"/></svg><div class="bub" id="bub"></div><button class="askb" id="askbtn"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5" fill="currentColor"/><circle cx="6" cy="9" r="2.3" fill="currentColor"/><circle cx="10" cy="5.5" r="2.3" fill="currentColor"/><circle cx="14.5" cy="5.5" r="2.3" fill="currentColor"/><circle cx="18.5" cy="9" r="2.3" fill="currentColor"/></svg><span id="askt">Hint</span></button><button class="askb how" id="howbtn"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-5a2 2 0 00-2 2v12a2 2 0 012-2h5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Show me how</span></button></div>
   </section>
 
   <section id="end" class="hide">
@@ -562,16 +571,21 @@ const C={en:{
 
 
 /* ---------- reading path: levels up to high school ---------- */
+/* phonogram words (Montessori green series), grade 2 */
+C.en.phono=[['rain','🌧️'],['tree','🌳'],['boat','⛵'],['ship','🚢'],['chick','🐤'],['moon','🌙'],['star','⭐'],['fork','🍴'],['light','💡'],['house','🏠'],['sheep','🐑'],['train','🚂'],['snail','🐌'],['shell','🐚'],['cheese','🧀'],['coat','🧥'],['bee','🐝'],['corn','🌽'],['night','🌃'],['mouth','👄'],['thumb','👍'],['three','3️⃣'],['queen','👸'],['shark','🦈'],['goat','🐐'],['feet','🦶'],['mouse','🐭'],['cloud','☁️'],['whale','🐋'],['crown','👑']];
+/* each level is one school grade and follows the Montessori language sequence:
+   pink series (short-vowel words) > blue series (blends) > green series (phonograms) > reading and word study > grammar and interpretation.
+   Story length and vocabulary follow the Common Core text-complexity bands for each grade. */
 const STAGES=[
- {age:'5–6',en:'First sounds',nl:'Eerste klanken',works:['pic','build','hear','sent']},
- {age:'6–7',en:'Blends and sentences',nl:'Medeklinkers en zinnen',works:['pic','build','hear','sent']},
- {age:'7–8',en:'Early reader',nl:'Beginnende lezer',works:['story','words']},
- {age:'8–9',en:'Growing reader',nl:'Groeiende lezer',works:['story','words']},
- {age:'9–11',en:'Confident reader',nl:'Zelfverzekerde lezer',works:['story','words','skills']},
- {age:'11–12',en:'Middle school 1',nl:'Brugklas 1',works:['story','words','skills']},
- {age:'12–14',en:'Middle school 2',nl:'Brugklas 2',works:['story','words','skills']},
- {age:'14–16',en:'High school 1',nl:'Middelbare school 1',works:['story','words','skills']},
- {age:'16–18',en:'High school 2',nl:'Middelbare school 2',works:['story','words','skills']}
+ {age:'Kindergarten',en:'Pink series: sounds and short words',nl:'Eerste klanken',works:['pic','build','hear','sent']},
+ {age:'Grade 1',en:'Blue series: blends and sentences',nl:'Medeklinkers en zinnen',works:['pic','build','hear','sent']},
+ {age:'Grade 2',en:'Green series: phonograms and first stories',nl:'Beginnende lezer',works:['pic','build','story','words']},
+ {age:'Grade 3',en:'Fluent reading and word study',nl:'Groeiende lezer',works:['story','words']},
+ {age:'Grade 4',en:'Reading to learn',nl:'Zelfverzekerde lezer',works:['story','words','skills']},
+ {age:'Grade 5',en:'Inference and grammar',nl:'Brugklas 1',works:['story','words','skills']},
+ {age:'Grade 6',en:'Middle school reading',nl:'Brugklas 2',works:['story','words','skills']},
+ {age:'Grades 7–8',en:'Analysing texts',nl:'Middelbare school 1',works:['story','words','skills']},
+ {age:'Grades 9–12',en:'High school literature',nl:'Middelbare school 2',works:['story','words','skills']}
 ];
 const PASS=8,TESTN=10;
 (()=>{
@@ -761,6 +775,8 @@ function restore(d){
   if(d.p){for(const m of ['little','big'])if(d.p[m])S.p[m]=Object.assign(fresh(),d.p[m])}
   else if(d.stars){S.p.little.stars=+d.stars.little||0;S.p.big.stars=+d.stars.big||0}
   for(const m of ['little','big']){const p=S.p[m];p.placed=(p.placed||[]).filter(x=>BYID[x.id]);if(!p.owned)p.owned={}}
+  /* one grade ahead: move existing children up to the new starting level once */
+  const D0={little:3,big:7};for(const m of ['little','big']){const p=S.p[m];if(!p.gr){p.gr=1;if((p.stage||0)<D0[m])p.stage=D0[m];if(p.cur&&p.cur<D0[m])p.cur=D0[m]}}
 }
 
 /* ---------- home ---------- */
@@ -789,7 +805,7 @@ $('modes').addEventListener('click',e=>{
 });
 
 /* ---------- levels and adaptive difficulty ---------- */
-const DEF={little:1,big:5};
+const DEF={little:3,big:7};
 const maxStage=()=>Math.min(9,P().stage||DEF[S.mode]);
 const stageOf=()=>Math.min(maxStage(),P().cur||maxStage());
 const sname=s=>STAGES[s-1][L()];
@@ -811,7 +827,7 @@ function adapt(first){
 
 /* ---------- question builders ---------- */
 const nOpt=lv=>lv===1?2:lv===2?3:4;
-function words(s,lv){const c=C[L()];return s===1&&lv<3?c.cvc:s===1?[...c.cvc,...c.cvc2.map(w=>[w[0],w[1],[]])]:c.cvc2.map(w=>[w[0],w[1],[]])}
+function words(s,lv){const c=C[L()];if(s===3)return (c.phono||c.cvc2).map(w=>[w[0],w[1],[]]);return s===1&&lv<3?c.cvc:s===1?[...c.cvc,...c.cvc2.map(w=>[w[0],w[1],[]])]:c.cvc2.map(w=>[w[0],w[1],[]])}
 function picQ(s,lv){
   const list=words(s,lv),w=rnd(list),n=nOpt(lv);
   let d=w[2]&&w[2].length?pick(w[2],n-1):[];
@@ -850,7 +866,7 @@ function worksFor(){
   const s=stageOf(),tt=t(),out=[];
   const tl=w=>w.split('').map(ch=>`<span class="tile ${'aeiou'.includes(ch)?'v':'c'}">${ch}</span>`).join('');
   const book='<svg width="70" height="56" viewBox="0 0 76 34"><rect width="76" height="34" rx="4" fill="#0b5d66"/><path d="M4 4h32v26H4zM40 4h32v26H40z" fill="#fffaf0"/><path d="M9 11h22M9 17h22M9 23h16M45 11h22M45 17h22M45 23h16" stroke="#9bb" stroke-width="2"/></svg>';
-  const c=C[L()],first=s===1?c.cvc[0]:c.cvc2[0];
+  const c=C[L()],first=s===1?c.cvc[0]:s===3&&c.phono?c.phono[0]:c.cvc2[0];
   for(const w of STAGES[s-1].works){
     if(w==='pic')out.push({id:'pic',pv:first[1]});
     else if(w==='build')out.push({id:'build',pv:tl(first[0])});
@@ -907,11 +923,11 @@ function render(){
   else{const long=q.k==='story'||q.k==='vmean'||q.k==='mc';h+=`<div class="opts${long?' long':''}">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`}
   h+=`<div id="hintbox"></div><div id="after"></div>`;
   $('card').innerHTML=h;
-  $('askbtn').classList.toggle('hide',S.test);$('askt').textContent=L()==='nl'?'Tip':'Hint';$('askbtn').classList.remove('pulse');
+  $('askbtn').classList.toggle('hide',S.test);$('howbtn').classList.toggle('hide',S.test);$('howbtn').classList.remove('pulse');$('askt').textContent=L()==='nl'?'Tip':'Hint';$('askbtn').classList.remove('pulse');
   if(q.k==='hear'){$('hearbtn').onclick=()=>say(q.word);setTimeout(()=>say(q.word),250)}
   clearTimeout(idleT);if(!S.test)idleT=setTimeout(()=>{if(!S.done&&S.qs[S.i]===q&&!S.hint)offer()},22000);
 }
-function offer(){bub(t().h.offer,'think');$('askbtn').classList.add('pulse')}
+function offer(){bub(t().h.offer,'think');$('askbtn').classList.add('pulse');$('howbtn').classList.add('pulse')}
 function wrongOne(q){
   const bs=[...document.querySelectorAll('.opt:not(:disabled)')].filter(b=>q.opts[+b.dataset.i]!==q.a);
   if(bs.length>1){const b=rnd(bs);b.classList.add('no');b.disabled=true;return true}return false;
@@ -949,7 +965,7 @@ function finishItem(q,msg){
   if(q.sayAfter)say(q.sayAfter);
   const last=S.i===S.total-1;
   $('after').innerHTML=(q.tip?`<p style="margin:0 0 10px;font-size:18px">${esc(q.tip)}</p>`:'')+`<button class="btn b1 next" id="nextbtn">${esc(last?tt.see:tt.next)}</button>`;
-  $('nextbtn').onclick=next;$('askbtn').classList.add('hide');
+  $('nextbtn').onclick=next;$('askbtn').classList.add('hide');$('howbtn').classList.add('hide');
 }
 function tileTap(btn){
   const q=S.qs[S.i];if(!q||q.k!=='build'||S.done)return;
@@ -987,6 +1003,90 @@ function end(){
 const GIFTS=['babydragon','unicorn','castle','pinklion','wizard','golddragon','wheel','pinkdragon','tower'];
 $('card').addEventListener('click',e=>{const tb=e.target.closest('button.tile');if(tb&&!tb.disabled){tileTap(tb);return}const b=e.target.closest('.opt');if(b&&!b.disabled)answer(b)});
 $('askbtn').onclick=help;
+$('howbtn').onclick=()=>{const q=S.qs[S.i];if(!q||S.done||S.test)return;S.tried=true;$('howbtn').classList.remove('pulse');
+  reesWalk({title:'Let me show you how',steps:walkFor(q),onDone:()=>{bub('Your turn now. Take your time, you can do it!','happy')}})};
+
+/* ---------- Rees walkthrough: step-by-step help with a worked example ----------
+   Shared helper, also used by the math part.
+   reesWalk({title, steps:[{t:'what Rees says', html:'optional example HTML', say:'optional spoken text', on:()=>{}}], done:'last button text', onDone:(finished)=>{}})
+   Each step is shown and spoken by Rees; the child moves with Back / Hear again / Next. */
+function reesWalk(o){
+  let el=$('walk');if(!el){el=document.createElement('div');el.id='walk';el.className='walk hide';document.body.appendChild(el)}
+  let i=0;const n=o.steps.length;
+  const close=fin=>{el.classList.add('hide');el.innerHTML='';try{if(canSpeak)speechSynthesis.cancel()}catch(e){}try{stopClips()}catch(e){}if(o.onDone)o.onDone(!!fin)};
+  const draw=()=>{const st=o.steps[i];
+    el.innerHTML=`<div class="win" role="dialog" aria-modal="true"><div class="wtop"><svg viewBox="0 0 200 200" class="wrees"></svg><div><b class="wtt">${esc(o.title||'Let me show you how')}</b><div class="wdots">${o.steps.map((_,k)=>`<i class="${k===i?'on':k<i?'ok':''}"></i>`).join('')}</div></div><button class="icon wx" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+      <p class="wtext">${esc(st.t)}</p>${st.html?`<div class="wex">${st.html}</div>`:''}
+      <div class="wbtns"><button class="btn b3 wb" ${i?'':'disabled'}>Back</button><button class="btn b2 wh">Hear again</button><button class="btn b1 wn">${esc(i<n-1?'Next':(o.done||'Now you try!'))}</button></div></div>`;
+    reesify(el.querySelector('.wrees'));mood(i===n-1?'happy':'help',2500);say(st.say||st.t);if(st.on)try{st.on()}catch(e){}
+    el.querySelector('.wb').onclick=()=>{if(i){i--;draw()}};el.querySelector('.wh').onclick=()=>say(st.say||st.t);
+    el.querySelector('.wn').onclick=()=>{if(i<n-1){i++;draw()}else close(true)};el.querySelector('.wx').onclick=()=>close(false)};
+  el.classList.remove('hide');draw();
+}
+window.reesWalk=reesWalk;
+const wTiles=(w,hi)=>`<div class="slots" style="justify-content:center">${w.split('').map((ch,k)=>`<span class="tile ${'aeiou'.includes(ch)?'v':'c'}${hi&&hi.includes(k)?' hi':''}">${esc(ch)}</span>`).join('')}</div>`;
+const qWords=['who','what','where','when','why','how','which'];
+/* split a word into its sounds, keeping phonograms (sh, ee, igh...) together */
+const PHG=['igh','tch','sh','ch','th','wh','ck','ng','qu','ee','ea','ai','ay','oa','oo','ou','ow','ar','or','er','ir','ur','aw','ew','oi','oy'];
+function chunks(w){const out=[];let i=0;while(i<w.length){if(i===w.length-1&&w[i]==='e'&&w.length>3&&!'aeiou'.includes(w[i-1])){out.push('(silent e)');break}
+  const g=PHG.find(x=>w.startsWith(x,i));if(g){out.push(g);i+=g.length}else{out.push(w[i]);i++}}return out}
+function storyHL(q){const ss=sentences(q.story.p),aw=(q.a+' '+q.a+' '+q.ask).toLowerCase().match(/[a-z']{4,}/g)||[];
+  let best=0,bi=0;ss.forEach((x,i)=>{const l=x.toLowerCase();const sc=aw.reduce((a,w)=>a+(l.includes(w)?1:0),0);if(sc>best){best=sc;bi=i}});
+  document.querySelectorAll('#story span').forEach(e=>e.classList.remove('hl'));const el=$('ss'+bi);if(el){el.classList.add('hl')}return ss[bi]}
+/* reading walkthroughs: first a worked example with a different item, then the same method on the child's own question */
+function walkFor(q){
+  const s=S.stage,k=q.k,other=(list,f)=>{const l=list.filter(f);return l.length?rnd(l):rnd(list)};
+  if(k==='pic'||k==='build'){
+    const ex=other(words(s,1),w=>w[0]!==(q.a||q.word));const w=ex[0];
+    if(k==='pic')return [
+      {t:`Let me show you with a different picture first. This is a ${w}.`,html:`<div class="em">${ex[1]}</div>`},
+      {t:`I say its name slowly: ${chunks(w).join(', ')}. The first sound is ${chunks(w)[0]}.`,say:`I say its name slowly. ${w}. The first sound is ${chunks(w)[0]}.`,html:`<div class="em">${ex[1]}</div>${wTiles(w,[...Array(chunks(w)[0].length).keys()])}`},
+      {t:`So I look for a word that starts with ${w[0]}. Then I read every letter to check it: ${w}. Yes!`,html:wTiles(w,w.split('').map((_,i)=>i))},
+      {t:'Now your picture. Say its name slowly. Which sound comes first? Find the word that starts with that letter, then read the whole word to check.',html:`<div class="em">${q.pic}</div>`}];
+    return [
+      {t:`Let me build a different word first: ${w}.`,html:`<div class="em">${ex[1]}</div>`},
+      {t:`I stretch the word out slowly and listen to each sound: ${chunks(w).join(' ... ')}.`+(chunks(w).some(c=>c.length>1&&c[0]!=='(')?' Some sounds are made by two or three letters together.':''),say:`I stretch the word out slowly. ${w}.`,html:wTiles(w,[...Array(chunks(w)[0].length).keys()])},
+      {t:`I put down one letter for each sound, from left to right. ${w}! Red letters are consonants, blue letters are vowels, and most words need a vowel.`,html:wTiles(w,w.split('').map((_,i)=>i))},
+      {t:'Your turn. Say your word slowly, listen for the first sound, and put that letter down. Then listen for the next sound.',html:`<div class="em">${q.pic}</div>`}];
+  }
+  if(k==='sent'){
+    const c=C[L()],l=s===1?c.sent:(c.sent2||c.sent),x=other(l,e=>e[1]!==q.a),opts=[x[1],...x[2].slice(0,2)];
+    return [
+      {t:'Let me show you with another sentence. There is a gap where a word is missing.',html:blank(x[0])},
+      {t:'I try each word in the gap and read the sentence out loud.',html:opts.map(o=>`<div class="${o===x[1]?'ok2':'no2'}">${esc(x[0].replace('___',o))}</div>`).join('')},
+      {t:`Only one sounds right and makes sense: ${x[0].replace('___',x[1])}`,html:`<div class="ok2">${esc(x[0].replace('___',x[1]))}</div>`},
+      {t:'Now your sentence. Try each word in the gap, read it out loud, and pick the one that makes sense.',html:blank(q.show)}];
+  }
+  if(k==='hear'){
+    const c=C[L()],all=c.sight2||c.sight,w=other(all,e=>e!==q.a&&e.length>2);
+    return [
+      {t:`Let me show you how I listen. If I hear the word "${w}", I listen for the first sound and the last sound.`,html:wTiles(w,[0,w.length-1])},
+      {t:`"${w}" starts with ${w[0]} and ends with ${w[w.length-1]}. So I look for a word that starts and ends with those letters.`,html:wTiles(w,[0,w.length-1])},
+      {t:'Your turn. Listen to your word. What is the first sound? What is the last sound? Find the word that matches both.',say:'Your turn. Listen. '+q.word+'. What is the first sound? What is the last sound?'}];
+  }
+  if(k==='vmean'||k==='vfill'){
+    const pl=pool('vocab',s,2),ex=other(pl,e=>e[0]!==(q.word||q.a));const sen=ex[2].replace('___',ex[0]);
+    return [
+      {t:`Here is an example word: ${ex[0]}. I read it inside a sentence.`,html:`<b>${esc(sen)}</b>`},
+      {t:'Then I look for clue words around it. They tell me what kind of word it is and what it might mean.',html:esc(ex[2]).replace('___',`<u>${esc(ex[0])}</u>`)},
+      {t:`The clues tell me that ${ex[0]} means ${ex[1]}. I check by putting the meaning in its place: ${ex[2].replace('___',ex[1])}. That still makes sense!`,html:`<span class="ok2">${esc(ex[0])}</span> = ${esc(ex[1])}`},
+      k==='vmean'?{t:'Your turn. Think of your word in a sentence, look for clues, then try each meaning in place of the word. Pick the one that still makes sense.',html:`<b>${esc(q.word)}</b>`}
+                 :{t:'Your turn. Read your sentence, look for clue words around the gap, then try each word in the gap. Pick the one that makes sense.',html:blank(q.show)}];
+  }
+  if(k==='story'){
+    const qw=qWords.find(w=>q.ask.toLowerCase().startsWith(w));
+    return [
+      {t:'First I read the question slowly'+(qw?`. It starts with "${qw}", so I know what kind of answer to look for.`:', and I think about what it is asking.'),html:esc(q.ask)},
+      {t:'Next I pick the key words in the question and find them in the story. I lit up the part of the story that helps.',on:()=>storyHL(q)},
+      {t:'I read that part again slowly. The answer is usually right there, or I can work it out from it.',html:`<i>${esc(storyHL(q))}</i>`},
+      {t:"Then I read every answer. I cross out the ones the story doesn't say. The one that is left is the answer. Now you try!"}];
+  }
+  return [
+    {t:'First I read the question slowly, every word.',html:esc(q.ask||'')},
+    {t:'Here is the rule that helps with this question.',html:esc(q.hint||'')},
+    {t:'I try each answer with the rule and cross out the ones that break it.'},
+    {t:'Now you try. Use the rule, cross out the wrong answers, and pick the one left.'}];
+}
 $('quit').onclick=shelf;$('home2').onclick=shelf;$('again').onclick=start;$('toworld').onclick=world;
 
 /* ---------- Rees Poof: animated, tappable ---------- */
