@@ -448,6 +448,7 @@ button.tile.wig{animation:shake .35s}
     </div>
     <div class="wtools hide" id="wtools">
       <div class="seg"><button id="m-ex" aria-pressed="true"></button><button id="m-bu" aria-pressed="false"></button></div>
+      <button class="btn b1" id="flyb" aria-pressed="false" style="min-height:44px;padding:6px 16px"></button>
       <span style="flex:1"></span>
       <button class="icon" id="rotl" aria-label="Turn left"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="icon" id="rotr" aria-label="Turn right"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -482,7 +483,7 @@ const T={
   ask:{build:'Build the word for the picture.',pic:'Which word goes with the picture?',miss:'Which letter is missing?',sent:'Which word fits?',hear:'Listen, then tap the word you hear.',vfill:'Which word fits best?',vmean:'What does this word mean?'},
   wtitle:{little:"Little reader's world",big:"Big reader's world"},shop:'Shop',done:'Done',things:'My things',none:'Buy things in the shop, then tap them here to put them back.',
   tip:'Drag things around. Tap one to hear its name.',bin:'Put away',need:n=>`${n} more stars`,got:n=>`You got: ${n}!`,
-  cats:{animals:'Animals',people:'Characters',dragons:'Dragons',build:'Buildings',deco:'Decorations'},
+  cats:{city:'City',animals:'Animals',people:'Characters',dragons:'Dragons',build:'Buildings',deco:'Decorations'},
   explore:'Explore',buildm:'Build',tipE:'Tap the ground to walk your hero. Rees Poof follows you. Tap animals and signs to hear their names. Find the treasure chests!',tipB:'Pick a thing below, then tap the ground to put it there. Tap a thing in your world to move it.',
   placeHint:'Now tap the ground to put it there.',moveHint:'Tap the ground where it should go.',move:'Move',cancel:'Cancel',chest:'You found a treasure chest!',
   places:{forest:'forest',lake:'lake',hill:'mountain',village:'village',farm:'farm',beach:'beach',meadow:'meadow',playground:'playground'}},
@@ -494,7 +495,7 @@ const T={
   ask:{build:'Leg het woord bij het plaatje.',pic:'Welk woord hoort bij het plaatje?',miss:'Welke letter mist er?',sent:'Welk woord past?',hear:'Luister, en tik dan op het woord dat je hoort.',vfill:'Welk woord past het best?',vmean:'Wat betekent dit woord?'},
   wtitle:{little:'Wereld van de kleine lezer',big:'Wereld van de grote lezer'},shop:'Winkel',done:'Klaar',things:'Mijn spullen',none:'Koop spullen in de winkel. Opgeruimde spullen staan hier.',
   tip:'Sleep dingen rond. Tik erop om de naam te horen.',bin:'Opruimen',need:n=>`nog ${n} sterren`,got:n=>`Je hebt nu: ${n}!`,
-  cats:{animals:'Dieren',people:'Figuren',dragons:'Draken',build:'Gebouwen',deco:'Versiering'},
+  cats:{city:'Stad',animals:'Dieren',people:'Figuren',dragons:'Draken',build:'Gebouwen',deco:'Versiering'},
   explore:'Ontdekken',buildm:'Bouwen',tipE:'Tik op de grond om je held te laten lopen. Rees Poof loopt mee. Tik op dieren en bordjes om de naam te horen. Zoek de schatkisten!',tipB:'Kies iets hieronder en tik dan op de grond om het neer te zetten. Tik op iets in je wereld om het te verplaatsen.',
   placeHint:'Tik nu op de grond om het neer te zetten.',moveHint:'Tik op de grond waar het heen moet.',move:'Verplaatsen',cancel:'Annuleren',chest:'Je hebt een schatkist gevonden!',
   places:{forest:'bos',lake:'meer',hill:'berg',village:'dorp',farm:'boerderij',beach:'strand',meadow:'weide',playground:'speeltuin'}}
@@ -519,10 +520,12 @@ const ITEMS=[
  ['tulip','🌷','tulip','tulp',1,'deco',.7],['stone','🪨','rock','steen',1,'deco',.8],['tree','🌳','tree','boom',2,'deco',1.8],['pine','🌲','pine tree','dennenboom',2,'deco',1.8],
  ['sunflower','🌻','sunflower','zonnebloem',2,'deco',.9],['blossom','🌸','blossom','bloesem',2,'deco',.7],['mushroom','🍄','mushroom','paddenstoel',2,'deco',.8],['balloon','🎈','balloon','ballon',2,'deco',1],
  ['kite','🪁','kite','vlieger',3,'deco',1],['star','⭐','star','ster',3,'deco',.9],['xmas','🎄','Christmas tree','kerstboom',4,'deco',1.6],['snowman','☃️','snowman','sneeuwpop',4,'deco',1.3],
- ['car','🚗','car','auto',5,'deco',1.1],['boat','⛵','boat','boot',5,'deco',1.2],['rainbow','🌈','rainbow','regenboog',6,'deco',2],['train','🚂','train','trein',8,'deco',1.4],['fountain','⛲','fountain','fontein',8,'deco',1.6]
-].map(([id,e,en,nl,cost,cat,sz,f])=>({id,e,en,nl,cost,cat,sz,f:f||''}));
+ ['car','🚗','car','auto',5,'deco',1.1],['boat','⛵','boat','boot',5,'deco',1.2],['rainbow','🌈','rainbow','regenboog',6,'deco',2],['train','🚂','train','trein',8,'deco',1.4],['fountain','⛲','fountain','fontein',8,'deco',1.6],
+ ['road','🛣️','road','weg',1,'city',1],['streetlamp','🏮','street lamp','lantaarnpaal',1,'city',1.2],['bench','🪑','bench','bankje',1,'city',.8],['bakery','🥐','bakery','bakkerij',8,'city',2],
+ ['library','📚','library','bibliotheek',10,'city',2.2],['firestation','🚒','fire station','brandweer',12,'city',2.2],['flats','🏢','flats','flat',12,'city',2.6],['museum','🏛️','museum','museum',14,'city',2.3],['skyscraper','🏙️','skyscraper','wolkenkrabber',18,'city',3]
+].map(([id,e,en,nl,cost,cat,sz,f])=>({id,e,en,nl,cost,cat,sz,f:f||'',qty:id==='road'?4:1}));
 const BYID=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
-const CATS=['animals','dragons','people','build','deco'];
+const CATS=['city','build','animals','dragons','people','deco'];
 
 /* ---------- reading content ---------- */
 const C={en:{
@@ -1010,13 +1013,14 @@ const scene=$('scene');
 function world(){
   const p=P(),tt=t();
   if(!p.init){p.init=true;for(const [id,x,y] of [['tree',.18,.62],['tulip',.32,.8],['tulip',.72,.86]]){p.owned[id]=(p.owned[id]||0)+1;p.placed.push({id,x,y})}save()}
-  $('wtitle').textContent=tt.wtitle[S.mode];$('openshop').textContent=tt.shop;$('wtip').textContent=tt.tip;$('bint').textContent=tt.bin;$('thingst').textContent=tt.things;
+  $('wtitle').textContent=CT().title(P().avatar&&P().avatar.made?P().avatar.name:'');$('flyb').textContent=CT().fly;$('flyb').setAttribute('aria-pressed','false');$('openshop').textContent=tt.shop;$('wtip').textContent=tt.tip;$('bint').textContent=tt.bin;$('thingst').textContent=tt.things;
   show('world');drawWorld();
   const three=W3.open();
   $('w3').classList.toggle('hide',!three);$('scene').classList.toggle('hide',three);$('wtools').classList.toggle('hide',!three);$('w3tip').classList.toggle('hide',!three);
   $('m-ex').textContent=tt.explore;$('m-bu').textContent=tt.buildm;
   if(!three)$('wdrawer').classList.remove('hide');
 }
+$('flyb').onclick=()=>{const f=W3.fly();$('flyb').textContent=f?CT().land:CT().fly;$('flyb').setAttribute('aria-pressed',f);say(f?CT().up:CT().down)};
 $('m-ex').onclick=()=>W3.setMode('explore');$('m-bu').onclick=()=>W3.setMode('build');
 $('rotl').onclick=()=>W3.rot(-1);$('rotr').onclick=()=>W3.rot(1);$('zin').onclick=()=>W3.zoom(1.25);$('zout').onclick=()=>W3.zoom(.8);
 function itemHTML(x,i){
@@ -1076,6 +1080,17 @@ function tapItem(el,x){
 }
 $('wquit').onclick=()=>{W3.close();home()};
 
+/* ---------- city strings ---------- */
+const CTS={en:{fly:'Fly',land:'Land',title:n=>n?`Hero ${n}'s city`:'My city',myHouse:n=>n?`${n}'s house`:'my house',
+  tipE:'Tap the ground to walk. Tap Fly to fly over your city. Walk past buildings to read their names. Find the treasure chests!',
+  tipB:'Pick a thing below, then tap the ground to put it there. Roads stay selected, so you can lay a whole street.',roads:'You got 4 road pieces! Tap Build to lay them.',
+  up:'Up we go!',down:'Back on the ground.'},
+ nl:{fly:'Vliegen',land:'Landen',title:n=>n?`Stad van held ${n}`:'Mijn stad',myHouse:n=>n?`huis van ${n}`:'mijn huis',
+  tipE:'Tik op de grond om te lopen. Tik op Vliegen om over je stad te vliegen. Loop langs gebouwen en lees hun naam. Zoek de schatkisten!',
+  tipB:'Kies iets hieronder en tik op de grond om het neer te zetten. Wegen blijven gekozen, zo leg je een hele straat.',roads:'Je kreeg 4 stukken weg! Tik op Bouwen om ze te leggen.',
+  up:'Daar gaan we!',down:'Weer op de grond.'}};
+const CT=()=>CTS[L()];
+
 /* ---------- shop ---------- */
 function openShop(){$('shop').classList.remove('hide');drawShop()}
 function drawShop(){
@@ -1084,7 +1099,7 @@ function drawShop(){
   $('tabs').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===S.shopCat}">${esc(tt.cats[c])}</button>`).join('');
   $('grid').innerHTML=ITEMS.filter(i=>i.cat===S.shopCat).map(i=>{
     const own=p.owned[i.id]||0,ok=b>=i.cost;
-    return `<div class="ware">${own?`<span class="own">${own}</span>`:''}<button class="say" data-say="${i.id}" aria-label="${esc(name(i))}"><span style="display:inline-block;${i.f?'filter:'+i.f:''}">${i.e}</span></button><span class="nm">${esc(name(i))}</span>
+    return `<div class="ware">${own?`<span class="own">${own}</span>`:''}<button class="say" data-say="${i.id}" aria-label="${esc(name(i))}"><span style="display:inline-block;${i.f?'filter:'+i.f:''}">${i.e}</span></button><span class="nm">${esc(name(i))}${i.qty>1?' ×'+i.qty:''}</span>
     <button class="buy" data-buy="${i.id}" ${ok?'':'disabled'}>${ok?`<svg width="20" height="20"><use href="#star"/></svg>${i.cost}`:esc(tt.need(i.cost-b))}</button></div>`;
   }).join('');
 }
@@ -1093,8 +1108,8 @@ $('grid').addEventListener('click',e=>{
   const s=e.target.closest('[data-say]');if(s){say(name(BYID[s.dataset.say]));return}
   const b=e.target.closest('[data-buy]');if(!b||b.disabled)return;
   const it=BYID[b.dataset.buy],p=P();if(bal()<it.cost)return;
-  p.spent+=it.cost;p.owned[it.id]=(p.owned[it.id]||0)+1;place(it.id);
-  toast(t().got(name(it)));say(name(it));drawShop();
+  p.spent+=it.cost;p.owned[it.id]=(p.owned[it.id]||0)+(it.qty||1);if(it.id!=='road')place(it.id);
+  toast(it.id==='road'?CT().roads:t().got(name(it)));say(name(it));drawShop();
 });
 $('openshop').onclick=openShop;
 $('closeshop').onclick=()=>{$('shop').classList.add('hide');drawWorld();W3.refresh()};
@@ -1146,7 +1161,7 @@ const W3=(()=>{
     const c=document.createElement('canvas');c.width=256;c.height=96;const x=c.getContext('2d');
     x.fillStyle='#fff8e1';x.strokeStyle='#7a4a2b';x.lineWidth=10;
     x.beginPath();x.rect(6,6,244,84);x.fill();x.stroke();
-    x.fillStyle='#12343a';x.font='700 58px Andika, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s,128,52);
+    x.fillStyle='#12343a';let fs=58;x.font=`700 ${fs}px Andika, sans-serif`;while(fs>22&&x.measureText(s).width>232){fs-=2;x.font=`700 ${fs}px Andika, sans-serif`}x.textAlign='center';x.textBaseline='middle';x.fillText(s,128,52);
     return new THREE.CanvasTexture(c);
   }
   function sprite(tex,size){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.1}));s.center.set(.5,0);s.scale.set(size,size,1);return s}
@@ -1189,6 +1204,25 @@ const W3=(()=>{
         spin.push({o:w,k:'wheel'});r=1;break}
       case 'castle':box(2,1,2,0xb0b7bf,0,.5,0,g);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([x,z],i)=>{cyl(.36,.4,1.7,8,0xc3c9cf,x,.85,z,g);cone(.45,.7,8,i%2?0x3b7dd8:0xd9483b,x,2.05,z,g)});
         box(.5,.65,.05,0x5a3416,0,.33,1.01,g);for(let i=-3;i<=3;i++)box(.18,.18,.18,0xb0b7bf,i*.28,1.09,1,g);box(.9,1.2,.9,0xc3c9cf,0,1.4,0,g);cone(.7,.8,4,0x8e5cff,0,2.4,0,g).rotation.y=Math.PI/4;cyl(.02,.02,.5,4,0x555555,0,3,0,g);box(.3,.18,.02,0xff4f7b,.15,3.15,0,g);r=1.4;break;
+      case 'road':{const m=box(1.02,.04,1.02,0x4a4f57,0,.02,0,g);m.castShadow=false;const d=box(.08,.005,.3,0xffffff,0,.045,0,g);d.castShadow=false;r=0;break}
+      case 'streetlamp':cyl(.04,.05,1.4,6,0x37474f,0,.7,0,g);box(.3,.05,.05,0x37474f,.12,1.4,0,g);mesh(new THREE.SphereGeometry(.1,8,6),new THREE.MeshBasicMaterial({color:0xfff3a0}),.25,1.33,0,g);r=.15;break;
+      case 'bench':box(.9,.06,.3,0xa0703c,0,.32,0,g);box(.9,.25,.05,0xa0703c,0,.5,-.14,g);[-.38,.38].forEach(x=>box(.06,.32,.28,0x37474f,x,.16,0,g));r=.45;break;
+      case 'bakery':box(1.3,1,1.1,0xffe0b2,0,.5,0,g);{const rf=cone(1,.6,4,0x8d6e63,0,1.3,0,g);rf.rotation.y=Math.PI/4;rf.scale.set(1,1,.85)}for(let i=0;i<5;i++)box(.27,.08,.4,i%2?0xffffff:0xff8a3d,-.54+i*.27,.85,.68,g).rotation.x=.35;box(.8,.4,.04,0x8fd3ff,0,.42,.56,g);r=.85;break;
+      case 'library':box(1.8,1.1,1.2,0xd7ccc8,0,.55,0,g);box(2,.15,1.35,0x8d6e63,0,1.17,0,g);for(let i=-3;i<=3;i+=2)cyl(.08,.08,1,8,0xffffff,i*.25,.5,.68,g);box(.35,.55,.04,0x5a3416,0,.28,.61,g);box(.5,.35,.3,0x3b8bff,0,1.4,0,g);r=1.1;break;
+      case 'firestation':box(1.8,1.2,1.3,0xe53935,0,.6,0,g);box(1.9,.12,1.4,0x8d1c1c,0,1.26,0,g);[-.45,.45].forEach(x=>box(.7,.75,.04,0xeceff1,x,.38,.66,g));box(.3,1.6,.3,0xe53935,.9,.8,-.5,g);r=1.15;break;
+      case 'flats':box(1.3,2.6,1.1,0xffcc80,0,1.3,0,g);for(let y=0;y<5;y++)for(let x=-1;x<=1;x++)box(.22,.22,.04,0x8fd3ff,x*.38,.45+y*.45,.56,g);box(1.4,.1,1.2,0x8d6e63,0,2.65,0,g);r=.9;break;
+      case 'museum':box(2,.25,1.4,0xeeeeee,0,.12,0,g);box(1.8,1,1.2,0xf5f5f5,0,.75,0,g);for(let i=-3;i<=3;i++)cyl(.07,.07,.9,8,0xffffff,i*.27,.7,.68,g);{const pd=cone(1.25,.5,3,0xe0e0e0,0,1.5,.1,g);pd.rotation.z=0;pd.scale.set(1,1,.6)}r=1.2;break;
+      case 'skyscraper':box(1.2,3.8,1.2,0x5c9ded,0,1.9,0,g);for(let y=0;y<9;y++)box(1.22,.04,1.22,0xd6ecff,0,.3+y*.4,0,g);box(.6,.5,.6,0x90a4ae,0,4.05,0,g);cyl(.02,.02,.6,4,0x555555,0,4.6,0,g);r=.9;break;
+      case 'myhouse':{const lv=Math.max(1,maxStage()),a=Object.assign(avDef(),P().avatar||{}),hx=c=>parseInt(c.slice(1),16);
+        const w=lv>=3?1.9:1.4;box(w,1,1.3,0xfff1d6,0,.5,0,g);const rc=hx(a.cape)===0xffffff?0xd9483b:hx(a.cape);
+        if(lv>=5){box(w-.3,.8,1.1,0xffe2b8,0,1.4,0,g);const rf=cone(w*.72,.7,4,rc,0,2.15,0,g);rf.rotation.y=Math.PI/4;rf.scale.set(1,1,.75)}
+        else{const rf=cone(w*.75,.7,4,rc,0,1.35,0,g);rf.rotation.y=Math.PI/4;rf.scale.set(1,1,.8)}
+        box(.3,.5,.04,hx(a.suit),0,.25,.66,g);box(.28,.26,.04,0x8fd3ff,-w/2+.3,.6,.66,g);if(lv>=3)box(.28,.26,.04,0x8fd3ff,w/2-.3,.6,.66,g);
+        if(lv>=2)box(.5,.1,.12,0xff4f7b,-w/2+.3,.42,.72,g);if(lv>=4)box(.2,.5,.2,0x8a5a32,w/2-.35,lv>=5?2.2:1.5,-.2,g);
+        if(lv>=7)[-1.2,-.6,.6,1.2].forEach(x=>box(.06,.3,.06,0xffffff,x*w/1.6,.15,1,g));
+        if(lv>=8){box(.6,2.2,.6,0xffe2b8,w/2+.35,1.1,-.2,g);cone(.5,.6,4,0x8e5cff,w/2+.35,2.5,-.2,g).rotation.y=Math.PI/4}
+        if(lv>=9){cyl(.02,.02,.5,4,0x555555,w/2+.35,3,-.2,g);box(.3,.16,.02,0xffd23f,w/2+.5,3.15,-.2,g)}
+        r=w*.6;break}
       case 'chest':box(.6,.35,.4,0x8d5524,0,.18,0,g);{const l=box(.62,.15,.42,0xa0652d,0,.42,0,g)}box(.64,.06,.08,0xffc81e,0,.3,0,g);box(.1,.14,.03,0xffc81e,0,.3,.22,g);r=.4;break;
       default:return null;
     }
@@ -1429,7 +1463,9 @@ const W3=(()=>{
       let x=(pl.x-.5)*N,z=(pl.y-.5)*N;
       const g=new THREE.Group();const m=model(it.id);
       const moves=MOVE.has(it.cat)||MOVEDECO.has(it.id);
-      if(m&&!moves){const r=m.userData.r;[x,z]=freeSpot(x,z,r);m.position.set(0,0,0);g.add(m);g.userData.r=r;obst.push({x,z,r,pl})}
+      if(m&&it.id==='road'){x=Math.round(x);z=Math.round(z);g.add(m);g.userData.road=1}
+      else if(m&&!moves){const r=m.userData.r;[x,z]=freeSpot(x,z,r);m.position.set(0,0,0);g.add(m);g.userData.r=r;if(r>.2)obst.push({x,z,r,pl});
+        if(it.cat==='build'||(it.cat==='city'&&it.sz>=2)){const hb=new THREE.Box3().setFromObject(m);const sg=sprite(textTex(name(it)),1);sg.scale.set(1.7,.64,1);sg.position.y=hb.max.y+.15;g.add(sg);g.userData.word=1}}
       else{
         if(it.id==='boat'){const a=Math.random()*6.28;x=LAKE.x+Math.cos(a)*1.5;z=LAKE.z+Math.sin(a)*1.5}
         else if(blocked(x,z))[x,z]=freeSpot(x,z,0);
@@ -1442,6 +1478,16 @@ const W3=(()=>{
       }
       g.position.set(x,0,z);g.userData.pl=pl;g.userData.it=it;user.add(g);picks.push(g);
     });
+    /* the hero's own house grows with every level passed */
+    {const hm=model('myhouse'),hg=new THREE.Group();const [hx,hz]=freeSpot(-3.4,-2.2,hm.userData.r);hg.position.set(hx,0,hz);hg.add(hm);
+     const nm=CT().myHouse(P().avatar&&P().avatar.made?P().avatar.name:'');const hb=new THREE.Box3().setFromObject(hm);const sg=sprite(textTex(nm),1);sg.scale.set(1.9,.7,1);sg.position.y=hb.max.y+.2;hg.add(sg);
+     hg.userData.pl={};hg.userData.it={id:'myhouse',en:nm,nl:nm,cat:'build'};hg.userData.myhouse=1;user.add(hg);picks.push(hg);obst.push({x:hx,z:hz,r:hm.userData.r})}
+    /* the pet follows the hero */
+    if(pet){sc.remove(pet.g);pet=null}
+    if(p.pet){const kind={puppy:'dog',bunny:'rabbit',kitten:'cat',hamster:'rabbit',dragon:'babydragon'}[p.pet.kind]||'dog';const cr=creature(kind);
+      if(cr){const g=new THREE.Group();cr.g.scale.setScalar(kind==='babydragon'?.8:.7);g.add(cr.g);g.position.set(rees.x+.8,0,rees.z+.6);sc.add(g);g.userData.pl={};
+        const pn=p.pet.name||(PETS.find(x=>x[0]===p.pet.kind)||[0,0,'pet','huisdier'])[L()==='nl'?3:2];g.userData.it={id:'pet',en:pn,nl:pn,cat:'animals'};g.userData.h=cr.h*.7+.2;picks.push(g);
+        pet={g,cr,x:rees.x+.8,z:rees.z+.6,yaw:0,ph:1}}}
     chests.forEach(c=>sc.remove(c));chests=[];
     for(let i=0;i<(p.chests==null?2:p.chests);i++){const c=model('chest');const [x,z]=freeSpot((Math.random()-.5)*(N-4),(Math.random()-.5)*(N-4),.6);c.position.set(x,0,z);c.userData.chest=1;sc.add(c);chests.push(c);picks.push(c)}
   }
@@ -1456,11 +1502,11 @@ const W3=(()=>{
     const hg=new THREE.Group();hg.position.set(-1.6,0,3);sc.add(hg);hg.userData.me=1;picks.push(hg);
     rees={g:hg,cr:null,x:-1.6,z:3,tx:-1.6,tz:3,rees:true,base:1,ph:0,yaw:0};
   }
-  let mentor=null;
+  let mentor=null,pet=null,flying=false,near=null;
   function refreshHero(){if(rees.cr)rees.g.remove(rees.cr.g);rees.cr=creature('me');rees.cr.g.scale.setScalar(1.25);rees.g.add(rees.cr.g);rees.g.userData.h=rees.cr.h*1.25+.2}
   function stepMentor(dt,t){const ox=rees.x-1.1,oz=rees.z+.6,dx=ox-mentor.x,dz=oz-mentor.z,d=Math.hypot(dx,dz);let mv=false;
     if(d>.3){const sp=Math.min(d,(d>2?3.4:2.4)*dt);mentor.x+=dx/d*sp;mentor.z+=dz/d*sp;mv=true}
-    mentor.g.position.set(mentor.x,0,mentor.z);const hopT=mentor.g.userData.hop?(performance.now()-mentor.g.userData.hop)/500:9;
+    mentor.g.position.set(mentor.x,(rees.alt||0)*.85,mentor.z);const hopT=mentor.g.userData.hop?(performance.now()-mentor.g.userData.hop)/500:9;
     mentor.s.position.y=(mv?Math.abs(Math.sin(t*8))*.15:0)+(hopT<1?Math.sin(hopT*Math.PI)*.6:0)}
 
   function init(){
@@ -1533,9 +1579,11 @@ const W3=(()=>{
     const {obj,pt}=hitAt(e);
     if(mode==='build'){
       if(sel&&pt){const p=P();const free=Object.entries(p.owned).some(([id,n])=>id===sel&&n>p.placed.filter(x=>x.id===sel).length);
-        if(free){p.placed.push({id:sel,x:pt.x/N+.5,y:pt.z/N+.5});save();say(name(BYID[sel]));}
-        sel=null;rebuild();drawWorld();selbar();return}
+        const rx=sel==='road'?Math.round(pt.x):pt.x,rz=sel==='road'?Math.round(pt.z):pt.z;
+        if(free&&!(sel==='road'&&p.placed.some(q=>q.id==='road'&&Math.round((q.x-.5)*N)===rx&&Math.round((q.y-.5)*N)===rz))){p.placed.push({id:sel,x:rx/N+.5,y:rz/N+.5});save();say(name(BYID[sel]));}
+        const more=sel==='road'&&(p.owned.road||0)>p.placed.filter(x=>x.id==='road').length;if(!more)sel=null;rebuild();drawWorld();selbar();if(more)$('w3tip').textContent=t().placeHint;return}
       if(moving&&pt){moving.x=pt.x/N+.5;moving.y=pt.z/N+.5;moving=null;save();rebuild();selbar();return}
+      if(obj&&obj.userData.pl&&(obj.userData.myhouse||obj.userData.it.id==='pet')){hop(obj);say(name(obj.userData.it));return}
       if(obj&&obj.userData.pl){moving=null;picked=obj.userData.pl;selbar(obj.userData.it);hop(obj);return}
       picked=null;selbar();return;
     }
@@ -1565,7 +1613,7 @@ const W3=(()=>{
       $('sb-move').onclick=()=>{moving=picked;$('w3tip').textContent=tt.moveHint};
       $('sb-away').onclick=()=>{const p=P();p.placed.splice(p.placed.indexOf(picked),1);picked=null;save();rebuild();drawWorld();selbar()};
       $('sb-x').onclick=()=>{picked=null;moving=null;selbar()};
-    }else{b.classList.add('hide');b.innerHTML='';$('w3tip').textContent=mode==='build'?(sel?tt.placeHint:tt.tipB):tt.tipE}
+    }else{b.classList.add('hide');b.innerHTML='';$('w3tip').textContent=mode==='build'?(sel?tt.placeHint:CT().tipB):CT().tipE}
   }
   function openChest(c){
     sc.remove(c);chests=chests.filter(x=>x!==c);picks=picks.filter(x=>x!==c);
@@ -1583,7 +1631,8 @@ const W3=(()=>{
     const dx=m.tx-m.x,dz=m.tz-m.z,d=Math.hypot(dx,dz);
     let walking=false;
     if(m.rees){
-      if(d>.08){const sp=Math.min(d,2.4*dt),nx=m.x+dx/d*sp,nz=m.z+dz/d*sp;if(!blocked(nx,nz)){m.x=nx;m.z=nz;walking=true}else{m.tx=m.x;m.tz=m.z}}
+      m.alt=(m.alt||0)+((flying?2.6:0)-(m.alt||0))*Math.min(1,dt*2.5);
+      if(d>.08){const sp=Math.min(d,(flying?4.5:2.4)*dt),nx=m.x+dx/d*sp,nz=m.z+dz/d*sp;if(flying?(Math.abs(nx)<H-.4&&Math.abs(nz)<H-.4):!blocked(nx,nz)){m.x=nx;m.z=nz;walking=true}else{m.tx=m.x;m.tz=m.z}}
     }else if(m.wait>0){m.wait-=dt}
     else if(d<.1){m.wait=1+Math.random()*3;
       for(let k=0;k<12;k++){let a=Math.random()*6.28,r=1+Math.random()*3,X=m.x+Math.cos(a)*r,Z=m.z+Math.sin(a)*r;
@@ -1596,9 +1645,10 @@ const W3=(()=>{
     const extra=hopT<1?Math.sin(hopT*Math.PI)*.6:0;
     if(m.cr){
       if(walking&&d>.01){const ty=Math.atan2(dx,dz);let df=ty-m.yaw;df=Math.atan2(Math.sin(df),Math.cos(df));m.yaw+=df*Math.min(1,dt*8)}
-      m.cr.g.rotation.y=m.yaw;
-      m.cr.g.position.y=(m.fly?1.3+Math.sin(t*2+m.ph)*.25:0)+(m.float?Math.sin(t*1.5+m.ph)*.15:0)+(m.boat?Math.sin(t*2+m.ph)*.04:0)+extra;
-      animate(m.cr,t,walking,m.ph);
+      m.cr.g.rotation.order='YXZ';m.cr.g.rotation.y=m.yaw;
+      const air=m.rees&&m.alt>.3;m.cr.g.rotation.x+=((air&&walking?.9:air?.25:0)-m.cr.g.rotation.x)*Math.min(1,dt*5);
+      m.cr.g.position.y=(m.fly?1.3+Math.sin(t*2+m.ph)*.25:0)+(m.float?Math.sin(t*1.5+m.ph)*.15:0)+(m.boat?Math.sin(t*2+m.ph)*.04:0)+(m.rees?(m.alt||0)+(air?Math.sin(t*2.5)*.12:0):0)+extra;
+      animate(m.cr,t,walking&&!air,m.ph);if(air&&m.cr.cape)m.cr.cape.rotation.x=.9+Math.sin(t*12)*.15;if(air)m.cr.arms.forEach(a=>a.rotation.x=walking?-2.6:-.3);
       if(m.cr.wheels)m.cr.wheels.forEach(w=>{if(walking)w.rotation.x+=dt*8});
       if(m.cr.spin)m.cr.spin.rotation.y+=dt*2;
       return;
@@ -1614,7 +1664,11 @@ const W3=(()=>{
   function frame(){
     raf=requestAnimationFrame(frame);
     const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
-    movers.forEach(m=>step(m,dt,t));step(rees,dt,t);stepMentor(dt,t);ambient(t,dt);if((++dcount)%20===0)discover();
+    movers.forEach(m=>step(m,dt,t));step(rees,dt,t);stepMentor(dt,t);
+    if(pet){const ox=rees.x+.9,oz=rees.z+.7,dx=ox-pet.x,dz=oz-pet.z,d=Math.hypot(dx,dz),mv=d>.35;if(mv){const sp=Math.min(d,(d>2?4.5:2.6)*dt);pet.x+=dx/d*sp;pet.z+=dz/d*sp;let df=Math.atan2(dx,dz)-pet.yaw;df=Math.atan2(Math.sin(df),Math.cos(df));pet.yaw+=df*Math.min(1,dt*8)}
+      pet.g.position.set(pet.x,(rees.alt||0)*.7,pet.z);pet.cr.g.rotation.y=pet.yaw;animate(pet.cr,t,mv,pet.ph)}
+    if(dcount%15===0&&mode==='explore'){let best=null,bd=2.3;user.children.forEach(o=>{if(!o.userData.word&&!o.userData.myhouse)return;const dd=Math.hypot(o.position.x-rees.x,o.position.z-rees.z);if(dd<bd){bd=dd;best=o}});
+      if(best&&best!==near){const w=name(best.userData.it);label(best,w,2.2);say(w)}near=best}ambient(t,dt);if((++dcount)%20===0)discover();
     if(follow&&mode==='explore'){tgt.x+=(rees.x-tgt.x)*.05;tgt.z+=(rees.z-tgt.z)*.05;place3()}
     for(const c of chests){c.rotation.y=Math.sin(t*2)*.15;if(Math.hypot(c.position.x-rees.x,c.position.z-rees.z)<1.1){openChest(c);break}}
     spin.forEach(s=>{if(s.k==='wheel')s.o.rotation.z=t*.4;else s.o.scale.setScalar(1+Math.sin(t*4)*.2)});
@@ -1632,6 +1686,7 @@ const W3=(()=>{
     select(id){sel=id;mode='build';modeUI();say(name(BYID[id]));document.querySelectorAll('#things button').forEach(b=>b.classList.toggle('on',b.dataset.id===id))},
     setMode(m){mode=m;sel=null;picked=null;moving=null;modeUI()},
     rot(d){ang+=d*Math.PI/4;place3()},zoom(f){setZoom(zoom*f)},
+    fly(){flying=!flying;if(!flying&&blocked(rees.x,rees.z)){const [x,z]=freeSpot(rees.x,rees.z,.3);rees.tx=x;rees.tz=z;rees.x=x;rees.z=z}follow=true;return flying},
     get on(){return !!raf}
   };
   function modeUI(){$('m-ex').setAttribute('aria-pressed',mode==='explore');$('m-bu').setAttribute('aria-pressed',mode==='build');$('wdrawer').classList.toggle('hide',mode!=='build');selbar()}
