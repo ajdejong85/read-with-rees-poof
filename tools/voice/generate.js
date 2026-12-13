@@ -101,7 +101,13 @@ async function tts(text, lang) {
     const s = await (await api('/user/subscription')).json();
     const left = s.character_limit - s.character_count;
     console.log(`Plan "${s.tier}": ${left} characters left this month.`);
-    if (left < total) throw new Error(`Not enough characters left (${left} < ${total}). Nothing was made.`);
+    if (left < total) {
+      // lines.json is most-heard first: make as many as fit, keeping a small margin.
+      let room = left - 300;
+      if (room <= 0) throw new Error(`Not enough characters left (${left}). Nothing was made.`);
+      for (const l of langs) plan[l] = plan[l].filter(s => (room -= s.length) >= 0);
+      console.log(`Only ${left} characters left: making the first ${langs.map(l => plan[l].length).join('+')} lines, most-heard first.`);
+    }
   } catch (e) {
     if (/Not enough/.test(e.message)) throw e;
     console.log('Could not read the plan (' + e.message.slice(0, 160) + '). Carrying on.');
