@@ -30,5 +30,27 @@
       "fox"
     ],
     "nl": []
+  },
+  "compare": {
+    "settings": {
+      "stability": 0.62,
+      "similarity_boost": 0.78,
+      "style": 0.18,
+      "use_speaker_boost": true,
+      "speed": 0.9
+    },
+    "lines": [
+      "Hello, I'm Rees Poof.",
+      "Take your time.",
+      "Which word goes with the picture?",
+      "cat",
+      "You found a treasure chest!"
+    ],
+    "voices": {
+      "1-sarah": "EXAVITQu4vr4xnJW7xu4",
+      "2-matilda": "XrExE9yKIg1WjnnlVkGX",
+      "3-lily": "pFZP5JQG7iQjIQuC4Bku",
+      "4-jessica-softer": "cgSgspJ2msm6clMCkdW9"
+    }
   }
 }

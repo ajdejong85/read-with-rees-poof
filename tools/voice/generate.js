@@ -60,6 +60,24 @@ async function tts(text, lang) {
     v.voices.forEach(x => console.log([x.voice_id, x.name, x.labels && Object.values(x.labels).join(', ')].join(' | ')));
     return;
   }
+
+  if (mode === 'compare') {
+    if (!KEY) throw new Error('ELEVENLABS_API_KEY is not set. Add it as a GitHub secret.');
+    try { const v = await (await api('/voices')).json(); v.voices.forEach(x => console.log([x.voice_id, x.name, x.labels && Object.values(x.labels).join(', ')].join(' | '))); } catch (e) { console.log(e.message); }
+    const cmp = cfg.compare, dir = path.join(ROOT, 'voice-compare');
+    for (const [name, id] of Object.entries(cmp.voices)) {
+      for (const [i, s] of cmp.lines.entries()) {
+        try {
+          const r = await api(`/text-to-speech/${id}?output_format=${cfg.output_format}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: s, model_id: cfg.model_id, voice_settings: cmp.settings }) });
+          fs.mkdirSync(path.join(dir, name), { recursive: true });
+          fs.writeFileSync(path.join(dir, name, `${i}.mp3`), Buffer.from(await r.arrayBuffer()));
+        } catch (e) { console.log(`${name}: ${e.message}`); break; }
+      }
+      console.log(`${name} done`);
+    }
+    return;
+  }
   const lines = JSON.parse(fs.readFileSync(path.join(__dirname, 'lines.json'), 'utf8'));
   let total = 0;
   const plan = {};
