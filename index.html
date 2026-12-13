@@ -324,6 +324,65 @@ button.tile.wig{animation:shake .35s}
 #mxend h2{font-size:clamp(34px,8vw,50px);color:var(--deep)}
 @media(max-width:560px) and (min-height:521px){.mans:not(.low){bottom:auto;top:clamp(96px,16vh,130px);max-width:calc(100% - 20px)}}
 @media(max-height:520px){#math .eq{min-height:48px;font-size:28px;padding:4px 10px}.mpip svg{width:48px;height:48px}#math{min-height:calc(100dvh - 20px)}}
+/* ===== critters css: begin ===== */
+.ccbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ccwave{font:600 18px Fredoka,sans-serif;color:var(--deep)}
+.ccbar .chip{align-self:center}
+.ccfield{position:relative;flex:1;min-height:max(300px,52vh);border-radius:26px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.18);touch-action:none;user-select:none;-webkit-user-select:none;background:#a9df8c}
+#cccv{position:absolute;inset:0;display:block;touch-action:none}
+.ccover{position:absolute;inset:0;display:grid;place-items:center;background:rgba(11,93,102,.35);padding:14px}
+.ccdone{background:var(--panel);border-radius:26px;padding:20px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.ccdone b{font:700 26px Fredoka,sans-serif;color:var(--deep)}.ccdone p{margin:0}.ccst{display:flex;justify-content:center;gap:4px}
+.ccdone .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ccnews{background:#fff3c4;color:#5a4300;border-radius:16px;padding:8px 12px;font-weight:700;margin:6px 0}
+.ccnewsbox{display:flex;flex-direction:column;gap:6px}.ccnewsbox p{margin:0;background:#fff3c4;color:#5a4300;border-radius:16px;padding:10px 14px;font:600 18px Fredoka,sans-serif}
+.ccpic{display:inline-block;font-size:56px;line-height:1;position:relative}
+.ccpic.t1{font-size:40px}.ccpic.t0{font-size:40px;opacity:.4}
+.ccpic.t3::after,.ccpic.t4::after{content:'👑';position:absolute;top:-.35em;right:-.2em;font-size:.45em}
+.ccpic.t4{filter:drop-shadow(0 0 6px #ffd23f) drop-shadow(0 0 12px #ffe680);animation:ccglow 2.4s ease-in-out infinite}
+@keyframes ccglow{50%{transform:scale(1.06)}}
+.ccpic.big{font-size:110px}.ccpic.big.t1{font-size:84px}
+.ccegg{width:92px;height:110px}.ccegg.mini{width:56px;height:66px}.ccegg.wig{animation:ccwig 2.8s ease-in-out infinite;width:120px;height:144px;flex:none}
+@keyframes ccwig{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-7deg)}85%{transform:rotate(6deg)}92%{transform:rotate(-3deg)}}
+.ccmain{flex-direction:row;align-items:center;gap:16px}.ccmain h3{font-size:24px;color:var(--deep)}.ccmain p{margin:4px 0}
+@media(max-width:480px){.ccmain{flex-direction:column;text-align:center}.ccmain .note{text-align:center!important}}
+.ccprog{height:16px;border-radius:9px;background:var(--soft);overflow:hidden;margin:6px 0}.ccprog i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.cceggs,.cccrits,.cccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
+.ccpick{align-items:center;text-align:center}
+.cccrit,.cccard{background:var(--panel);border-radius:22px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.15);font-size:15px;line-height:1.3}
+.cccrit b,.cccard b{font:600 18px Fredoka,sans-serif;color:var(--deep)}.cccard b{text-transform:capitalize}
+.cctier{color:#e0a800;font-size:20px;letter-spacing:2px}
+.cccard.new{outline:4px solid var(--acc);animation:ccwig 3s ease-in-out infinite}
+.cccard.lock{opacity:.55}.cccard:disabled{opacity:.6}.ccq{font:700 48px Fredoka,sans-serif;color:var(--deep);opacity:.5}
+.cccardbig{align-items:center;text-align:center}.ccfact{font-size:clamp(22px,5vw,30px);font-weight:700;line-height:1.35;margin:0}
+.ccmrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,140px),1fr));gap:10px}
+.ccm{background:var(--panel);border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.ccml{min-height:40px;min-width:80%;border:3px dashed var(--deep);border-radius:12px;display:grid;place-items:center;font:600 20px Andika,sans-serif;padding:2px 8px}
+.ccml.ok{border:3px solid #2e9e52;background:#dff5e4;color:#12343a}.ccml.no{border:3px solid #ff5a5f;background:#ffe1e1;color:#12343a}
+.ccmrow.ctrl .ccm{opacity:.85;box-shadow:none;border:2px solid var(--soft)}
+.ccmlabels{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.ccl{width:auto!important;padding:0 16px;font:600 22px Andika,sans-serif}.ccl.sel{outline:4px solid var(--acc);transform:translateY(-3px)}
+.ccexs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ccex{background:var(--soft);border-radius:16px;padding:8px 10px;display:flex;flex-direction:column;align-items:center;min-width:90px}.ccex .ccpic{font-size:40px}.ccex span{font:600 18px Andika,sans-serif}
+/* boss trial */
+.ccboss{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#e7f7ff,#efe6ff);border-radius:22px;padding:6px 10px;box-shadow:0 4px 0 rgba(0,0,0,.12);position:relative;min-height:74px;color:#12343a}
+.btteam{display:flex;align-items:flex-end;gap:2px;flex:none}
+.btm{display:inline-grid;place-items:center;width:46px;height:56px}.btm svg{width:52px;height:56px}.btm .ccpic{font-size:36px}.btm .ccpic.t1{font-size:30px}
+.btm.jump{animation:btjump .6s ease}
+@keyframes btjump{30%{transform:translateY(-16px) scale(1.15)}}
+.btzap{flex:1;height:8px;position:relative}
+.btzap.go::after{content:'';position:absolute;left:0;top:-6px;width:20px;height:20px;border-radius:50%;background:radial-gradient(#fff,#ffd23f 50%,#ff8a3d);box-shadow:0 0 14px #ffd23f;animation:btfly .45s ease-in forwards}
+@keyframes btfly{from{left:0}to{left:calc(100% - 20px)}}
+.btboss{display:flex;align-items:center;gap:6px;flex:none}
+.btpips{display:grid;grid-template-columns:repeat(4,12px);gap:4px}.btpips i{width:12px;height:12px;border-radius:50%;background:#d9d2ea;border:2px solid #6c46c9}.btpips i.on{background:#6c46c9}
+#btking svg,.ccking{width:66px;height:60px}.ccking.friend{animation:ccglow 2s ease-in-out infinite}
+#btking.ouch{animation:btouch .5s ease}
+@keyframes btouch{25%{transform:translateX(6px) rotate(6deg)}60%{transform:translateX(-4px) rotate(-4deg)}}
+.btend{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:22px;padding:10px 16px;max-width:520px;margin:6px auto}.btend p{margin:0;font:600 18px Fredoka,sans-serif;text-align:left}.btend svg{flex:none;width:80px;height:72px}
+.ccendnote{width:100%}.ccendnote .ccnews{max-width:520px;margin:6px auto;text-align:center}
+.ccpickh{display:flex;gap:12px;align-items:center}.ccpickh svg{width:90px;height:82px;flex:none}.ccpickh p{margin:4px 0 0}
+.ccteam{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
+.ccteamb{background:var(--soft);border-radius:18px;padding:8px;display:flex;flex-direction:column;align-items:center;min-width:84px;border:3px solid transparent}.ccteamb.on{border-color:var(--acc);background:#fff3c4;color:#12343a}.ccteamb .ccpic{font-size:40px}
+#ccpick .win{color:#12343a}#ccpick .wbtns{display:flex;gap:10px}#ccpick .wbtns .btn{flex:1}#ccpick .ccteamb{color:#12343a}
+/* ===== critters css: end ===== */
 </style>
 </head>
 <body>
@@ -2848,6 +2907,607 @@ function frame(now){
 requestAnimationFrame(frame);
 }
 
+/* ===== critters: begin =====
+   Owned by the "Clash of Critters ideas" thread. Source: src/critters-module.js, CSS: src/critters-module.css.
+   1. Critter Guard: a lane sorting game. Muddles carry words or numbers; the child drags each one to the critter that guards its group
+      (word families, vowel sounds, parts of speech with Montessori grammar symbols, roots; odd/even, number bonds, tables, fractions, primes ...).
+      Control of error: the wrong critter bounces the Muddle back and says why; after 2 bounces the right critter glows; after 3 Rees carries it.
+   2. Critter nest: the child chooses an egg. It hatches and grows (4 tiers) only through finished work and passed Hero trials in its subject.
+      Each tier unlocks a fact card (read it, answer a gap question) and the cards can be matched Montessori three-part-card style.
+   3. Boss trials: every Hero trial (reading and math) shows the Muddle King. Its shield has as many pips as right answers needed to pass,
+      every first-try right answer is a hit by the child's team, and passing turns the King into a friend. Test rules are unchanged.
+   Everything lives in this block. It only uses shared helpers and wraps show() to hook in. */
+{
+const ccW=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const ccE=s=>esc(s);
+/* ---------- state ---------- */
+const ccP=()=>{const p=P();if(!p.cc)p.cc={};const c=p.cc;
+  c.eggs=c.eggs||{};c.lv=c.lv||{};c.cnt=c.cnt||{read:{w:0,t:0},math:{w:0,t:0}};c.read=c.read||{};c.team=c.team||[];c.news=c.news||[];c.waves=c.waves||{read:0,math:0};return c};
+
+/* ---------- critters: real animals (and two from stories) with facts to read ---------- */
+// key words in *stars* become the gap in the reading question
+const CRIT=[
+ {id:'rabbit',nm:'Bramble',an:'rabbit',sub:'read',
+  little:['A rabbit has long *ears*.','Rabbits eat *grass* and plants.','A baby rabbit is called a *kit*.','Rabbits *hop* to run fast.'],
+  big:['Rabbits can turn their long ears to catch *sounds* coming from different directions.','A rabbit\'s front *teeth* never stop growing, so chewing on hay keeps them short.','Baby rabbits are called kits, and they are born with their *eyes* closed.','When a rabbit is happy, it may jump and twist in the air. This is called a *binky*.']},
+ {id:'penguin',nm:'Pebble',an:'penguin',sub:'read',
+  little:['A penguin is a *bird*.','Penguins can not *fly*.','Penguins *swim* very well.','Penguins eat *fish*.'],
+  big:['Penguins are birds, but their wings work like *flippers* for swimming.','Emperor penguins can *dive* deeper than 500 metres to hunt for fish and squid.','Most penguins live in the southern half of the Earth, many near *Antarctica*.','A penguin\'s black back and white belly help it *hide* from hunters in the sea.']},
+ {id:'turtle',nm:'Shelby',an:'turtle',sub:'read',
+  little:['A turtle has a hard *shell*.','Some turtles live in the *sea*.','Turtles lay *eggs*.','A turtle can get very *old*.'],
+  big:['A turtle\'s shell is part of its *skeleton*, so it can never crawl out of it.','Sea turtles swim thousands of kilometres and return to the same *beach* to lay eggs.','Turtles have no teeth. They bite with a hard, sharp *beak*.','Some tortoises live for more than 150 *years*.']},
+ {id:'monkey',nm:'Mango',an:'monkey',sub:'read',
+  little:['A monkey can *climb* trees.','Monkeys like to eat *fruit*.','Some monkeys have long *tails*.','Monkeys live in *groups*.'],
+  big:['Some monkeys can hold on to branches with their *tails*, like a fifth hand.','Monkeys live in groups called *troops* and talk with calls and faces.','Monkeys pick through each other\'s fur. This *grooming* keeps them clean and makes friends.','Howler monkeys are so *loud* that they can be heard five kilometres away.']},
+ {id:'unicorn',nm:'Comet',an:'unicorn',sub:'read',
+  little:['A unicorn is not *real*.','Unicorns come from old *stories*.','A unicorn has one *horn*.','You can *draw* a unicorn.'],
+  big:['Unicorns are not real animals. They come from very old *legends*.','The national animal of *Scotland* is the unicorn.','Long ago, people sold *narwhal* tusks and said they were unicorn horns.','The word unicorn comes from Latin: uni means *one* and cornu means horn.']},
+ {id:'babydragon',grow:'dragon',nm:'Ember',an:'dragon',sub:'read',
+  little:['A dragon is not *real*.','Dragons live in *stories*.','Story dragons can *fly*.','A real lizard is called a Komodo *dragon*.'],
+  big:['Dragons come from *myths*, and almost every part of the world has dragon stories.','In Chinese stories, dragons are *wise* and bring rain and good luck.','The Komodo dragon is a real *lizard* that can grow three metres long.','The word dragon comes from an old *Greek* word that means large snake.']},
+ {id:'elephant',nm:'Pemba',an:'elephant',sub:'math',
+  little:['An elephant is very *big*.','An elephant has a long *trunk*.','Elephants *drink* with their trunk.','Elephants live in a *herd*.'],
+  big:['An African elephant can weigh about 6,000 *kilograms*, as much as four cars.','An elephant\'s *trunk* has tens of thousands of muscles.','Elephants can spend up to 16 *hours* a day eating.','A baby elephant grows inside its mother for about 22 *months*.']},
+ {id:'zebra',nm:'Ziggy',an:'zebra',sub:'math',
+  little:['A zebra has black and white *stripes*.','Zebras eat *grass*.','Zebras can run very *fast*.','No two zebras look the *same*.'],
+  big:['Every zebra has its own stripe *pattern*, like a fingerprint.','A zebra can run at about 65 kilometres per *hour*.','Zebras often sleep *standing* up.','A group of zebras is called a *dazzle*.']},
+ {id:'giraffe',nm:'Tia',an:'giraffe',sub:'math',
+  little:['A giraffe has a long *neck*.','A giraffe eats *leaves* from trees.','A giraffe is very *tall*.','A baby giraffe can *stand* very soon.'],
+  big:['A giraffe can be 5.5 *metres* tall, taller than a double-decker bus.','A giraffe\'s neck has 7 *bones*, the same number as yours.','A giraffe\'s *tongue* is about 50 centimetres long and dark purple.','A newborn giraffe can *stand* within about an hour.']},
+ {id:'flamingo',nm:'Flick',an:'flamingo',sub:'math',
+  little:['A flamingo is *pink*.','A flamingo can stand on one *leg*.','Flamingos eat little *shrimp*.','Flamingos live in big *groups*.'],
+  big:['Flamingos are pink because of the colour in the *shrimp* and algae they eat.','A flamingo often rests on one *leg*, which may save energy.','Flamingos eat with their heads *upside* down.','A group of flamingos is called a *flamboyance*.']},
+ {id:'horse',nm:'Dash',an:'horse',sub:'math',
+  little:['A horse can run *fast*.','A baby horse is a *foal*.','Horses eat *hay* and grass.','Horses can *sleep* standing up.'],
+  big:['A horse\'s height is measured in *hands*. One hand is 4 inches, about 10 centimetres.','A foal can *walk* within about an hour of being born.','Horses have the biggest *eyes* of any land mammal.','Horses can sleep standing up because their legs can *lock* in place.']},
+ {id:'pinklion',nm:'Rosie',an:'lion',sub:'math',
+  little:['A lion is a big *cat*.','A lion can *roar*.','Lions live in a *group*.','Rosie is *pink* because she is a critter from your world.'],
+  big:['Lions are the only big cats that live in groups, called *prides*.','A lion\'s *roar* can be heard up to 8 kilometres away.','Lions sleep or rest for up to 20 *hours* a day.','Real lions are golden brown. Rosie is *pink* because she comes from your own world.']}
+];
+const CBY=Object.fromEntries(CRIT.map(c=>[c.id,c]));
+const ccItem=c=>BYID[c.id]||{e:'🥚',f:''};
+const ccPic=(c,tier,cls)=>{const it=ccItem(c);const e=c.id==='babydragon'&&tier>=3?'🐉':it.e;
+  return `<span class="ccpic t${tier||0} ${cls||''}" style="${it.f?'filter:'+it.f:''}">${e}</span>`};
+const ccAge=()=>S.mode==='little'?'little':'big';
+const ccFacts=c=>c[ccAge()];
+const ccPlain=s=>s.replace(/\*/g,'');
+
+/* ---------- mastery: works and top-level Hero trials per subject ---------- */
+const GOAL=[3,8,8,15];      // works since the egg was chosen, for tier 1..4
+const TRIAL=[0,0,1,2];      // top-level Hero trials passed since then
+function ccTier(e){const c=ccP().cnt[e.sub],w=c.w-e.w0,t=c.t-e.t0;let k=0;while(k<4&&w>=GOAL[k]&&t>=TRIAL[k])k++;return k}
+function ccNext(e){const c=ccP().cnt[e.sub],w=c.w-e.w0,t=c.t-e.t0,k=ccTier(e);if(k>=4)return 'Fully grown. It shines!';
+  const sw=e.sub==='read'?'reading':'math',needW=Math.max(0,GOAL[k]-w),needT=Math.max(0,TRIAL[k]-t);
+  if(needW&&needT)return `Next: ${needW} more ${sw} ${needW===1?'work':'works'} and pass a Hero trial`;
+  if(needW)return k===0?`${needW} more ${sw} ${needW===1?'work':'works'} to hatch`:`Next: ${needW} more ${sw} ${needW===1?'work':'works'}`;
+  return `Next: pass your next ${sw} Hero trial`}
+function ccSync(){const cc=ccP(),p=P(),out=[];
+  for(const id in cc.eggs){const e=cc.eggs[id],k=ccTier(e);
+    if(k>(e.tier||0)){
+      if(!e.tier&&k>=1){const it=BYID[id];if(it){p.owned[id]=(p.owned[id]||0)+1;try{place(id)}catch(x){}}out.push(`Your egg hatched! Meet ${CBY[id].nm} the ${CBY[id].an} in your Critter nest.`)}
+      else out.push(`${CBY[id].nm} the ${CBY[id].an} grew! A new card is waiting.`);
+      if(k>=3&&CBY[id].grow&&!(e.grown)){e.grown=1;const g=CBY[id].grow;if(BYID[g]){p.owned[g]=(p.owned[g]||0)+1;try{place(g)}catch(x){}}}
+      e.tier=k}}
+  if(out.length){cc.news=out.concat(cc.news).slice(0,4)}save();return out}
+const ccHatched=sub=>Object.entries(ccP().eggs).filter(([id,e])=>(e.tier||0)>=1&&(!sub||e.sub===sub)).map(([id,e])=>({c:CBY[id],e}));
+const ccEgg=()=>Object.entries(ccP().eggs).find(([id,e])=>!(e.tier||0));
+function ccWork(sub){ccP().cnt[sub].w++;return ccSync()}
+function ccTrial(sub){ccP().cnt[sub].t++;return ccSync()}
+
+/* ---------- grades: reading stage and math level to a school grade ---------- */
+function ccMathGrade(){const p=P();const cur=p.math&&p.math.cur;if(!cur)return S.mode==='little'?2:6;
+  const nm=((MT.en.levels||[])[cur-1]||'').toLowerCase();
+  const map=[[/hundreds|tens and ones|equal groups/,2],[/^up to/,1],[/times tables|sharing|fractions that are the same/,3],[/thousands|multiply big|long division|fractions of a number|same bottom/,4],[/decimals|two-digit|different bottoms|multiplying fractions/,5]];
+  for(const [r,g] of map)if(r.test(nm))return g;return 6}
+const ccReadStage=()=>{try{return stageOf()}catch(e){return S.mode==='little'?3:7}};
+
+/* ---------- Critter Guard content ---------- */
+const sym={noun:'tri',verb:'circ',adjective:'tri2',adverb:'circ2',pronoun:'tri3',preposition:'moon',conjunction:'bar'};
+const SYMC={noun:'#111',verb:'#e0262b',adjective:'#1a3a8f',adverb:'#ff8a1f',pronoun:'#7b3fa0',preposition:'#1f9a46',conjunction:'#ff6fae'};
+const POSD={noun:'names a person, place or thing',verb:'is the action, what someone does',adjective:'describes a noun',adverb:'tells how, when or how often',pronoun:'takes the place of a noun',preposition:'shows where or when',conjunction:'joins words or ideas'};
+const POSW={
+ noun:['the old *castle*','my *teacher* smiles','a wide *river*','a sharp *pencil*','in the *garden*','a sunny *island*','a tall *mountain*','the quiet *library*','a kind *doctor*','my best *friend*','across the *bridge*','a hot *kitchen*'],
+ verb:['we *climb* the hill','birds *sing* at dawn','they *build* a fort','I *carry* the bag','he *writes* a note','we *explore* the cave','dogs *bark* at night','fish *swim* fast','the baby *giggles*','horses *gallop* away','you *throw* the ball','she *whispers*'],
+ adjective:['a *tiny* mouse','the *brave* knight','a *shiny* coin','an *enormous* whale','a *gentle* giant','the *sleepy* cat','a *purple* hat','a *noisy* party','a *fluffy* cloud','a *clever* fox','an *ancient* map','a *curious* puppy'],
+ adverb:['run *quickly*','speak *softly*','shout *loudly*','walk *slowly*','hold it *carefully*','she *never* cries','we *often* swim','smile *happily*','they fought *bravely*','close it *gently*'],
+ pronoun:['*they* ran home','*she* laughed','give it to *him*','*we* won','ask *them* first','*it* is raining','*someone* knocked','*you* are kind','tell *her* now','I did it *myself*'],
+ preposition:['hide *under* the bed','swim *across* the lake','sit *between* us','walk *through* the woods','jump *over* the log','wait *beside* me','look *behind* you','fly *above* the clouds','a gift *from* Gran','sleep *during* the storm'],
+ conjunction:['tea *or* milk','small *but* strong','cats *and* dogs','I left *because* it rained','go *if* you can','sing *while* you work','rest *when* you are tired','I tried *although* it was hard','neither red *nor* blue','be quiet *so* he can sleep']};
+const POSHARD={noun:['her *courage* grew','the *freedom* to choose','the *committee* met','a strange *phenomenon*','his *curiosity* won'],verb:['they *analyze* data','experts *predict* storms','rivers *erode* rock','we *persuade* them','she *hesitated*'],
+ adjective:['a *meticulous* plan','an *ominous* sky','a *reluctant* hero','a *vivid* dream','an *ambiguous* answer'],adverb:['she agreed *reluctantly*','he spoke *frankly*','it is *rarely* seen','they replied *sincerely*','work *meticulously*']};
+const FAM={at:'cat hat bat mat rat sat fat pat',ig:'pig big dig wig fig jig',op:'hop top mop pop stop shop',un:'sun run fun bun spun',en:'hen pen ten men den then',ug:'bug hug mug rug jug tug',ot:'hot pot dot not lot cot',an:'can fan man pan van ran'};
+const SND={'long a':['ai · ay · a_e','rain','rain train snail paint play day tray stay cake gate plate snake'],'long e':['ee · ea','feet','feet tree green sleep sheep team beach leaf seat dream'],
+ 'long i':['igh · ie · i_e','light','light night high bright pie tie kite bike time slide'],'long o':['oa · ow · o_e','boat','boat coat road soap snow grow slow bone home rope'],'oo':['oo · ew','moon','moon spoon food pool new blew grew flew']};
+const DIG={sh:'ship shop shell fish dish brush',ch:'chin chip chop lunch much bench',th:'thin thumb three bath moth teeth',wh:'whale wheel when white whip'};
+const ROOT={port:['carry','transport portable export import porter'],graph:['write','autograph paragraph photograph graphic'],spect:['look','inspect spectator respect spectacles prospect'],
+ tele:['far','telescope television telegram'],bio:['life','biology antibiotic biome'],aqua:['water','aquarium aquatic aqueduct'],dict:['say','predict dictionary contradict verdict dictate'],
+ struct:['build','construct structure instruct destruct'],scrib:['write','describe scribble manuscript script inscription'],micro:['small','microscope microchip microwave microbe']};
+const ccMark=s=>{const m=s.match(/\*([^*]+)\*/);return m?m[1]:s};
+// a deck: cats [{k,label,name,desc}], items(cat) -> [{t,say,ctx}], check(item,guardCat), why(item,rightCat)
+function readDecks(st){const out=[];
+  if(st<=2)out.push({id:'fam',intro:'Muddles mixed up the word families! Drag each Muddle to the critter with the same ending.',
+    cats:Object.keys(FAM).map(k=>({k,label:'-'+k,name:'-'+k,desc:`This critter guards words that end in ${k.split('').join('-')}, like ${FAM[k].split(' ')[0]}.`})),
+    items:c=>FAM[c.k].split(' ').map(w=>({t:w,say:w})),check:(it,g)=>`Say "${it.t}" slowly. Does it end with ${g.label}?`,why:(it,r)=>`"${it.t}" ends with ${r.k.split('').join('-')}, so it goes to the ${r.label} critter.`});
+  if(st===3){out.push({id:'snd',intro:'Listen for the vowel sound in each word, then drag the Muddle to the critter with that sound.',
+    cats:Object.keys(SND).map(k=>({k,label:SND[k][0],name:k,desc:`This critter guards the ${k} sound, like in ${SND[k][1]}. It can be spelled ${SND[k][0].replace(/ · /g,', ')}.`})),
+    items:c=>SND[c.k][2].split(' ').map(w=>({t:w,say:w})),check:(it,g)=>`Say "${it.t}". Do you hear the ${g.name} sound, like in ${SND[g.k][1]}?`,why:(it,r)=>`"${it.t}" has the ${r.name} sound, like ${SND[r.k][1]}. So it goes to the ${r.label} critter.`});
+   out.push({id:'dig',intro:'Two letters, one sound! Drag each Muddle to the critter with the sound in its word.',
+    cats:Object.keys(DIG).map(k=>({k,label:k,name:k,desc:`This critter guards words with the ${k} sound, like ${DIG[k].split(' ')[0]}.`})),
+    items:c=>DIG[c.k].split(' ').map(w=>({t:w,say:w})),check:(it,g)=>`Look at "${it.t}". Can you find the letters ${g.k} together?`,why:(it,r)=>`"${it.t}" has ${r.k} in it, so it goes to the ${r.k} critter.`})}
+  if(st>=4){const ks=st<=5?['noun','verb','adjective','adverb']:['noun','verb','adjective','adverb','pronoun','preposition','conjunction'];
+    out.push({id:'pos',grammar:1,intro:'Each critter guards one kind of word, with its Montessori grammar symbol. Read the words around the bold word, then sort it.',
+      cats:ks.map(k=>({k,label:k,name:k,sym:sym[k],desc:`This critter guards the ${k}. A ${k} ${POSD[k]}.`})),
+      items:c=>(POSW[c.k].concat(st>=8&&POSHARD[c.k]?POSHARD[c.k]:[])).map(x=>({t:ccMark(x),ctx:x,say:ccPlain(x)})),
+      check:(it,g)=>`Is "${it.t}" a ${g.k}? A ${g.k} ${POSD[g.k]}. Read "${ccPlain(it.ctx)}" again.`,why:(it,r)=>`In "${ccPlain(it.ctx)}", "${it.t}" ${POSD[r.k]}. So it is a ${r.k}.`})}
+  if(st>=6)out.push({id:'root',intro:'Many long words are built from Greek and Latin roots. Find the root, then drag the Muddle to its critter.',
+    cats:Object.keys(ROOT).map(k=>({k,label:k+' = '+ROOT[k][0],name:k,desc:`This critter guards the root ${k}, which means ${ROOT[k][0]}.`})),
+    items:c=>ROOT[c.k][1].split(' ').map(w=>({t:w,say:w})),check:(it,g)=>`Can you find ${g.k} inside "${it.t}"?`,why:(it,r)=>`"${it.t}" has the root ${r.k}, which means ${ROOT[r.k][0]}.`});
+  return out}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const isPrime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+const isSq=n=>Number.isInteger(Math.sqrt(n));
+const neg=v=>v<0?'−'+(-v):String(v);
+function mathDecks(g){const out=[];
+  const oddeven=max=>({id:'oe',intro:'Odd or even? Drag each Muddle to the right critter.',
+    cats:[{k:'odd',label:'odd',name:'odd',desc:'This critter guards odd numbers. They end in 1, 3, 5, 7 or 9.'},{k:'even',label:'even',name:'even',desc:'This critter guards even numbers. They end in 0, 2, 4, 6 or 8. You can share them in two equal parts.'}],
+    items:c=>{const a=[];for(let n=1;n<=max;n++)if((n%2===1)===(c.k==='odd'))a.push({t:String(n),n});return a},
+    check:(it,g2)=>`Look at the last digit of ${it.t}. Is it ${g2.k}?`,why:(it,r)=>`${it.t} ends in ${it.n%10}, so it is ${r.k}.`});
+  const bonds=ts=>({id:'bond',intro:'Each critter guards a total. Add up the sum on each Muddle, then drag it to the critter with that total.',
+    cats:ts.map(T=>({k:T,label:'= '+T,name:'makes '+T,desc:`This critter guards sums that make ${T}.`})),
+    items:c=>{const a=[],st=c.k>=50?5:1;for(let x=st;x<c.k;x+=st)a.push({t:`${x} + ${c.k-x}`,say:`${x} plus ${c.k-x}`,a:x,b:c.k-x});return a},
+    check:(it,g2)=>`Add it up. Does ${it.t} make ${g2.k}?`,why:(it,r)=>`${it.t} = ${r.k}.`});
+  const tens=()=>({id:'tens',intro:'Each critter guards a number of tens. Look at the tens digit, then sort.',
+    cats:[2,3,5,7,8].map(T=>({k:T,label:T+' tens',name:T+' tens',desc:`This critter guards numbers with ${T} tens, from ${T}0 to ${T}9.`})),
+    items:c=>Array.from({length:10},(_,o)=>({t:String(c.k*10+o),n:c.k*10+o})),check:(it,g2)=>`How many tens are in ${it.t}? Look at the first digit.`,why:(it,r)=>`${it.t} is ${r.k} tens and ${it.n%10} ones.`});
+  const products=ts=>({id:'prod',intro:'Each critter guards an answer. Work out each times sum, then sort it.',
+    cats:ts.map(T=>({k:T,label:'= '+T,name:'makes '+T,desc:`This critter guards times sums that make ${T}.`})),
+    items:c=>{const a=[];for(let x=2;x<=12;x++)if(c.k%x===0&&c.k/x<=12&&c.k/x>=2)a.push({t:`${x} × ${c.k/x}`,say:`${x} times ${c.k/x}`});return a},
+    check:(it,g2)=>`Work it out: is ${it.t} really ${g2.k}?`,why:(it,r)=>`${it.t} = ${r.k}.`});
+  const quot=ts=>({id:'quot',intro:'Each critter guards an answer. Share each number, then sort it.',
+    cats:ts.map(T=>({k:T,label:'= '+T,name:'makes '+T,desc:`This critter guards sharing sums with the answer ${T}.`})),
+    items:c=>{const a=[];for(let b=2;b<=9;b++)a.push({t:`${b*c.k} ÷ ${b}`,say:`${b*c.k} divided by ${b}`,b});return a},
+    check:(it,g2)=>`Share it out: is ${it.t} really ${g2.k}? Check with times: ${g2.k} × ${it.b}.`,why:(it,r)=>`${it.t} = ${r.k}, because ${r.k} × ${it.b} = ${r.k*it.b}.`});
+  const multiples=ks=>({id:'mul',multi:1,intro:'Each critter guards one times table. Count in steps to check, then sort.',
+    cats:ks.map(k=>({k,label:'× '+k,name:'the '+k+' times table',desc:`This critter guards numbers in the ${k} times table: ${k}, ${2*k}, ${3*k} and so on.`})),
+    items:(c,cats)=>{const a=[];for(let n=c.k*2;n<=Math.min(100,c.k*12);n+=c.k)if(cats.every(o=>o.k===c.k||n%o.k))a.push({t:String(n),n});return a},
+    check:(it,g2)=>`Is ${it.t} in the ${g2.k} times table? Count in ${g2.k}s.`,why:(it,r)=>`${it.t} = ${it.n/r.k} × ${r.k}.`});
+  const frac=bases=>({id:'feq',intro:'Each critter guards one fraction. Find the fractions that are the same amount, then sort them.',
+    cats:bases.map(([n,d])=>({k:n+'/'+d,label:n+'/'+d,name:n+' out of '+d,n,d,desc:`This critter guards fractions that are the same as ${n}/${d}.`})),
+    items:c=>{const a=[];for(let k=2;k<=6;k++)a.push({t:`${c.n*k}/${c.d*k}`,say:`${c.n*k} out of ${c.d*k}`,k});return a},
+    check:(it,g2)=>`Divide the top and the bottom of ${it.t} by the same number. Do you get ${g2.k}?`,why:(it,r)=>`${it.t}: divide top and bottom by ${it.k} and you get ${r.k}.`});
+  const fdp=list=>({id:'fdp',intro:'A fraction, a decimal and a percent can be the same amount. Sort each Muddle to the fraction it equals.',
+    cats:list.map(([n,d])=>({k:n+'/'+d,label:n+'/'+d,name:n+' out of '+d,n,d,desc:`This critter guards amounts equal to ${n}/${d}.`})),
+    items:c=>{const v=c.n/c.d,p=+(v*100).toFixed(1),dec=String(+v.toFixed(3));const a=[{t:dec,say:dec},{t:p+'%',say:p+' percent'}];
+      for(const k of [2,3,4,5])if(c.d*k<=20)a.push({t:`${c.n*k}/${c.d*k}`,say:`${c.n*k} out of ${c.d*k}`});return a},
+    check:(it,g2)=>`Turn ${it.t} into hundredths. Is it the same as ${g2.k}?`,why:(it,r)=>`${it.t} is the same as ${r.k}: ${String(+(r.n/r.d).toFixed(3))} = ${+(r.n/r.d*100).toFixed(1)}%.`});
+  const primes=()=>({id:'prime',intro:'Prime, square or neither? Think about the factors of each number, then sort it.',
+    cats:[{k:'prime',label:'prime',name:'prime numbers',desc:'This critter guards prime numbers. They have only two factors: 1 and the number itself.'},{k:'square',label:'square',name:'square numbers',desc:'This critter guards square numbers, like 3 × 3 = 9.'},{k:'neither',label:'neither',name:'neither',desc:'This critter guards numbers that are not prime and not square, like 12.'}],
+    items:c=>{const a=[];for(let n=2;n<=100;n++){const k=isPrime(n)?'prime':isSq(n)?'square':'neither';if(k===c.k)a.push({t:String(n),n})}return a},
+    check:(it,g2)=>g2.k==='prime'?`Can you split ${it.t} into a times sum without 1? Then it is not prime.`:g2.k==='square'?`Is there a number times itself that makes ${it.t}?`:`Is ${it.t} prime, or a square number? Check before you sort.`,
+    why:(it,r)=>{const n=it.n;if(r.k==='prime')return `${n} can only be divided by 1 and ${n}, so it is prime.`;if(r.k==='square')return `${Math.sqrt(n)} × ${Math.sqrt(n)} = ${n}, so it is a square number.`;let f=2;while(n%f)f++;return `${n} = ${f} × ${n/f}, and it is not a square number.`}});
+  const signs=()=>({id:'sign',intro:'Below zero, zero or above zero? Work out each sum on the number line, then sort.',
+    cats:[{k:'below',label:'< 0',name:'below zero',desc:'This critter guards answers below zero.'},{k:'zero',label:'= 0',name:'exactly zero',desc:'This critter guards answers that are exactly zero.'},{k:'above',label:'> 0',name:'above zero',desc:'This critter guards answers above zero.'}],
+    items:c=>{const a=[];for(let i=0;i<40;i++){const x=ccW(-12,12),y=ccW(1,12),sub=Math.random()<.5,mul=Math.random()<.2;let t,v;
+      if(mul){const m=ccW(2,6);t=`${neg(x)} × ${m}`;v=x*m}else{t=`${neg(x)} ${sub?'−':'+'} ${y}`;v=sub?x-y:x+y}
+      const k=v<0?'below':v===0?'zero':'above';if(k===c.k&&!a.some(q=>q.t===t))a.push({t,v,say:t.replace(/−/g,' minus ').replace(/×/g,' times ')})}
+      if(c.k==='zero')for(const x of [3,5,7,9,4])a.push({t:`${neg(-x)} + ${x}`,v:0,say:`minus ${x} plus ${x}`});return a},
+    check:(it,g2)=>`Work out ${it.t} on the number line. Is the answer ${g2.name}?`,why:(it,r)=>`${it.t} = ${neg(it.v)}, which is ${r.name}.`});
+  const ratios=()=>({id:'ratio',intro:'Each critter guards a ratio. Simplify each ratio, then sort it.',
+    cats:[[1,2],[2,3],[3,4],[2,5]].map(([a,b])=>({k:a+':'+b,label:a+' : '+b,name:a+' to '+b,a,b,desc:`This critter guards ratios equal to ${a} to ${b}.`})),
+    items:c=>[2,3,4,5,6].map(k=>({t:`${c.a*k} : ${c.b*k}`,say:`${c.a*k} to ${c.b*k}`,k})),check:(it,g2)=>`Divide both sides of ${it.t} by the same number. Do you get ${g2.label}?`,why:(it,r)=>`${it.t}: divide both by ${it.k} and you get ${r.label}.`});
+  if(g<=1)out.push(oddeven(20),bonds([5,8,10,12]));
+  else if(g===2)out.push(oddeven(99),bonds([10,20,50,100]),tens());
+  else if(g===3)out.push(products([12,18,24,36]),quot([3,4,6,8]),multiples([2,5,3]));
+  else if(g===4)out.push(multiples([3,4,6,7,8,9]),frac([[1,2],[1,3],[1,4],[3,4]]),products([24,36,48,72]));
+  else if(g===5)out.push(fdp([[1,2],[1,4],[3,4],[1,10]]),primes(),frac([[1,2],[1,3],[2,3],[3,4]]));
+  else out.push(fdp([[1,5],[2,5],[3,4],[1,8],[3,5]]),primes(),signs(),ratios());
+  return out}
+
+/* ---------- Critter Guard game ---------- */
+let CG=null;
+const GUARD_IMG={};
+function ccImg(e){if(GUARD_IMG[e])return GUARD_IMG[e];const src=emoSrc(e);const im=new Image();if(src)im.src=src;GUARD_IMG[e]=im;return im}
+function ccGuard(sub){
+  const cc=ccP();cc.lv[sub]=cc.lv[sub]||1;
+  const title=sub==='read'?'Critter Guard: words':'Critter Guard: numbers';
+  gShow(`<section class="gs ccg">${gTop(title)}<div class="ccbar"><span class="ccwave" id="ccwave"></span><button class="chip hlp" id="cchow">Show me how</button></div><div class="ccfield" id="ccfield"><canvas id="cccv"></canvas><div class="ccover hide" id="ccover"></div></div>${gRees('ccb')}</section>`);
+  document.querySelectorAll('#gscreen .gback').forEach(b=>b.onclick=()=>{CG=null;sub==='math'?window.startMath():shelf()});
+  CG={sub,cv:$('cccv'),wave:0,lastT:0,run:Symbol()};
+  CG.x=CG.cv.getContext('2d');
+  ccFit();ccNewWave();
+  $('cchow').onclick=ccHow;
+  ccPointer();
+  const run=CG.run;const loop=t=>{if(!CG||CG.run!==run||!CG.cv.isConnected){return}ccStep(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+}
+window.ccGuard=ccGuard;window.__ccDebug=()=>({CG,cc:ccP(),BT});
+function ccFit(){const cv=CG.cv,r=cv.parentNode.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);
+  CG.W=Math.max(280,r.width);CG.H=Math.max(240,r.height);cv.width=CG.W*d;cv.height=CG.H*d;cv.style.width=CG.W+'px';cv.style.height=CG.H+'px';CG.x.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',()=>{if(CG&&CG.cv.isConnected)ccFit()});
+const ccBub=(x,m)=>{const b=$('ccb');if(b)b.textContent=x;if(m)mood(m,2600)};
+function ccNewWave(){
+  const cc=ccP(),sub=CG.sub,lv=cc.lv[sub];
+  const decks=sub==='read'?readDecks(ccReadStage()):mathDecks(ccMathGrade());
+  CG.wave++;cc.waves[sub]=(cc.waves[sub]||0)+1;
+  const deck=decks[(cc.waves[sub]-1)%decks.length];
+  const nl=Math.min(lv+1,deck.cats.length);
+  let cats=pick(deck.cats,nl);
+  if(deck.multi){cats=[];for(const c of shuffle(deck.cats)){if(cats.length>=nl)break;if(cats.every(o=>o.k%c.k&&c.k%o.k))cats.push(c)}}
+  // guards: hatched critters of this subject first, then the others of this subject
+  const own=ccHatched(sub).map(x=>x.c.id),rest=CRIT.filter(c=>c.sub===sub&&!own.includes(c.id)).map(c=>c.id);
+  const gids=own.concat(shuffle(rest)).slice(0,nl);
+  CG.deck=deck;CG.lanes=cats.map((c,i)=>({cat:c,cid:gids[i%gids.length],shake:0,zap:0,glow:0}));
+  CG.lanes.forEach(l=>ccImg(ccItem(CBY[l.cid]).e));
+  const n=4+lv*2,boss=CG.wave%4===0;
+  let pool=[];cats.forEach(c=>deck.items(c,cats).forEach(it=>pool.push({...it,cat:c.k})));
+  pool=shuffle(pool);const items=[];const used=new Set();
+  // make sure every lane gets at least one item
+  cats.forEach(c=>{const it=pool.find(x=>x.cat===c.k&&!used.has(x.t));if(it){used.add(it.t);items.push(it)}});
+  for(const it of pool){if(items.length>=n)break;if(!used.has(it.t)){used.add(it.t);items.push(it)}}
+  CG.queue=shuffle(items);CG.mud=[];CG.caught=0;CG.total=CG.queue.length;CG.bounces=0;CG.spawnT=1.2;CG.paused=false;CG.done=false;CG.parts=[];CG.walked=false;CG.bossOut=false;
+  if(boss&&CG.queue.length>=3){const st=CG.queue.splice(0,3);CG.bossQ={stack:st};CG.total=CG.queue.length+3}else CG.bossQ=null;
+  $('ccwave').textContent=`Wave ${CG.wave} · ${nl} lanes`;
+  $('ccover').classList.add('hide');
+  ccBub(CG.wave===1?deck.intro:boss?'A big Muddle is coming! It carries three, one after another.':rnd(['Here come more Muddles!','Read each sign, then sort.','Take your time and check each one.']),'happy');
+  if(CG.wave===1)say(deck.intro);
+}
+function ccSpawn(){
+  const lv=ccP().lv[CG.sub],cap=lv+1,active=CG.mud.filter(m=>m.st!=='gone').length;
+  if(CG.bossQ&&!CG.bossOut&&active===0&&!CG.queue.length){const it=CG.bossQ.stack[0];CG.bossOut=true;CG.mud.push(ccMud(it,true));return}
+  if(!CG.queue.length||active>=cap)return;
+  const m=ccMud(CG.queue[0],false);if(!m)return;CG.queue.shift();CG.mud.push(m);
+}
+function ccMud(it,big){const n=CG.lanes.length;
+  // start in a lane with room, usually not the answer lane, so the child has to sort it
+  const free=[...Array(n).keys()].filter(i=>!CG.mud.some(m=>m.st!=='gone'&&m.lane===i&&m.x>.62));if(!free.length&&!big)return null;
+  const right=CG.lanes.findIndex(l=>l.cat.k===it.cat);let opts=free.filter(i=>i!==right);if(!opts.length||Math.random()<.2)opts=free.length?free:[right];
+  const lane=rnd(opts);
+  return {it,big,lane,x:1.08,y:(lane+.5)/n,st:'walk',b:0,t:0,hold:false,wob:Math.random()*6}}
+const ccV=()=>{const lv=ccP().lv[CG.sub];return .05+.016*lv};
+const gX=()=>Math.min(.3,118/CG.W);   // guard column (fraction of width)
+function ccStep(t){
+  const dt=Math.min(.05,CG.lastT?(t-CG.lastT)/1000:0);CG.lastT=t;
+  if(!CG.paused&&!CG.done){
+    CG.spawnT-=dt;if(CG.spawnT<=0){ccSpawn();CG.spawnT=2.6-ccP().lv[CG.sub]*.35}
+    const n=CG.lanes.length,v=ccV();
+    for(const m of CG.mud){m.t+=dt;m.wob+=dt*6;
+      if(m.st==='walk'&&!m.hold){m.x-=v*dt*(m.big?.8:1)*(m.slow>0?.2:1);if(m.slow>0)m.slow-=dt;
+        const ty=(m.lane+.5)/n;m.y+=(ty-m.y)*Math.min(1,dt*10);
+        if(m.x<=gX()+.06)ccArrive(m)}
+      else if(m.st==='back'){m.x+=dt*.9;const ty=(m.lane+.5)/n;m.y+=(ty-m.y)*Math.min(1,dt*8);if(m.x>=.98){m.x=.98;m.st='walk';m.locked=false}}
+      else if(m.st==='carry'){const ty=(m.lane+.5)/n;m.y+=(ty-m.y)*Math.min(1,dt*4);m.x-=dt*.25;if(Math.abs(m.y-ty)<.01&&m.x<=gX()+.06)ccArrive(m,true)}
+      else if(m.st==='pop'){m.pop=(m.pop||0)+dt;if(m.pop>.6)m.st='gone'}}
+    CG.mud=CG.mud.filter(m=>m.st!=='gone');
+    if(!CG.queue.length&&!CG.mud.length&&(!CG.bossQ||CG.bossQ.stack.length===0)&&!CG.done)ccWaveDone();
+  }
+  CG.lanes.forEach(l=>{l.shake=Math.max(0,l.shake-dt);l.zap=Math.max(0,l.zap-dt);if(l.glow>0&&!CG.paused)l.glow=Math.max(0,l.glow-dt*.12)});
+  CG.parts=CG.parts.filter(p=>(p.life-=dt)>0);CG.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=200*dt});
+  ccDraw();
+}
+function ccArrive(m,carried){
+  const l=CG.lanes[m.lane],ok=l.cat.k===m.it.cat;
+  if(ok){l.zap=.5;m.st='pop';m.pop=0;CG.caught++;
+    const X0=m.x*CG.W,Y0=m.y*CG.H;for(let i=0;i<14;i++)CG.parts.push({x:X0,y:Y0,vx:(Math.random()-.5)*260,vy:-Math.random()*240,life:.8,c:rnd(['#ffd23f','#ff7ab6','#7ad3ff','#8be36a'])});
+    try{sfxOk()}catch(e){}say(m.it.say||m.it.t);
+    if(!carried&&m.b===1)ccBub('You fixed it yourself. Well done!','happy');else if(!carried&&!m.b&&Math.random()<.35)ccBub(rnd(['Yes! Sorted.','Good reading!','Caught it!','That critter knows it!']),'happy');
+    if(m.big){CG.bossQ.stack.shift();if(CG.bossQ.stack.length){const nx=CG.bossQ.stack[0];const nm=ccMud(nx,true);nm.x=1.02;CG.mud.push(nm)}}
+    return}
+  // control of error: the critter shakes its head and the Muddle walks back; the child sorts it again
+  m.b++;CG.bounces++;l.shake=.7;m.st='back';m.locked=true;
+  const R=CG.lanes.find(x=>x.cat.k===m.it.cat);
+  if(m.b>=3){m.st='carry';m.lane=CG.lanes.indexOf(R);m.x=Math.max(m.x,.5);R.glow=1;const w=CG.deck.why(m.it,R.cat);ccBub('I will carry this one. '+w,'help');say(w);return}
+  if(m.b===2){R.glow=1;const w=CG.deck.why(m.it,R.cat);ccBub(w+' Look, that critter is glowing.','help');say(w);return}
+  const c=CG.deck.check(m.it,l.cat);ccBub(c,'think');say(c);
+}
+function ccWaveDone(){
+  CG.done=true;const cc=ccP(),sub=CG.sub,clean=CG.bounces<=1,st=clean?2:1;gStar(st);
+  let lvMsg='';const lv=cc.lv[sub];
+  if(CG.bounces===0&&lv<3){cc.lv[sub]=lv+1;lvMsg='You sorted everything first time. Next wave has one more lane!'}
+  else if(CG.bounces>=4&&lv>1){cc.lv[sub]=lv-1;lvMsg='Next wave has one lane less, so you can practise.'}
+  const news=ccWork(sub);save();
+  const o=$('ccover');o.classList.remove('hide');
+  o.innerHTML=`<div class="ccdone"><b>Wave ${CG.wave} sorted!</b><div class="ccst">${'<svg width="34" height="34"><use href="#star"/></svg>'.repeat(st)}</div><p>${clean?'Clean sorting: 2 stars.':'All sorted: 1 star. Sort with fewer bounces for 2.'}</p>${lvMsg?`<p>${ccE(lvMsg)}</p>`:''}${news.map(x=>`<p class="ccnews">${ccE(x)}</p>`).join('')}
+   <div class="row"><button class="btn b1" id="ccnext">Next wave</button><button class="btn b3" id="ccstop">Done</button></div></div>`;
+  ccBub(clean?'Beautiful sorting!':'All sorted. Every check made your brain stronger.','happy');say(clean?'Beautiful sorting!':'All sorted!');
+  $('ccnext').onclick=()=>ccNewWave();$('ccstop').onclick=()=>{CG=null;sub==='math'?window.startMath():shelf()};
+}
+function ccHow(){
+  if(!CG)return;CG.paused=true;const d=CG.deck,ls=CG.lanes;
+  const ex=ls.map(l=>{const it=d.items(l.cat,ls.map(x=>x.cat))[0];return {l,it}});
+  const card=(l,body)=>`<div class="ccex">${ccPic(CBY[l.cid],2)}<b>${ccE(l.cat.label)}</b>${body?`<span>${body}</span>`:''}</div>`;
+  const live=CG.mud.find(m=>m.st==='walk');
+  const steps=[{t:'Each critter guards one group. '+ls.map(l=>l.cat.desc).join(' '),html:`<div class="ccexs">${ls.map(l=>card(l,'')).join('')}</div>`},
+    {t:'Here is one of each.',html:`<div class="ccexs">${ex.map(({l,it})=>card(l,ccE(it.t))).join('')}</div>`},
+    {t:`Watch me: ${d.why(ex[0].it,ex[0].l.cat)}`,html:`<div class="ccexs">${card(ex[0].l,ccE(ex[0].it.t))}</div>`}];
+  if(live){const R=ls.find(l=>l.cat.k===live.it.cat);steps.push({t:`Now look at the Muddle with "${live.it.t}". Check it against each critter. Which group does it belong to? Drag it into that lane.`})}
+  else steps.push({t:'Drag each Muddle up or down into the lane of the right critter. Tap a Muddle to hear it, and tap a critter to hear what it guards.'});
+  reesWalk({title:'Let me show you how',steps,done:'Let me try',onDone:()=>{if(CG)CG.paused=false}});
+}
+function ccPointer(){
+  const cv=CG.cv;let drag=null;
+  const pt=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left),y:(e.clientY-r.top)}};
+  cv.addEventListener('pointerdown',e=>{if(!CG||CG.paused)return;const p=pt(e);
+    // tap a guard: hear what it guards
+    if(p.x<gX()*CG.W+10){const li=Math.floor(p.y/CG.H*CG.lanes.length),l=CG.lanes[li];if(l){ccBub(l.cat.desc,'help');say(l.cat.desc);l.zap=.25}return}
+    let best=null,bd=1e9;for(const m of CG.mud){if(m.st!=='walk'&&m.st!=='back')continue;const dx=m.x*CG.W-p.x,dy=m.y*CG.H-p.y,d=Math.hypot(dx,dy);if(d<bd){bd=d;best=m}}
+    if(best&&bd<Math.max(60,CG.H/CG.lanes.length*.6)&&!best.locked){drag={m:best,y0:p.y,t0:performance.now(),moved:false};best.hold=true;cv.setPointerCapture(e.pointerId)}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);if(Math.abs(p.y-drag.y0)>8)drag.moved=true;drag.m.y=Math.max(.02,Math.min(.98,p.y/CG.H))});
+  const up=e=>{if(!drag)return;const m=drag.m;m.hold=false;
+    if(!drag.moved&&performance.now()-drag.t0<400){say(m.it.say||m.it.t);m.slow=.8}
+    else{const n=CG.lanes.length;m.lane=Math.max(0,Math.min(n-1,Math.floor(m.y*n)));try{sfxTick()}catch(x){}}
+    drag=null};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+}
+let ccAC=null;const ccTone=(f,d,v)=>{try{if(!ccAC)ccAC=new (window.AudioContext||window.webkitAudioContext)();const a=ccAC,o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=v||.08;g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}};
+const sfxOk=()=>{ccTone(660,.15);setTimeout(()=>ccTone(880,.25),110)},sfxTick=()=>ccTone(420,.08,.05);
+/* drawing */
+function ccRR(x,c,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath();if(c){x.fillStyle=c;x.fill()}}
+function ccSym(x,k,cx,cy,s){const c=SYMC[k];x.fillStyle=c;x.beginPath();
+  if(k==='noun'){x.moveTo(cx,cy-s);x.lineTo(cx+s,cy+s*.8);x.lineTo(cx-s,cy+s*.8)}
+  else if(k==='adjective'){s*=.75;x.moveTo(cx,cy-s);x.lineTo(cx+s,cy+s*.8);x.lineTo(cx-s,cy+s*.8)}
+  else if(k==='pronoun'){x.moveTo(cx,cy-s*1.1);x.lineTo(cx+s*.55,cy+s*.8);x.lineTo(cx-s*.55,cy+s*.8)}
+  else if(k==='verb')x.arc(cx,cy,s*.9,0,7);
+  else if(k==='adverb')x.arc(cx,cy,s*.55,0,7);
+  else if(k==='preposition'){x.arc(cx,cy,s*.9,Math.PI,0);x.arc(cx,cy+s*.05,s*.9*0.7,0,Math.PI,true)}
+  else if(k==='conjunction'){x.rect(cx-s,cy-s*.3,s*2,s*.6)}
+  x.closePath();x.fill()}
+function ccMuddle(x,X,Y,r,m,lane){
+  const wob=Math.sin(m.wob)*r*.05,feet=Math.sin(m.wob*1.3)*r*.12;
+  x.save();if(m.st==='pop'){const k=1+m.pop*1.5;x.globalAlpha=Math.max(0,1-m.pop/.6);x.translate(X,Y);x.scale(k,k);x.translate(-X,-Y)}
+  x.fillStyle='rgba(0,0,0,.15)';x.beginPath();x.ellipse(X,Y+r*.95,r*.8,r*.18,0,0,7);x.fill();
+  x.fillStyle='#5b3fa8';x.beginPath();x.ellipse(X-r*.35+feet,Y+r*.8,r*.22,r*.14,0,0,7);x.ellipse(X+r*.35-feet,Y+r*.8,r*.22,r*.14,0,0,7);x.fill();
+  const body=m.big?'#7a4fd6':'#9a7be6';x.fillStyle=body;x.beginPath();
+  for(let i=0;i<10;i++){const a=i/10*Math.PI*2,rr=r*(1+.08*Math.sin(i*2.3+m.wob*.3));x.moveTo(X+Math.cos(a)*rr*.8+rr*.28,Y+wob+Math.sin(a)*rr*.75);x.arc(X+Math.cos(a)*rr*.8,Y+wob+Math.sin(a)*rr*.75,rr*.28,0,7)}x.fill();
+  x.beginPath();x.ellipse(X,Y+wob,r*.85,r*.78,0,0,7);x.fill();
+  if(m.big){x.fillStyle='#ffd23f';x.beginPath();x.moveTo(X-r*.4,Y-r*.6);x.lineTo(X-r*.4,Y-r*1.05);x.lineTo(X-r*.2,Y-r*.8);x.lineTo(X,Y-r*1.12);x.lineTo(X+r*.2,Y-r*.8);x.lineTo(X+r*.4,Y-r*1.05);x.lineTo(X+r*.4,Y-r*.6);x.closePath();x.fill()}
+  const ey=Y-r*.12+wob,look=m.st==='back'?r*.08:-r*.08;
+  x.fillStyle='#fff';x.beginPath();x.ellipse(X-r*.3,ey,r*.2,r*.24,0,0,7);x.ellipse(X+r*.3,ey,r*.2,r*.24,0,0,7);x.fill();
+  x.fillStyle='#1d1340';x.beginPath();x.arc(X-r*.3+look,ey+r*.04,r*.1,0,7);x.arc(X+r*.3+look,ey+r*.04,r*.1,0,7);x.fill();
+  x.strokeStyle='#1d1340';x.lineWidth=Math.max(2,r*.07);x.lineCap='round';x.beginPath();
+  if(m.st==='back')x.arc(X,Y+r*.42+wob,r*.16,Math.PI*1.1,Math.PI*1.9);else x.arc(X,Y+r*.22+wob,r*.18,Math.PI*.15,Math.PI*.85);x.stroke();
+  x.restore()}
+function ccSign(x,X,Y,it,grammar,fs){
+  x.save();x.font=`700 ${fs}px Andika, "Trebuchet MS", sans-serif`;
+  let parts=[{s:it.ctx?ccPlain(it.ctx):it.t,b:!it.ctx}];
+  if(it.ctx){const m=it.ctx.split('*');parts=[{s:m[0]},{s:m[1],b:1},{s:m[2]||''}]}
+  const wd=parts.reduce((a,p)=>a+x.measureText(p.s).width,0),pw=wd+fs*1.1,ph=fs*1.55;
+  let L0=X-pw/2;L0=Math.max(4,Math.min(CG.W-pw-4,L0));
+  x.fillStyle='rgba(0,0,0,.18)';ccRR(x,null,L0+2,Y+3,pw,ph,ph*.3);x.fill();
+  ccRR(x,'#fffaf0',L0,Y,pw,ph,ph*.3);x.strokeStyle='#5b3fa8';x.lineWidth=2.5;x.stroke();
+  let cx=L0+fs*.55;x.textBaseline='middle';x.textAlign='left';
+  for(const p of parts){x.fillStyle=p.b?'#12343a':'#7a8a8e';if(p.b&&it.ctx){x.fillStyle='#c2185b'}x.fillText(p.s,cx,Y+ph/2+1);
+    if(p.b&&it.ctx){const w=x.measureText(p.s).width;x.fillRect(cx,Y+ph-fs*.28,w,2.5)}cx+=x.measureText(p.s).width}
+  x.restore()}
+function ccDraw(){
+  const x=CG.x,W=CG.W,H=CG.H,n=CG.lanes.length,lh=H/n,gx=gX()*W;
+  x.clearRect(0,0,W,H);
+  for(let i=0;i<n;i++){x.fillStyle=i%2?'#bfe9a8':'#a9df8c';x.fillRect(0,i*lh,W,lh);
+    x.fillStyle='rgba(255,255,255,.25)';for(let k=0;k<8;k++){x.beginPath();x.arc(gx+((k*97+i*53)%(W-gx)),i*lh+lh*(.2+((k*37)%60)/100),3,0,7);x.fill()}}
+  x.fillStyle='#e9d6a7';x.fillRect(0,0,gx,H);
+  for(let i=0;i<n;i++){const l=CG.lanes[i],cy=i*lh+lh/2,cx=gx/2+(l.shake?Math.sin(l.shake*40)*6:0);
+    if(l.glow>0){x.fillStyle=`rgba(255,226,74,${.35+.25*Math.sin(performance.now()/150)})`;x.fillRect(0,i*lh,W,lh)}
+    x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,i*lh,gx,1);
+    const c=CBY[l.cid],e=ccItem(c).e,im=ccImg(e),sz=Math.min(lh*.5,gx*.62,70);
+    if(l.zap>0){x.strokeStyle='#ffd23f';x.lineWidth=6;x.beginPath();x.arc(cx,cy-sz*.25,sz*.62,0,7);x.stroke()}
+    const iy=cy-sz*.25-sz/2,f=ccItem(c).f;if(im.complete&&im.naturalWidth){if(f&&'filter' in x)x.filter=f;x.drawImage(im,cx-sz/2,iy,sz,sz);x.filter='none'}else{x.font=`${sz*.8}px serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(e,cx,cy-sz*.25)}
+    if(l.shake>0){x.fillStyle='#ff5a5f';x.font='700 22px Fredoka,sans-serif';x.textAlign='center';x.fillText('✋',cx+sz*.45,iy+8)}
+    // badge with the group
+    const fs=Math.max(13,Math.min(20,lh*.16));x.font=`700 ${fs}px Fredoka,sans-serif`;const lab=l.cat.label,lw=Math.min(gx-8,x.measureText(lab).width+(l.cat.sym?fs*1.3:0)+14),by=cy+sz*.3;
+    ccRR(x,'#0b5d66',cx-lw/2,by,lw,fs*1.5,fs*.5);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+    if(l.cat.sym){x.fillStyle='#fffaf0';ccRR(x,'#fffaf0',cx-lw/2+4,by+3,fs*1.15,fs*1.5-6,4);ccSym(x,l.cat.k,cx-lw/2+4+fs*.58,by+fs*.75,fs*.42);x.fillStyle='#fff';x.fillText(lab,cx+fs*.6,by+fs*.78,lw-fs*1.4)}
+    else x.fillText(lab,cx,by+fs*.78,lw-8)}
+  x.strokeStyle='rgba(11,93,102,.35)';x.setLineDash([6,8]);x.lineWidth=2;x.beginPath();x.moveTo(gx+4,0);x.lineTo(gx+4,H);x.stroke();x.setLineDash([]);
+  const r=Math.max(14,Math.min(lh*.23,34));
+  const order=CG.mud.slice().sort((a,b)=>(a.hold?1:0)-(b.hold?1:0));
+  for(const m of order){const X=m.x*W,Y=m.y*H,rr=m.big?r*1.3:r;
+    if(m.hold){x.strokeStyle='rgba(11,93,102,.5)';x.lineWidth=3;x.setLineDash([4,6]);x.beginPath();x.moveTo(0,Math.floor(m.y*n)*lh+lh/2);x.lineTo(W,Math.floor(m.y*n)*lh+lh/2);x.stroke();x.setLineDash([])}
+    const fs=Math.max(14,Math.min(24,lh*.17))*(CG.deck.grammar?.85:1),ph=fs*1.55,top=Y-lh/2+3,Yb=Math.min(Y+lh/2-rr*1.05,top+ph+rr*.7);
+    ccMuddle(x,X,Yb,rr,m);
+    if(m.st!=='pop')ccSign(x,X,Math.max(top,Yb-rr*.75-ph),m.it,CG.deck.grammar,fs);
+    if(m.big&&CG.bossQ){x.fillStyle='#fff';x.font='700 13px Fredoka,sans-serif';x.textAlign='center';x.fillText(`${CG.bossQ.stack.length} to go`,X,Yb+rr*.55)}}
+  for(const p of CG.parts){x.globalAlpha=Math.max(0,p.life);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,4,0,7);x.fill()}x.globalAlpha=1;
+  // progress
+  x.fillStyle='rgba(0,0,0,.25)';ccRR(x,null,W-112,H-30,104,22,11);x.fill();x.fillStyle='#fff';x.font='700 14px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(`${CG.caught} / ${CG.total} sorted`,W-60,H-18.5);
+}
+
+/* ---------- Critter nest: eggs, critters, cards ---------- */
+const EGGC={read:['#2ab3a6','#0b5d66'],math:['#ff9b3d','#c0560f']};
+const eggSVG=(sub,crack,cls)=>{const [a,b]=EGGC[sub];const k=Math.min(3,crack||0);
+  return `<svg class="ccegg ${cls||''}" viewBox="0 0 100 120"><ellipse cx="50" cy="114" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><path d="M50 6C28 6 12 44 12 72c0 24 17 40 38 40s38-16 38-40C88 44 72 6 50 6z" fill="${a}"/>
+   <path d="M50 6C28 6 12 44 12 72c0 10 3 18 8 25C16 60 30 22 50 14z" fill="rgba(255,255,255,.25)"/>
+   ${sub==='read'?`<text x="50" y="78" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="26" fill="#fffaf0">Aa</text>`:`<text x="50" y="78" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="#fffaf0">1+2</text>`}
+   <circle cx="30" cy="44" r="5" fill="${b}" opacity=".5"/><circle cx="70" cy="52" r="6" fill="${b}" opacity=".5"/><circle cx="62" cy="96" r="5" fill="${b}" opacity=".5"/>
+   ${k>=1?`<path d="M30 40l8 6-5 6 7 5" stroke="#3a2a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:''}${k>=2?`<path d="M70 70l-7 5 6 5-6 6" stroke="#3a2a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:''}${k>=3?`<path d="M42 100l6-6 4 5 6-6" stroke="#3a2a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:''}</svg>`};
+function ccNest(from,tab){
+  CG=null;const cc=ccP();ccSync();tab=tab||'nest';
+  const back=()=>from==='math'?window.startMath():shelf();
+  const seg=`<div class="seg" style="align-self:center"><button data-cct="nest" aria-pressed="${tab==='nest'}">Nest</button><button data-cct="cards" aria-pressed="${tab==='cards'}">Cards</button></div>`;
+  let body='';
+  if(tab==='nest'){
+    const eg=ccEgg();
+    if(eg){const [id,e]=eg,c=cc.cnt[e.sub],w=c.w-e.w0,need=GOAL[0];
+      body+=`<div class="card ccmain">${eggSVG(e.sub,Math.min(3,w),'wig')}<div><h3>Your ${e.sub==='read'?'reading':'math'} egg</h3><p>${ccE(ccNext(e))}.</p><div class="ccprog"><i style="width:${Math.min(100,w/need*100)}%"></i></div><p class="note" style="text-align:left">It only grows when you finish ${e.sub==='read'?'reading':'math'} work, Critter Guard waves count too.</p></div></div>`}
+    else{const free=CRIT.filter(c=>!cc.eggs[c.id]);
+      if(free.length)body+=`<h3 class="wsec">Choose an egg to look after</h3><p class="note" style="text-align:left;margin:0">A reading egg grows with reading work. A math egg grows with math work. What is inside is a surprise!</p><div class="cceggs">${['read','math'].map(s=>free.some(c=>c.sub===s)?`<button class="work ccpick" data-egg="${s}">${eggSVG(s,0)}<b>${s==='read'?'Reading egg':'Math egg'}</b><span>${free.filter(c=>c.sub===s).length} critters left to find</span></button>`:'').join('')}</div>`;
+      else body+=`<p class="note">You found every critter. Amazing!</p>`}
+    const hs=ccHatched();
+    body+=`<h3 class="wsec">Your critters</h3>`+(hs.length?`<div class="cccrits">${hs.map(({c,e})=>`<div class="cccrit">${ccPic(c,e.tier)}<b>${ccE(c.nm)} the ${ccE(c.an)}</b><span class="cctier">${'★'.repeat(e.tier)}${'☆'.repeat(4-e.tier)}</span><span>${ccE(ccNext(e))}</span></div>`).join('')}</div>`:`<p class="note" style="text-align:left">No critters yet. Look after an egg and it will hatch.</p>`);
+    if(cc.news.length)body=`<div class="ccnewsbox">${cc.news.map(x=>`<p>${ccE(x)}</p>`).join('')}</div>`+body;
+    cc.news=[];save();
+  }else{
+    const hs=ccHatched(),cards=[];
+    for(const {c,e} of hs)for(let k=0;k<4;k++)cards.push({c,k,open:k<e.tier,read:(cc.read[c.id]||0)>k,next:(cc.read[c.id]||0)===k&&k<e.tier});
+    body+=hs.length>=2?`<button class="btn b2" id="ccmatch" style="align-self:center">Match the cards</button>`:'';
+    body+=cards.length?`<div class="cccards">${cards.map(x=>x.open?`<button class="cccard${x.read?'':' new'}" data-c="${x.c.id}" data-k="${x.k}" ${!x.read&&!x.next?'disabled':''}>${ccPic(x.c,x.k+1)}<b>${ccE(x.c.an)}</b><span>${x.read?ccE(ccPlain(ccFacts(x.c)[x.k])):x.next?'New card! Tap to read':'Read the card before it first'}</span></button>`
+      :`<div class="cccard lock"><span class="ccq">?</span><b>${ccE(x.c.an)}</b><span>Grows at ${x.k+1} ★</span></div>`).join('')}</div>`:`<p class="note">Cards come with your critters. Hatch an egg first.</p>`;
+  }
+  gShow(`<section class="gs">${gTop('Critter nest')}${seg}${body}${gRees('ccnb')}</section>`);
+  document.querySelectorAll('#gscreen .gback').forEach(b=>b.onclick=back);
+  $('ccnb').textContent=tab==='nest'?(ccEgg()?'Finish work to keep your egg warm.':'Which egg would you like to look after?'):'Every card has a real fact to read.';
+  const gs=$('gscreen');
+  gs.querySelectorAll('[data-cct]').forEach(b=>b.onclick=()=>ccNest(from,b.dataset.cct));
+  gs.querySelectorAll('[data-egg]').forEach(b=>b.onclick=()=>{const s=b.dataset.egg,free=CRIT.filter(c=>!cc.eggs[c.id]&&c.sub===s),c=rnd(free),n=cc.cnt[s];
+    cc.eggs[c.id]={sub:s,w0:n.w,t0:n.t,tier:0};save();say('You chose a '+(s==='read'?'reading':'math')+' egg. Finish work to keep it warm!');mood('happy');ccNest(from)});
+  gs.querySelectorAll('.cccard[data-c]').forEach(b=>b.onclick=()=>ccCard(from,CBY[b.dataset.c],+b.dataset.k));
+  const mb=$('ccmatch');if(mb)mb.onclick=()=>ccMatch(from);
+}
+window.ccNest=ccNest;
+function ccCard(from,c,k){
+  const cc=ccP(),fact=ccFacts(c)[k],isNew=(cc.read[c.id]||0)===k,plain=ccPlain(fact);
+  const key=ccMark(fact),gap=ccE(fact.split('*')[0])+'<span class="gap"></span>'+ccE(fact.split('*')[2]||'');
+  const others=[...new Set(CRIT.flatMap(x=>ccFacts(x).map(ccMark)))].filter(w=>w.toLowerCase()!==key.toLowerCase());
+  const opts=shuffle([key,...pick(others,2)]);
+  // step 1: read the card (it can be heard); step 2: the card is covered and one word is missing
+  gShow(`<section class="gs">${gTop(c.nm+' the '+c.an)}<div class="card cccardbig">${ccPic(c,k+1,'big')}<p class="ccfact" id="ccfact">${ccE(plain)}</p>
+    <button class="hear" id="cchear"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/></svg>Hear it</button>
+    <div id="ccq">${isNew?`<button class="btn b1" id="ccread" style="width:100%">I have read it</button>`:''}</div><div id="ccafter"></div></div>${gRees('cccb')}</section>`);
+  document.querySelectorAll('#gscreen .gback').forEach(b=>b.onclick=()=>ccNest(from,'cards'));
+  $('cccb').textContent=isNew?'Read the card carefully. Then I will hide one word.':'Tap Hear it to listen again.';
+  let asking=false;
+  $('cchear').onclick=()=>say(asking?plain.replace(key,'hmm'):plain);
+  if(!isNew)return;let miss=0;
+  $('ccread').onclick=()=>{asking=true;$('ccfact').innerHTML=gap;$('cccb').textContent='Which word was on the card?';say('Which word was on the card?');
+    $('ccq').innerHTML=`<div class="opts" id="ccopts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${ccE(o)}</button>`).join('')}</div>`;
+    $('ccopts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+      if(opts[+b.dataset.i]===key){b.classList.add('ok');$('ccopts').querySelectorAll('.opt').forEach(x=>x.disabled=true);asking=false;
+        cc.read[c.id]=k+1;const st=miss<=1;if(st)gStar(1);save();$('ccfact').textContent=plain;say(plain);mood('happy');
+        $('cccb').textContent=st?'Yes! The card is in your album, and you earned a star.':'Yes! The card is in your album now.';
+        $('ccafter').innerHTML=`<button class="btn b1" id="ccback" style="width:100%">Back to my cards</button>`;$('ccback').onclick=()=>ccNest(from,'cards')}
+      else{miss++;shake(b);mood('think');lockFor($('ccopts'),1500);
+        if(miss>=2){$('ccfact').textContent=plain;asking=false;const m='Here is the card again. Read it, then choose the word.';$('cccb').textContent=m;say(m);setTimeout(()=>{if(document.getElementById('ccfact')&&!$('ccopts').querySelector('.ok')){$('ccfact').innerHTML=gap;asking=true}},4000)}
+        else{const m=`Put that word in the gap and read the sentence. Is that what the card said about the ${c.an}?`;$('cccb').textContent=m;say(m)}}}};
+}
+/* Montessori three-part cards: pictures, labels, then check with the control cards */
+function ccMatch(from){
+  const hs=shuffle(ccHatched()).slice(0,4).map(x=>x.c);if(hs.length<2)return ccNest(from,'cards');
+  const labels=shuffle(hs.map(c=>c.an)),place={};let sel=null,checks=0;
+  const draw=(checked)=>{
+    gShow(`<section class="gs">${gTop('Match the cards')}<p class="note" style="margin:0">Tap a name, then tap its picture. When all names are placed, check with the control cards.</p>
+     <div class="ccmrow">${hs.map((c,i)=>`<button class="ccm" data-p="${i}">${ccPic(c,2)}<span class="ccml${checked&&place[i]!=null?(labels[place[i]]===c.an?' ok':' no'):''}">${place[i]!=null?ccE(labels[place[i]]):'&nbsp;'}</span></button>`).join('')}</div>
+     <div class="ccmlabels">${labels.map((l,j)=>Object.values(place).includes(j)?'':`<button class="tile ccl${sel===j?' sel':''}" data-l="${j}">${ccE(l)}</button>`).join('')}</div>
+     ${Object.keys(place).length===hs.length?`<button class="btn b1" id="ccchk" style="align-self:center">Check with the control cards</button>`:''}
+     <div id="ccctrl"></div>${gRees('ccmb')}</section>`);
+    document.querySelectorAll('#gscreen .gback').forEach(b=>b.onclick=()=>ccNest(from,'cards'));
+    $('ccmb').textContent=checked?'':'Say each name out loud as you place it.';
+    const gs=$('gscreen');
+    gs.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{sel=+b.dataset.l;say(labels[sel]);draw()});
+    gs.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const i=+b.dataset.p;if(sel!=null){for(const k in place)if(place[k]===sel)delete place[k];place[i]=sel;sel=null;draw()}else if(place[i]!=null){delete place[i];draw()}});
+    const ck=$('ccchk');if(ck)ck.onclick=()=>{checks++;
+      const wrong=hs.map((c,i)=>labels[place[i]]!==c.an?i:-1).filter(i=>i>=0);
+      $('ccctrl').innerHTML=`<div class="ccmrow ctrl">${hs.map(c=>`<div class="ccm">${ccPic(c,2)}<span class="ccml ok">${ccE(c.an)}</span></div>`).join('')}</div>`;
+      if(!wrong.length){const st=checks<=2;if(st)gStar(1);$('ccmb').textContent=st?'All matched! You checked your own work. One star.':'All matched! Well done.';say('All matched!');mood('happy');
+        ck.outerHTML=`<button class="btn b2" id="ccagain" style="align-self:center">Back to my cards</button>`;$('ccagain').onclick=()=>ccNest(from,'cards')}
+      else{const m=`Compare with the control cards. ${wrong.length===1?'One name is':wrong.length+' names are'} not in the right place yet.`;$('ccmb').textContent=m;say(m);mood('think');
+        wrong.forEach(i=>{const s=gs.querySelectorAll('.ccml')[i];if(s)s.classList.add('no')});
+        setTimeout(()=>{wrong.forEach(i=>delete place[i]);draw()},2600)}};
+  };
+  draw();
+}
+
+/* ---------- boss trials: the Muddle King on every Hero trial ---------- */
+const BT={on:false};
+const kingSVG=(friend)=>`<svg viewBox="0 0 120 110" class="ccking${friend?' friend':''}"><ellipse cx="60" cy="104" rx="38" ry="5" fill="rgba(0,0,0,.2)"/>
+ <path d="M20 70c-6-26 14-50 40-50s46 24 40 50c-3 16-18 30-40 30S23 86 20 70z" fill="${friend?'#ff9ed2':'#6c46c9'}"/>
+ <circle cx="24" cy="54" r="9" fill="${friend?'#ff9ed2':'#6c46c9'}"/><circle cx="96" cy="54" r="9" fill="${friend?'#ff9ed2':'#6c46c9'}"/>
+ <path d="M36 26l4-18 10 12 10-16 10 16 10-12 4 18z" fill="#ffd23f" stroke="#c99700" stroke-width="2"/>
+ <ellipse cx="46" cy="58" rx="8" ry="10" fill="#fff"/><ellipse cx="74" cy="58" rx="8" ry="10" fill="#fff"/><circle cx="47" cy="60" r="4" fill="#1d1340"/><circle cx="73" cy="60" r="4" fill="#1d1340"/>
+ ${friend?'<path d="M46 78q14 12 28 0" stroke="#1d1340" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="36" cy="72" r="5" fill="#ff5a8a" opacity=".5"/><circle cx="84" cy="72" r="5" fill="#ff5a8a" opacity=".5"/>':'<path d="M48 82q12-8 24 0" stroke="#1d1340" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 46l14 5M82 46l-14 5" stroke="#1d1340" stroke-width="4" stroke-linecap="round"/>'}</svg>`;
+function btTeam(){const cc=ccP();return cc.team.filter(id=>cc.eggs[id]&&(cc.eggs[id].tier||0)>=1).slice(0,3)}
+function btStart(sub,need){
+  BT.on=true;BT.sub=sub;BT.need=need;BT.hits=0;BT.done={};BT.missed=false;BT.qd=false;BT.who=0;
+  btMount();
+}
+function btMount(){
+  btUnmount(true);if(!BT.on)return;
+  const host=BT.sub==='read'?$('game'):$('math'),ref=BT.sub==='read'?$('card'):$('mxplay');if(!host||!ref)return;
+  const el=document.createElement('div');el.id='ccboss';el.className='ccboss';
+  const team=btTeam().map(id=>{const e=ccP().eggs[id];return `<span class="btm">${ccPic(CBY[id],e.tier)}</span>`}).join('');
+  el.innerHTML=`<div class="btteam"><span class="btm">${heroSVG(P().avatar,'bthero')}</span><span class="btm"><svg viewBox="0 0 200 200" class="btrees"><use href="#rees"/></svg></span>${team}</div><div class="btzap" id="btzap"></div><div class="btboss"><div class="btpips" id="btpips"></div><div id="btking">${kingSVG(false)}</div></div>`;
+  host.insertBefore(el,ref);btPips();
+}
+function btUnmount(keep){const el=$('ccboss');if(el)el.remove();if(!keep)BT.on=false}
+function btPips(){const p=$('btpips');if(!p)return;p.innerHTML=Array.from({length:BT.need},(_,i)=>`<i class="${i<BT.need-BT.hits?'on':''}"></i>`).join('');
+  const k=$('btking');if(k&&BT.hits>=BT.need&&!k.dataset.f){k.dataset.f=1;k.innerHTML=kingSVG(true)}}
+function btHit(){if(!BT.on)return;BT.hits++;const ms=[...document.querySelectorAll('#ccboss .btm')];const m=ms.length?ms[BT.who++%ms.length]:null;
+  if(m){m.classList.remove('jump');void m.offsetWidth;m.classList.add('jump')}
+  const z=$('btzap');if(z){z.classList.remove('go');void z.offsetWidth;z.classList.add('go')}
+  const k=$('btking');if(k){k.classList.remove('ouch');void k.offsetWidth;k.classList.add('ouch')}
+  setTimeout(btPips,350)}
+function btEndNote(passed,host){
+  const need=Math.max(0,BT.need-BT.hits);const el=document.createElement('div');el.className='ccendnote';
+  el.innerHTML=`<div class="btend">${kingSVG(passed)}<p>${passed?'The Muddle King is your friend now! Your team was brilliant.':`The Muddle King still needs ${need} more ${need===1?'hit':'hits'}. Practise, then come back with your team.`}</p></div>`;
+  const row=host.querySelector('.row');host.insertBefore(el,row||null)}
+/* team picker before a trial */
+function btPick(sub,go){
+  const cc=ccP(),hs=ccHatched();let team=btTeam();
+  const draw=()=>{let el=$('ccpick');if(!el){el=document.createElement('div');el.id='ccpick';el.className='walk';document.body.appendChild(el)}
+    el.innerHTML=`<div class="win" role="dialog" aria-modal="true"><div class="ccpickh">${kingSVG(false)}<div><b class="wtt">Hero trial: the Muddle King</b><p>Every answer you get right the first time is a hit. Break all the shield pips to pass the trial.</p></div></div>
+      ${hs.length?`<p><b>Choose up to 3 critters for your team</b></p><div class="ccteam">${hs.map(({c,e})=>`<button class="ccteamb${team.includes(c.id)?' on':''}" data-t="${c.id}">${ccPic(c,e.tier)}<span>${ccE(c.nm)}</span></button>`).join('')}</div>`:`<p>You and Rees go together this time. Hatch critters in the Critter nest and they can join your team.</p>`}
+      <div class="wbtns"><button class="btn b3" id="ccpx">Not now</button><button class="btn b1" id="ccpgo">Start the trial</button></div></div>`;
+    el.classList.remove('hide');
+    el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const id=b.dataset.t;if(team.includes(id))team=team.filter(x=>x!==id);else if(team.length<3)team.push(id);else{toast('Your team has 3 critters already.');return}draw()});
+    $('ccpx').onclick=()=>{el.remove()};$('ccpgo').onclick=()=>{cc.team=team;save();el.remove();go()}};
+  draw();say('Every answer you get right the first time is a hit. Choose your team!');
+}
+/* reading trial hits: one per question, only for a first try */
+$('card').addEventListener('click',()=>{if(!BT.on||BT.sub!=='read'||!S.test)return;
+  if(S.done&&!BT.done[S.i]){BT.done[S.i]=1;if(!S.tried)btHit()}});
+/* math trial hits: the answer area shows a Next button when a question is finished; a lock means a miss came first */
+$('mxans').addEventListener('click',e=>{if(!BT.on||BT.sub!=='math')return;
+  if(e.target.closest('#mxnext')){BT.missed=false;BT.qd=false;return}
+  if($('mxans').classList.contains('locked'))BT.missed=true;
+  if(!BT.qd&&$('mxnext')){BT.qd=true;if(!BT.missed)btHit()}});
+
+/* ---------- hooks: shelf cards, trial picker, end screens ---------- */
+const RT={},MX={test:false};
+document.addEventListener('click',e=>{
+  const rt=e.target.closest('#works [data-w="test"]'),mt2=e.target.closest('#mxworks [data-w="test"]'),mp=e.target.closest('#mxworks [data-w="practice"]');
+  if(mp){MX.test=false;return}
+  const b=rt||mt2;if(!b||b.dataset.ccok)return;
+  e.stopPropagation();e.preventDefault();
+  btPick(rt?'read':'math',()=>{
+    if(rt){RT.wasTop=stageOf()===maxStage()}else{const m=P().math||{};MX.test=true;MX.wasTop=!m.max||m.cur===m.max}
+    b.dataset.ccok=1;b.click();delete b.dataset.ccok});
+},true);
+const card=(k,pv,t1,t2)=>`<button class="work gm ccw" data-cc="${k}"><div class="pv">${pv}</div><b>${ccE(t1)}</b><span>${ccE(t2)}</span></button>`;
+function ccCards(where){
+  const box=$(where==='read'?'works':'mxworks');if(!box||box.querySelector('[data-cc]'))return;
+  const eg=ccEgg(),hs=ccHatched().length;
+  const nest=card('nest',eg?eggSVG(eg[1].sub,0,'mini'):'🥚','Critter nest',eg?'Your egg grows with every finished work':hs?`${hs} critter${hs>1?'s':''} and their fact cards`:'Choose an egg and help it hatch');
+  const guard=card('guard',where==='read'?'🦊':'🦓',where==='read'?'Critter Guard: words':'Critter Guard: numbers',where==='read'?'Sort the Muddles to the critters that guard each word group':'Sort the Muddles to the critters that guard each number group');
+  if(where==='read'){const rew=[...box.querySelectorAll('.wsec')][1];if(rew){rew.insertAdjacentHTML('beforebegin',guard);box.insertAdjacentHTML('beforeend',nest)}else box.insertAdjacentHTML('beforeend',guard+nest)}
+  else box.insertAdjacentHTML('beforeend',`<h3 class="wsec">Math games</h3>${guard}<h3 class="wsec">Your rewards</h3>${nest}`);
+  box.querySelectorAll('[data-cc]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();b.dataset.cc==='nest'?ccNest(where):ccGuard(where)});
+}
+let lastShown='';
+const _show=show;
+show=function(id){
+  const prev=lastShown;lastShown=id;_show(id);
+  try{
+    if(id!=='gscreen'&&CG)CG=null;
+    if(id==='shelf')ccCards('read');
+    if(id==='mxshelf'){ccCards('math');MX.test=false;btUnmount()}
+    if(id==='game'){if(S.test){if(prev!=='game'||!BT.on)btStart('read',PASS);else btMount()}else btUnmount()}
+    else if(id==='math'){if(MX.test){if(prev!=='math'||!BT.on)btStart('math',5);else btMount()}else btUnmount()}
+    else if(id==='end'){
+      const host=$('end');host.querySelectorAll('.ccendnote').forEach(x=>x.remove());let news=[];
+      if(S.test){const passed=S.score>=PASS;if(BT.on)btEndNote(passed,host);if(passed&&RT.wasTop)news=ccTrial('read')}
+      else news=ccWork('read');
+      btUnmount();ccEndNews(host,news,'read')}
+    else if(id==='mxend'){
+      const host=$('mxend');host.querySelectorAll('.ccendnote').forEach(x=>x.remove());let news=[];
+      if(MX.test){const passed=$('mxendt').textContent!==MT[L()].notyet;if(BT.on)btEndNote(passed,host);if(passed&&MX.wasTop)news=ccTrial('math')}
+      else news=ccWork('math');
+      btUnmount();ccEndNews(host,news,'math')}
+    else if(id!=='game'&&id!=='math')btUnmount();
+  }catch(err){console.warn('critters',err)}
+};
+function ccEndNews(host,news,sub){
+  const eg=ccEgg();let line='';
+  if(news.length)line=news.join(' ');else if(eg&&eg[1].sub===sub)line='Your egg is warmer. '+ccNext(eg[1])+'.';
+  if(!line)return;const el=document.createElement('div');el.className='ccendnote';el.innerHTML=`<p class="ccnews">${ccE(line)}</p>`;
+  const row=host.querySelector('.row');host.insertBefore(el,row||null)}
+}
+/* ===== critters: end ===== */
 /* ---------- start ---------- */
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 function boot(data){restore(data&&data.p?data:load());home()}
