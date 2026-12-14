@@ -1,0 +1,87 @@
+/* ===== geo css: begin ===== */
+.acts4 .bworld{grid-column:auto}
+.bgeo{background:#2e9e5a;color:#fff}
+.gmap{display:block;width:100%;height:auto;border-radius:14px;touch-action:manipulation}
+.gmap .gcont{stroke:#3a3a3a;stroke-width:.8}
+.gmap .gctry{fill:#e9dfc4;stroke:#8a7a5a;stroke-width:.5}
+.gmap .gbg{fill:#dcd6c8;stroke:#a89f8a;stroke-width:.8}
+.gmap .gpc{fill:#e9dfc4;stroke:#6b5a3a;stroke-width:1}
+.gmap .glock{opacity:.85}
+.gmap .glat,.gmap .glon{stroke:rgba(11,93,102,.35);stroke-width:1}
+.gmap .eq,.gmap .pm{stroke:#ff5a5f;stroke-width:2}
+.gmap .glab{font:600 13px Fredoka,sans-serif;fill:#0b5d66}
+.gmap .ghit{fill:#1fae6b!important}
+.gmap .gglow,.gmap .gslotp.gglow{animation:gglow 1s ease-in-out infinite;stroke:#ff5a5f!important;stroke-width:3!important}
+.gmap .gglowc{fill:rgba(255,90,95,.18);stroke:#ff5a5f;stroke-width:4;animation:gglow 1s ease-in-out infinite}
+.gmap .gring{animation:gring .9s ease-out forwards}
+@keyframes gglow{50%{opacity:.45}}
+@keyframes gring{to{opacity:0;r:34}}
+.gmap .gslotp{fill:rgba(255,255,255,.55);stroke:#5a6a72;stroke-width:1;stroke-dasharray:3 2}
+.gmap .gslotp.in{stroke:#333;stroke-dasharray:none}
+.gfind,.gboardw,.gatlas{background:#9fd3f0;border-radius:14px;overflow:hidden}
+.gfind{cursor:crosshair}
+.gtrayp{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:center;padding:6px;background:var(--soft);border-radius:16px;min-height:64px}
+.gpiece{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;border-radius:12px;background:var(--panel);box-shadow:0 3px 0 rgba(0,0,0,.15);touch-action:none;position:relative;z-index:1}
+.gpiece svg{display:block;overflow:visible;pointer-events:none}
+.gpiece i{font:600 13px Fredoka,sans-serif;font-style:normal}
+.gpiece.gdrag,.gsortc.gdrag,.glabel.gdrag{z-index:50;opacity:.92;box-shadow:0 10px 20px rgba(0,0,0,.3);background:transparent}
+.gpiece.gdrag i{opacity:0}
+.gpe{font-size:1em}
+.gform{width:100%;max-width:180px;height:auto;display:block;border-radius:10px}
+.gfig{display:flex;justify-content:center}
+.gfig .gform{max-width:220px}
+.gfig.wide{display:block}
+.gflag{height:56px;width:auto;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.25);display:block}
+.gflag.big{height:110px}
+.gsortc{align-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--soft);border-radius:20px;padding:12px 20px;font-size:64px;touch-action:none;cursor:grab;min-width:160px}
+.gsortc b{font:600 22px Fredoka,sans-serif}
+.gsortc .gform{width:140px}
+.gbins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gbin{min-height:130px;border-radius:20px;border:4px dashed var(--bc);background:color-mix(in srgb,var(--bc) 14%,var(--panel));display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px}
+.gbin b{font:600 22px Fredoka,sans-serif;color:var(--bc)}
+.gbin .gin{display:flex;flex-wrap:wrap;gap:4px;font-size:26px;justify-content:center}
+.gbin .gin i{font-style:normal}
+.gbin.okb,.gslot.okb{border-style:solid;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--panel))}
+.gbin.glow{animation:gglow 1s ease-in-out infinite}
+.gtpc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.gpc3{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--soft);border-radius:16px;padding:10px}
+.gpp{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-height:80px;justify-content:center}
+.gcn{font:600 18px Fredoka,sans-serif;text-align:center}
+.gslot{min-height:48px;width:100%;border-radius:12px;border:3px dashed var(--deep);background:var(--panel);font:600 17px Fredoka,sans-serif;padding:4px 6px}
+.gslot.full{border-style:solid}
+.gslot.no{border-color:#ff5a5f;background:#ffe1e1}
+.gctl{font:600 13px Fredoka,sans-serif;background:#fff4c2;border:1px solid #c99700;border-radius:8px;padding:1px 8px;color:#12343a}
+.gctl.hide{display:none}
+.gtray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.glabel{min-height:48px;border-radius:14px;background:var(--panel);border:3px solid var(--deep);font:600 18px Fredoka,sans-serif;padding:6px 14px;box-shadow:0 4px 0 var(--deep);touch-action:none}
+.glabel.on{background:var(--deep);color:var(--deepink)}
+.gdefs{background:var(--soft);border-radius:14px;padding:8px 14px}
+.gdefs p{margin:4px 0}
+.ggridw{display:flex;gap:10px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.ggrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,300px);aspect-ratio:1;border:3px solid #0b5d66;border-radius:10px;background:#dff3d2;overflow:hidden}
+.ggrid span{border:1px solid rgba(11,93,102,.25);display:grid;place-items:center;font-size:clamp(20px,6vw,34px)}
+.gcomp{width:78px;height:78px}
+.gscale{font:600 14px Fredoka,sans-serif;display:flex;flex-direction:column;align-items:center}
+.gscale i{display:block;width:56px;height:8px;background:repeating-linear-gradient(90deg,#12343a 0 28px,#fff 28px 56px);border:1px solid #12343a}
+.gfact{font-size:19px;line-height:1.5;margin:0}
+.ghab{background:color-mix(in srgb,var(--hc) 25%,var(--panel))}
+.ghabp{display:flex;justify-content:center;gap:10px;font-size:72px}
+.glegend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px}
+.glegend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.gatlas .gcont.gdone{stroke:#fff;stroke-width:2}
+.gpin text{pointer-events:none}
+.gboss{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:20px;padding:8px 12px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.gteam{display:flex;align-items:center;gap:4px;font-size:34px;flex:1}
+.gteam svg{width:48px;height:48px}
+.gbname{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.gbname b{font:600 17px Fredoka,sans-serif}
+.gpips{display:flex;gap:4px}
+.gpips i{width:14px;height:14px;border-radius:50%;background:#ddd;border:2px solid #8fa3b8}
+.gpips i.on{background:#8fa3b8}
+.gmud{width:86px;height:72px;flex:none}
+.gmud.ouch{animation:shake .35s}
+.gendboss{display:flex;justify-content:center}
+.gendboss .gmud{width:120px;height:100px}
+.gpar select{font:inherit;padding:4px;border-radius:8px}
+.pulse{animation:gglow 1s ease-in-out infinite}
+/* ===== geo css: end ===== */
