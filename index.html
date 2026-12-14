@@ -433,6 +433,15 @@ button.cccrit{position:relative;cursor:pointer;font:inherit;color:inherit}button
 .ccpic.cclion svg{width:1.3em;height:1.36em;display:block}.ccpic.cclion.t3::after,.ccpic.cclion.t4::after{content:none}.ccpic.cclion.t0 svg{opacity:.5}
 .ccpic.cclion.t4{filter:drop-shadow(0 0 4px #ffd23f)}.ccpic.cclion.t1 svg,.ccpic.cclion.t0 svg{width:1.8em;height:1.88em}
 .cccrit .ccteamtag{top:auto;bottom:-8px}
+.gifth{display:flex;gap:12px;align-items:center}.gifth svg{width:80px;height:96px;flex:none}.gifth p{margin:4px 0 0}
+.gslots{display:flex;gap:10px;justify-content:center;margin:14px 0}.gslot{width:56px;height:64px;border-radius:14px;border:3px dashed #c9b27a;display:grid;place-items:center;font:700 40px Andika,sans-serif;background:#fffaf0}
+.gslot.on{border-style:solid;border-color:#ffd23f}.gslot.v,.gtile.v{color:#1e5bd8}.gslot.c,.gtile.c{color:#d62828}
+.gtiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:10px}.gtile{width:58px;height:62px;border-radius:14px;border:0;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18);font:700 38px Andika,sans-serif;cursor:pointer}
+.gtile.used{opacity:.25}.gtile.hint{outline:4px solid #ffd23f;animation:ghint 1s ease-in-out infinite}@keyframes ghint{50%{box-shadow:0 0 0 8px rgba(255,210,63,.5),0 4px 0 rgba(0,0,0,.18)}}.gtile.shake{animation:gshake .4s}
+@keyframes gshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.gopen,.greveal{display:grid;place-items:center}.gopen svg{width:120px;height:144px;animation:gwob .5s ease-in-out 3}.greveal svg{width:200px;height:210px;animation:gpop .6s ease-out}
+@keyframes gwob{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}@keyframes gpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+#ccgift .wbtns{display:flex;gap:10px;justify-content:center;flex-wrap:nowrap}#ccgift .wbtns .btn{flex:1;max-width:240px;white-space:nowrap}#ccgift .win>.wtt,#ccgift .win>p{text-align:center;display:block}
 /* ===== critters css: end ===== */
 /* ===== geo css: begin ===== */
 .acts4 .bworld{grid-column:auto}
@@ -3476,10 +3485,11 @@ const ccEggW=e=>e.leg?ccTotW()-(e.w0||0):ccCnt(e.sub).w-(e.w0||0);
 const ccEggK=e=>e.leg?'gold':e.sub;
 const ccFree=sub=>CRIT.filter(c=>!ccP().eggs[c.id]&&!c.legend&&(!sub||c.sub===sub));
 const EMP=sub=>ccP().beat[sub+':'+sFn(sub,'levels',9)];
-/* the gold egg: beat a top-level boss in reading AND maths, 3 bosses in all */
-function ccGold(){const cc=ccP();if(cc.eggs.pinklion)return null;const r=ccCnt('read').t,m=ccCnt('math').t;
-  if(r<1||m<1||r+m<3)return null;cc.eggs.pinklion={sub:'math',leg:1,w0:ccTotW(),t0:0,tier:0};save();
-  return 'A GOLD egg appeared! Rosie the pink lion, the most powerful critter, is inside. It hatches after 3 more works.'}
+/* Rosie is Rhys's own critter (Arnold, Dec 14): only his profile gets the gold egg, by spelling his favourite animal. Bosses no longer drop it. */
+const RHYS_MODE='little';
+const ccRhysMode=()=>{try{for(const m of ['little','big']){const a=S.p[m]&&S.p[m].avatar;if(a&&/^\s*rh?ys\s*$/i.test(a.name||''))return m}}catch(x){}return RHYS_MODE};
+const ccIsRhys=()=>S.mode===ccRhysMode();
+function ccGold(){return null}
 const ccEggs=()=>Object.entries(ccP().eggs).filter(([id,e])=>!(e.tier||0));
 const ccEgg=()=>ccEggs()[0];
 function ccFindEgg(sub,why){const cc=ccP(),free=ccFree(sub);if(!free.length)return null;
@@ -3847,7 +3857,7 @@ function ccNest(from,tab){
   let body='';
   if(tab==='nest'){
     const egs=ccEggs();
-    body+=`<div class="card ccloop"><b>How your quest works</b><span>📖 Finish reading or math work: you find eggs, eggs hatch, and every work trains your team.</span><span>⚔️ Beat the boss of your level in the Hero trial: your team grows stronger and the boss drops a new egg.</span><span>🎓 Teach your critters skills with a short lesson.</span><span>👑 Beat level bosses in reading and in maths (3 in all) to find the gold egg of Rosie the pink lion, the most powerful critter.</span></div>`;
+    body+=`<div class="card ccloop"><b>How your quest works</b><span>📖 Finish reading or math work: you find eggs, eggs hatch, and every work trains your team.</span><span>⚔️ Beat the boss of your level in the Hero trial: your team grows stronger and the boss drops a new egg.</span><span>🎓 Teach your critters skills with a short lesson.</span></div>`;
     egs.forEach(([id,e])=>{const w=ccEggW(e);
       body+=`<div class="card ccmain">${eggSVG(ccEggK(e),Math.min(3,w),'wig')}<div><h3>${e.leg?'The gold egg':'Your '+sName(e.sub)+' egg'}</h3><p>${ccE(ccNext(e))}.</p><div class="ccprog"><i style="width:${Math.min(100,w/HATCH*100)}%"></i></div><p class="note" style="text-align:left">It warms up when you finish ${e.leg?'any':sName(e.sub)} work. Critter Guard waves count too.</p></div></div>`});
     if(!egs.some(([id,e])=>!e.leg)){const free=ccFree();
@@ -4103,7 +4113,7 @@ show=function(id){
   try{
     if(id!=='gscreen'&&CG)CG=null;
     if(id==='home')questHome();
-    if(id==='world')questWorld();
+    if(id==='world'){questWorld();clearTimeout(ccGiftT);ccGiftT=setTimeout(ccGiftWait,400)}
     if(id==='shelf'){ccCards('read');questBar('read')}
     if(id==='mxshelf'){ccCards('math');questBar('math');MX.test=false;btUnmount()}
     if(id==='game'){if(S.test&&S.work==='test'){if(prev!=='game'||!BT.on)btStart('read',PASS);else btMount()}else btUnmount()}
@@ -4142,6 +4152,41 @@ function questWorld(){const sec=$('world');if(!sec)return;sec.querySelectorAll('
   sec.querySelectorAll('.questw [data-qw]').forEach(b=>b.onclick=()=>{const k=b.dataset.qw;try{W3.close()}catch(x){}
     if(k==='nest')return ccNest('world');const f=SUBJ[k]&&SUBJ[k].back;if(k==='read'){try{if(needPlace()){S.place=null;S.work='place';return start()}}catch(x){}}
     f?f():shelf()})}
+/* ---------- Rhys's gold egg: spell your favourite animal (moveable alphabet tiles, blue vowels, red consonants) ---------- */
+let ccGiftT=0;
+function ccGiftWait(){const cc=ccP();
+  if(!ccIsRhys()){const e=cc.eggs.pinklion;if(e&&!(e.tier>=1)){delete cc.eggs.pinklion;save()}return}
+  if(cc.eggs.pinklion||ccGiftWait.later||$('world').classList.contains('hide')||$('ccgift'))return;
+  if(document.getElementById('welc')||document.getElementById('ccpick')){ccGiftT=setTimeout(ccGiftWait,700);return}
+  ccRhysGift()}
+function ccRhysGift(){
+  const W='lion',extra=shuffle(['a','t','m','e','s','r']).slice(0,3),tiles=shuffle(W.split('').concat(extra));let pos=0,miss=0;
+  const nm=(P().avatar&&P().avatar.name)||'Rhys';
+  const el=document.createElement('div');el.id='ccgift';el.className='walk';document.body.appendChild(el);
+  const tileH=()=>tiles.map((l,i)=>`<button class="gtile ${'aeiou'.includes(l)?'v':'c'}" data-i="${i}">${l}</button>`).join('');
+  el.innerHTML=`<div class="win" role="dialog" aria-modal="true"><div class="gifth">${eggSVG('gold',0,'wig')}<div><b class="wtt">A gold egg, just for you!</b><p>Something very special is inside. Spell your favourite animal to open it. It says <b>roar</b>!</p></div></div>
+    <div class="gslots">${W.split('').map((_,i)=>`<span class="gslot" data-s="${i}"></span>`).join('')}</div>
+    <div class="gtiles">${tileH()}</div>
+    <div class="wbtns"><button class="btn b3" id="gxl">Later</button><button class="btn b2" id="ghear">🔊 Hear the word</button></div></div>`;
+  say(`Hello ${nm}! I found a gold egg, just for you. Something very special is inside. Can you spell your favourite animal? It says roar!`);mood('help',4000);
+  $('gxl').onclick=()=>{ccGiftWait.later=1;el.remove()};
+  $('ghear').onclick=()=>say('lion');
+  el.querySelectorAll('.gtile').forEach(b=>b.onclick=()=>{if(b.disabled||pos>=W.length)return;const l=tiles[+b.dataset.i];
+    if(l===W[pos]){b.disabled=true;b.classList.add('used');const sl=el.querySelector(`[data-s="${pos}"]`);sl.textContent=l;sl.className='gslot on '+('aeiou'.includes(l)?'v':'c');pos++;miss=0;
+      el.querySelectorAll('.gtile.hint').forEach(x=>x.classList.remove('hint'));
+      if(pos===W.length)setTimeout(ccGiftOpen,500);else say(l)}
+    else{miss++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');mood('think',1500);
+      say(miss>=2?`Listen: lion. Which letter comes next?`:`Say it slowly: l, i, o, n. Which sound comes next?`);
+      if(miss>=2){const nb=[...el.querySelectorAll('.gtile')].find(x=>!x.disabled&&tiles[+x.dataset.i]===W[pos]);if(nb)nb.classList.add('hint')}}});
+  function ccGiftOpen(){const cc=ccP();
+    cc.eggs.pinklion={sub:'math',leg:1,w0:ccTotW()-HATCH,t0:0,tier:0};const news=ccSync();save();
+    const box=el.querySelector('.win');box.innerHTML=`<div class="gopen">${eggSVG('gold',3,'wig')}</div><b class="wtt">Lion! You spelled it!</b>`;
+    say('Lion! You spelled it! Look, the egg is cracking!');mood('happy',3000);
+    setTimeout(()=>{box.innerHTML=`<div class="greveal">${lionSVG(1)}</div><b class="wtt">Meet Rosie the pink lion!</b><p>She is your very own critter. Only you have her! Train her with every work you finish, beat bosses together, and one day she becomes a Legend.</p><div class="wbtns"><button class="btn b1" id="gok">Hello, Rosie!</button></div>`;
+      say(`Meet Rosie the pink lion! She is your very own critter, ${nm}. Only you have her. Train her, and one day she becomes a Legend!`);
+      $('gok').onclick=()=>{el.remove();try{world()}catch(x){questWorld()}}},1800)}
+}
+window.ccRhysGift=ccRhysGift;
 /* ---------- public API for other subjects (geography) ---------- */
 window.CCX={
   work:sub=>ccWork(sub),
