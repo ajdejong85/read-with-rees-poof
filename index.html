@@ -430,6 +430,9 @@ button.cccrit{position:relative;cursor:pointer;font:inherit;color:inherit}button
 .questw button{flex:0 0 auto;display:flex;align-items:center;gap:6px;border:0;border-radius:18px;padding:4px 10px;background:rgba(255,255,255,.92);color:#12343a;box-shadow:0 3px 0 rgba(0,0,0,.15);min-height:48px;cursor:pointer;font:inherit}
 .questw .qwteam{background:linear-gradient(90deg,#e7f7ff,#efe6ff)}.questw .qcrit .ccpic{font-size:24px}.questw .qegg svg{width:26px;height:32px}
 .qwb svg{width:40px;height:36px}.qwb span{display:flex;flex-direction:column;text-align:left;line-height:1.1}.qwb b{font:600 14px Fredoka,sans-serif}.qwb i{font-style:normal;font-size:13px}.qwb.beat{background:#fff0f7}
+.ccpic.cclion svg{width:1.3em;height:1.36em;display:block}.ccpic.cclion.t3::after,.ccpic.cclion.t4::after{content:none}.ccpic.cclion.t0 svg{opacity:.5}
+.ccpic.cclion.t4{filter:drop-shadow(0 0 4px #ffd23f)}.ccpic.cclion.t1 svg,.ccpic.cclion.t0 svg{width:1.8em;height:1.88em}
+.cccrit .ccteamtag{top:auto;bottom:-8px}
 /* ===== critters css: end ===== */
 /* ===== geo css: begin ===== */
 .acts4 .bworld{grid-column:auto}
@@ -3354,6 +3357,7 @@ const ccE=s=>esc(s);
 const ccP=()=>{const p=P();if(!p.cc)p.cc={};const c=p.cc;
   c.eggs=c.eggs||{};c.lv=c.lv||{};c.cnt=c.cnt||{read:{w:0,t:0},math:{w:0,t:0}};c.read=c.read||{};c.team=c.team||[];c.news=c.news||[];c.waves=c.waves||{read:0,math:0};c.beat=c.beat||{};return c};
 const ccCnt=sub=>{const c=ccP();return c.cnt[sub]||(c.cnt[sub]={w:0,t:0})};
+
 /* subject registry: reading and math by default; other subjects (geography) join with CCX.addSubject */
 const SUBJ={
  read:{name:'reading',egg:['#2ab3a6','#0b5d66'],mark:'Aa',glyph:'📖',levels:()=>9,lvl:()=>ccReadStage(),top:()=>maxStage(),back:()=>shelf()},
@@ -3399,13 +3403,34 @@ const CRIT=[
  {id:'horse',nm:'Dash',an:'horse',sub:'math',
   little:['A horse can run *fast*.','A baby horse is a *foal*.','Horses eat *hay* and grass.','Horses can *sleep* standing up.'],
   big:['A horse\'s height is measured in *hands*. One hand is 4 inches, about 10 centimetres.','A foal can *walk* within about an hour of being born.','Horses have the biggest *eyes* of any land mammal.','Horses can sleep standing up because their legs can *lock* in place.']},
- {id:'pinklion',nm:'Rosie',an:'lion',sub:'math',
+ {id:'pinklion',nm:'Rosie',an:'pink lion',sub:'math',legend:1,
   little:['A lion is a big *cat*.','A lion can *roar*.','Lions live in a *group*.','Rosie is *pink* because she is a critter from your world.'],
   big:['Lions are the only big cats that live in groups, called *prides*.','A lion\'s *roar* can be heard up to 8 kilometres away.','Lions sleep or rest for up to 20 *hours* a day.','Real lions are golden brown. Rosie is *pink* because she comes from your own world.']}
 ];
 const CBY=Object.fromEntries(CRIT.map(c=>[c.id,c]));
 const ccItem=c=>BYID[c.id]||{e:c.e||'🥚',f:''};
-const ccPic=(c,tier,cls)=>{const it=ccItem(c);const e=c.id==='babydragon'&&tier>=3?'🐉':it.e;
+/* Rosie the pink lion, the most powerful critter: her own drawing for each level (Arnold approved the sample on Dec 14) */
+let lionN=0;
+function lionSVG(t){t=Math.max(1,Math.min(4,t||1));const body='#ff8fc8',dark='#e0559e',belly='#ffd3ea',mane=['#ff6fb5','#ff6fb5','#f04c9d','#e8368f'][t-1],mane2='#ffb3dc';
+  const s=[0,.8,.86,.94,1][t],maneR=[0,0,44,57,64][t],id='lau'+(++lionN);let g='';
+  if(t===4){g+=`<defs><radialGradient id="${id}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3a0" stop-opacity=".95"/><stop offset=".6" stop-color="#ffd23f" stop-opacity=".45"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="95" r="95" fill="url(#${id})"/>`;
+    for(let i=0;i<12;i++){const a=i*Math.PI/6,P=(r,d)=>`${(100+r*Math.cos(a+d)).toFixed(1)} ${(95+r*Math.sin(a+d)).toFixed(1)}`;g+=`<path d="M${P(70,0)} L${P(92,.08)} L${P(92,-.08)}Z" fill="#ffd23f" opacity=".7"/>`}}
+  g+=`<g transform="translate(100 120) scale(${s}) translate(-100 -120)"><ellipse cx="100" cy="196" rx="62" ry="8" fill="rgba(0,0,0,.15)"/>`;
+  g+=`<path d="M150 160 C185 150 182 112 168 104" stroke="${body}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="167" cy="101" r="10" fill="${t>=2?mane:dark}"/>`;
+  g+=`<ellipse cx="110" cy="158" rx="52" ry="34" fill="${body}"/><ellipse cx="104" cy="166" rx="30" ry="20" fill="${belly}"/>`;
+  for(const x of [72,96,124,146])g+=`<rect x="${x-10}" y="166" width="20" height="30" rx="10" fill="${body}"/><ellipse cx="${x}" cy="194" rx="12" ry="6" fill="${belly}"/>`;
+  if(maneR){const n=14;let d='';for(let i=0;i<=n*2;i++){const a=i*Math.PI/n,r=i%2?maneR:maneR*.8;d+=(i?'L':'M')+(78+r*Math.cos(a)).toFixed(1)+' '+(92+r*Math.sin(a)).toFixed(1)}
+    g+=`<path d="${d}Z" fill="${mane}"/><circle cx="78" cy="92" r="${(maneR*.72).toFixed(1)}" fill="${mane2}" opacity=".55"/>`}
+  g+=`<circle cx="52" cy="62" r="13" fill="${body}"/><circle cx="52" cy="62" r="7" fill="${dark}"/><circle cx="104" cy="62" r="13" fill="${body}"/><circle cx="104" cy="62" r="7" fill="${dark}"/>`;
+  g+=`<circle cx="78" cy="94" r="34" fill="${body}"/><ellipse cx="78" cy="108" rx="20" ry="14" fill="${belly}"/>`;
+  for(const x of [64,92])g+=`<circle cx="${x}" cy="88" r="7.5" fill="#2b1838"/><circle cx="${x+2.5}" cy="85.5" r="2.6" fill="#fff"/>`;
+  if(t===1)g+=`<circle cx="56" cy="102" r="5" fill="${dark}" opacity=".35"/><circle cx="100" cy="102" r="5" fill="${dark}" opacity=".35"/>`;
+  g+=`<path d="M72 100 h12 l-6 7z" fill="#a8326f"/><path d="M78 107 q-6 8 -12 3 M78 107 q6 8 12 3" stroke="#a8326f" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  if(t>=3)g+=`<path d="M60 76 l8 3 M96 76 l-8 3" stroke="#a8326f" stroke-width="3" stroke-linecap="round"/>`;
+  if(t===4)g+=`<path d="M56 50 L62 26 L72 42 L78 20 L84 42 L94 26 L100 50Z" fill="#ffd23f" stroke="#c99400" stroke-width="2.5" stroke-linejoin="round"/><circle cx="78" cy="20" r="4" fill="#7ad3ff"/><circle cx="62" cy="26" r="3.5" fill="#ff4d6d"/><circle cx="94" cy="26" r="3.5" fill="#ff4d6d"/><path d="M120 128 l6 -10 6 10 -6 10z" fill="#fff6b0"/><path d="M146 140 l4 -7 4 7 -4 7z" fill="#fff6b0"/>`;
+  return `<svg viewBox="0 0 200 210" aria-label="Rosie the pink lion">${g}</g></svg>`}
+window.lionSVG=lionSVG;
+const ccPic=(c,tier,cls)=>{if(c&&c.legend)return `<span class="ccpic cclion t${tier||0} ${cls||''}">${lionSVG(tier||1)}</span>`;const it=ccItem(c);const e=c.id==='babydragon'&&tier>=3?'🐉':it.e;
   return `<span class="ccpic t${tier||0} ${cls||''}" style="${it.f?'filter:'+it.f:''}">${e}</span>`};
 const ccAge=()=>S.mode==='little'?'little':'big';
 const ccFacts=c=>c[ccAge()];
@@ -3418,14 +3443,17 @@ const HATCH=3;                       // works in the egg's subject to hatch
 const LVX=[0,0,5,5,12];              // training needed for level 1..4
 const LVB=[0,0,0,1,2];               // bosses beaten with the critter in the team
 const TEAMN=3;
-function ccMigrate(){const cc=ccP();if(cc.v>=2)return;cc.v=2;cc.beat=cc.beat||{};
+function ccMigrate(){const cc=ccP();if(cc.v===2){cc.v=3;const e=cc.eggs.pinklion;if(e){e.leg=1;if(!(e.tier>=1))e.w0=ccTotW()-ccEggW({sub:e.sub,w0:e.w0})}save()}if(cc.v>=2)return;cc.v=2;cc.beat=cc.beat||{};
   for(const id in cc.eggs){const e=cc.eggs[id],c=ccCnt(e.sub),w=c.w-(e.w0||0);
     if((e.tier||0)>=1){e.xp=Math.max(0,w-HATCH);e.boss=Math.max(0,c.t-(e.t0||0))}}
   if(!cc.team.length)cc.team=Object.keys(cc.eggs).filter(id=>(cc.eggs[id].tier||0)>=1).slice(0,TEAMN);save()}
-function ccTier(e){if(!e.hat&&!(e.tier>=1)){const c=ccCnt(e.sub);return c.w-e.w0>=HATCH?1:0}
+function ccTier(e){if(!e.hat&&!(e.tier>=1))return ccEggW(e)>=HATCH?1:0;
+  if(e.leg){let k=1;if((e.xp||0)>=8)k=2;if(k>=2&&(e.boss||0)>=5)k=3;if(k>=3&&EMP('read')&&EMP('math'))k=4;return Math.max(k,e.tier||1)}
   let k=1;while(k<4&&(e.xp||0)>=LVX[k+1]&&(e.boss||0)>=LVB[k+1])k++;return k}
 function ccNext(e){const k=ccTier(e),sw=sName(e.sub);
-  if(k===0){const n=Math.max(0,HATCH-(ccCnt(e.sub).w-e.w0));return `${n} more ${sw} ${n===1?'work':'works'} to hatch`}
+  if(k===0){const n=Math.max(0,HATCH-ccEggW(e));return `${n} more ${e.leg?'':sw+' '}${n===1?'work':'works'} to hatch`}
+  if(e.leg&&k<4){if(k===1)return `Level 2: ${Math.max(0,8-(e.xp||0))} more training`;if(k===2)return `Level 3: beat ${Math.max(0,5-(e.boss||0))} more level bosses with Rosie in your team`;
+    return `Legend: beat the Muddle Emperor in reading${EMP('read')?' (done!)':''} and in maths${EMP('math')?' (done!)':''}`}
   if(k>=4)return 'Level 4, fully trained. It shines!';
   const nx=Math.max(0,LVX[k+1]-(e.xp||0)),nb=Math.max(0,LVB[k+1]-(e.boss||0));
   if(nx&&nb)return `Level ${k+1}: ${nx} more training and beat ${nb===1?'a boss':nb+' bosses'} together`;
@@ -3443,22 +3471,31 @@ function ccSync(){const cc=ccP(),p=P(),out=[];
   for(const id in cc.eggs)if((cc.eggs[id].tier||0)>=1)ccTag(id);
   if(out.length){cc.news=out.concat(cc.news).slice(0,4)}save();return out}
 let ccJust=[];
+const ccTotW=()=>SKEYS().reduce((a,k)=>a+ccCnt(k).w,0);
+const ccEggW=e=>e.leg?ccTotW()-(e.w0||0):ccCnt(e.sub).w-(e.w0||0);
+const ccEggK=e=>e.leg?'gold':e.sub;
+const ccFree=sub=>CRIT.filter(c=>!ccP().eggs[c.id]&&!c.legend&&(!sub||c.sub===sub));
+const EMP=sub=>ccP().beat[sub+':'+sFn(sub,'levels',9)];
+/* the gold egg: beat a top-level boss in reading AND maths, 3 bosses in all */
+function ccGold(){const cc=ccP();if(cc.eggs.pinklion)return null;const r=ccCnt('read').t,m=ccCnt('math').t;
+  if(r<1||m<1||r+m<3)return null;cc.eggs.pinklion={sub:'math',leg:1,w0:ccTotW(),t0:0,tier:0};save();
+  return 'A GOLD egg appeared! Rosie the pink lion, the most powerful critter, is inside. It hatches after 3 more works.'}
 const ccEggs=()=>Object.entries(ccP().eggs).filter(([id,e])=>!(e.tier||0));
 const ccEgg=()=>ccEggs()[0];
-function ccFindEgg(sub,why){const cc=ccP(),free=CRIT.filter(c=>!cc.eggs[c.id]&&c.sub===sub);if(!free.length)return null;
+function ccFindEgg(sub,why){const cc=ccP(),free=ccFree(sub);if(!free.length)return null;
   const c=rnd(free),n=ccCnt(sub);cc.eggs[c.id]={sub,w0:n.w,t0:n.t,tier:0};save();return `${why} You found a ${sName(sub)} egg! It hatches after ${HATCH} ${sName(sub)} works.`}
 /* every finished work: warm eggs, train the team, and find a new egg when none is warming in this subject */
 function ccWork(sub){const cc=ccP();ccMigrate();ccCnt(sub).w++;const out=[];
   const tr=ccTeam().map(id=>{const e=cc.eggs[id];e.xp=(e.xp||0)+1;return CBY[id].nm});
   if(tr.length)out.push(`Training: ${tr.join(', ')} +1.`);
   out.push(...ccSync());
-  if(!ccEggs().some(([id,e])=>e.sub===sub)){const f=ccFindEgg(sub,'');if(f)out.push(f.trim())}
-  else{const eg=ccEggs().find(([id,e])=>e.sub===sub);if(eg&&!out.some(x=>/hatched/.test(x)))out.push(`Egg: ${ccNext(eg[1])}.`)}
+  if(!ccEggs().some(([id,e])=>e.sub===sub&&!e.leg)){const f=ccFindEgg(sub,'');if(f)out.push(f.trim())}
+  else{const eg=ccEggs().find(([id,e])=>e.sub===sub&&!e.leg);if(eg&&!out.some(x=>/hatched/.test(x)))out.push(`Egg: ${ccNext(eg[1])}.`)}
   return out}
 /* passing a Hero trial = beating that level's boss; at the top level it also counts for the team and drops an egg */
 function ccTrial(sub,lvl,top){const cc=ccP();ccMigrate();cc.beat[sub+':'+lvl]=1;const out=[];
   if(top){ccCnt(sub).t++;ccTeam().forEach(id=>{const e=cc.eggs[id];e.boss=(e.boss||0)+1});
-    const f=ccFindEgg(sub,`${bossFor(sub,lvl).nm} dropped an egg!`);if(f)out.push(f)}
+    const f=ccFindEgg(sub,`${bossFor(sub,lvl).nm} dropped an egg!`);if(f)out.push(f);const gd=ccGold();if(gd)out.push(gd)}
   out.push(...ccSync());return out}
 /* one boss per level: all Muddles, each with its own name and colours */
 const BOSSES=[['Mumble Muddle','#6c46c9','#ffd23f'],['Smudge Muddle','#3f7fd9','#ffd23f'],['Tangle Muddle','#2e9e6a','#ff8a3d'],['Fog Muddle','#7a8a99','#ffffff'],['Jumble Muddle','#d9534f','#ffd23f'],
@@ -3797,7 +3834,7 @@ function ccDraw(){
 }
 
 /* ---------- Critter nest: eggs, critters, cards ---------- */
-const eggSVG=(sub,crack,cls)=>{const [a,b]=(SUBJ[sub]&&SUBJ[sub].egg)||['#9a8cff','#4b3db0'];const mk=esc((SUBJ[sub]&&SUBJ[sub].mark)||'');const k=Math.min(3,crack||0);
+const eggSVG=(sub,crack,cls)=>{const [a,b]=sub==='gold'?['#ffcf33','#b8860b']:(SUBJ[sub]&&SUBJ[sub].egg)||['#9a8cff','#4b3db0'];const mk=sub==='gold'?'★':esc((SUBJ[sub]&&SUBJ[sub].mark)||'');const k=Math.min(3,crack||0);
   return `<svg class="ccegg ${cls||''}" viewBox="0 0 100 120"><ellipse cx="50" cy="114" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><path d="M50 6C28 6 12 44 12 72c0 24 17 40 38 40s38-16 38-40C88 44 72 6 50 6z" fill="${a}"/>
    <path d="M50 6C28 6 12 44 12 72c0 10 3 18 8 25C16 60 30 22 50 14z" fill="rgba(255,255,255,.25)"/>
    <text x="50" y="78" text-anchor="middle" font-family="${sub==='read'?'Andika':'Fredoka'},sans-serif" font-weight="700" font-size="${mk.length>3?18:24}" fill="#fffaf0">${mk}</text>
@@ -3810,10 +3847,10 @@ function ccNest(from,tab){
   let body='';
   if(tab==='nest'){
     const egs=ccEggs();
-    body+=`<div class="card ccloop"><b>How your quest works</b><span>📖 Finish reading or math work: you find eggs, eggs hatch, and every work trains your team.</span><span>⚔️ Beat the boss of your level in the Hero trial: your team grows stronger and the boss drops a new egg.</span><span>🎓 Teach your critters skills with a short lesson.</span></div>`;
-    egs.forEach(([id,e])=>{const w=ccCnt(e.sub).w-e.w0;
-      body+=`<div class="card ccmain">${eggSVG(e.sub,Math.min(3,w),'wig')}<div><h3>Your ${sName(e.sub)} egg</h3><p>${ccE(ccNext(e))}.</p><div class="ccprog"><i style="width:${Math.min(100,w/HATCH*100)}%"></i></div><p class="note" style="text-align:left">It warms up when you finish ${sName(e.sub)} work. Critter Guard waves count too.</p></div></div>`});
-    if(!egs.length){const free=CRIT.filter(c=>!cc.eggs[c.id]);
+    body+=`<div class="card ccloop"><b>How your quest works</b><span>📖 Finish reading or math work: you find eggs, eggs hatch, and every work trains your team.</span><span>⚔️ Beat the boss of your level in the Hero trial: your team grows stronger and the boss drops a new egg.</span><span>🎓 Teach your critters skills with a short lesson.</span><span>👑 Beat level bosses in reading and in maths (3 in all) to find the gold egg of Rosie the pink lion, the most powerful critter.</span></div>`;
+    egs.forEach(([id,e])=>{const w=ccEggW(e);
+      body+=`<div class="card ccmain">${eggSVG(ccEggK(e),Math.min(3,w),'wig')}<div><h3>${e.leg?'The gold egg':'Your '+sName(e.sub)+' egg'}</h3><p>${ccE(ccNext(e))}.</p><div class="ccprog"><i style="width:${Math.min(100,w/HATCH*100)}%"></i></div><p class="note" style="text-align:left">It warms up when you finish ${e.leg?'any':sName(e.sub)} work. Critter Guard waves count too.</p></div></div>`});
+    if(!egs.some(([id,e])=>!e.leg)){const free=ccFree();
       if(free.length)body+=`<h3 class="wsec">Choose an egg to look after</h3><p class="note" style="text-align:left;margin:0">Or just finish a work: you will find an egg on the way. What is inside is a surprise!</p><div class="cceggs">${SKEYS().map(s=>free.some(c=>c.sub===s)?`<button class="work ccpick" data-egg="${s}">${eggSVG(s,0)}<b>${sCap(s)} egg</b><span>${free.filter(c=>c.sub===s).length} critters left to find</span></button>`:'').join('')}</div>`;
       else body+=`<p class="note">You found every critter. Amazing!</p>`}
     const hs=ccHatched();
@@ -3836,7 +3873,7 @@ function ccNest(from,tab){
   $('ccnb').textContent=tab==='nest'?(ccEgg()?'Every work you finish warms your egg and trains your team.':'Which egg would you like to look after?'):tab==='boss'?'Which boss will you beat next?':'Every card has a real fact to read.';
   const gs=$('gscreen');
   gs.querySelectorAll('[data-cct]').forEach(b=>b.onclick=()=>ccNest(from,b.dataset.cct));
-  gs.querySelectorAll('[data-egg]').forEach(b=>b.onclick=()=>{const s=b.dataset.egg,free=CRIT.filter(c=>!cc.eggs[c.id]&&c.sub===s),c=rnd(free),n=ccCnt(s);
+  gs.querySelectorAll('[data-egg]').forEach(b=>b.onclick=()=>{const s=b.dataset.egg,free=ccFree(s),c=rnd(free),n=ccCnt(s);
     cc.eggs[c.id]={sub:s,w0:n.w,t0:n.t,tier:0};save();say('You chose a '+sName(s)+' egg. Finish work to keep it warm!');mood('happy');ccNest(from)});
   gs.querySelectorAll('[data-crit]').forEach(b=>b.onclick=()=>ccCritter(from,b.dataset.crit));
   gs.querySelectorAll('.cccard[data-c]').forEach(b=>b.onclick=()=>ccCard(from,CBY[b.dataset.c],+b.dataset.k));
@@ -4017,7 +4054,7 @@ function btPick(sub,go,lvl){
 function questHTML(sub,compact){
   const cc=ccP();ccMigrate();const team=ccTeam(),lvl=ccLvl(sub),bs=bossFor(sub,lvl),beat=cc.beat[sub+':'+lvl],eg=ccEggs().find(([id,e])=>e.sub===sub)||ccEgg();
   const tm=team.length?team.map(id=>{const e=cc.eggs[id];return `<span class="qcrit">${ccPic(CBY[id],e.tier)}<i>L${e.tier}</i></span>`}).join(''):`<span class="qempty">No critters yet</span>`;
-  const egg=eg?`<span class="qegg">${eggSVG(eg[1].sub,Math.min(3,ccCnt(eg[1].sub).w-eg[1].w0),'mini')}<i>${ccE(ccNext(eg[1]))}</i></span>`:'';
+  const egg=eg?`<span class="qegg">${eggSVG(ccEggK(eg[1]),Math.min(3,ccEggW(eg[1])),'mini')}<i>${ccE(ccNext(eg[1]))}</i></span>`:'';
   return `<div class="quest${compact?' small':''}" data-q="${sub}"><div class="qteam"><b>Team</b><div>${tm}</div></div>${egg}<button class="qboss" data-qb="${sub}">${kingSVG(!!beat,bs)}<span><b>${ccE(bs.nm)}</b><i>${beat?'Beaten! Level '+lvl+' boss':'Boss of level '+lvl}</i></span></button></div>`}
 function questBar(sub){const sec=$(sub==='read'?'shelf':'mxshelf');if(!sec)return;sec.querySelectorAll('.quest').forEach(x=>x.remove());
   const top=sec.querySelector('.top');top.insertAdjacentHTML('afterend',questHTML(sub));
@@ -4053,7 +4090,7 @@ const card=(k,pv,t1,t2)=>`<button class="work gm ccw" data-cc="${k}"><div class=
 function ccCards(where){
   const box=$(where==='read'?'works':'mxworks');if(!box||box.querySelector('[data-cc]'))return;
   const eg=ccEgg(),hs=ccHatched().length;
-  const nest=card('nest',eg?eggSVG(eg[1].sub,0,'mini'):'🥚','Critter nest',eg?'Your egg grows with every finished work':hs?`${hs} critter${hs>1?'s':''} and their fact cards`:'Choose an egg and help it hatch');
+  const nest=card('nest',eg?eggSVG(ccEggK(eg[1]),0,'mini'):'🥚','Critter nest',eg?'Your egg grows with every finished work':hs?`${hs} critter${hs>1?'s':''} and their fact cards`:'Choose an egg and help it hatch');
   const guard=card('guard',where==='read'?'🦊':'🦓',where==='read'?'Critter Guard: words':'Critter Guard: numbers',where==='read'?'Sort the Muddles to the critters that guard each word group':'Sort the Muddles to the critters that guard each number group');
   if(where==='read'){const rew=[...box.querySelectorAll('.wsec')][1];if(rew){rew.insertAdjacentHTML('beforebegin',guard);box.insertAdjacentHTML('beforeend',nest)}else box.insertAdjacentHTML('beforeend',guard+nest)}
   else box.insertAdjacentHTML('beforeend',`<h3 class="wsec">Math games</h3>${guard}<h3 class="wsec">Your rewards</h3>${nest}`);
@@ -4099,7 +4136,7 @@ function ccHomeOK(id){const c=CBY[id];if(!c||typeof window.geoHome!=='function')
 function questWorld(){const sec=$('world');if(!sec)return;sec.querySelectorAll('.questw').forEach(x=>x.remove());
   const cc=ccP();ccMigrate();const team=ccTeam(),egs=ccEggs();
   const tm=team.length?team.map(id=>`<span class="qcrit">${ccPic(CBY[id],cc.eggs[id].tier)}<i>L${cc.eggs[id].tier}</i></span>`).join(''):`<span class="qempty">No critters yet</span>`;
-  const eg=egs.map(([id,e])=>`<span class="qegg" title="${ccE(ccNext(e))}">${eggSVG(e.sub,Math.min(3,ccCnt(e.sub).w-e.w0),'mini')}</span>`).join('');
+  const eg=egs.map(([id,e])=>`<span class="qegg" title="${ccE(ccNext(e))}">${eggSVG(ccEggK(e),Math.min(3,ccEggW(e)),'mini')}</span>`).join('');
   const bs=SKEYS().map(sub=>{const l=ccLvl(sub),b=bossFor(sub,l),bt=cc.beat[sub+':'+l];return `<button class="qwb${bt?' beat':''}" data-qw="${sub}">${kingSVG(!!bt,b)}<span><b>${ccE(sCap(sub))}</b><i>${bt?'Beaten!':ccE(b.nm)}</i></span></button>`}).join('');
   sec.querySelector('.top').insertAdjacentHTML('afterend',`<div class="questw"><button class="qwteam" data-qw="nest">${tm}${eg}</button>${bs}</div>`);
   sec.querySelectorAll('.questw [data-qw]').forEach(b=>b.onclick=()=>{const k=b.dataset.qw;try{W3.close()}catch(x){}
