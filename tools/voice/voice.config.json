@@ -18,16 +18,11 @@
   ],
   "sample_lines": {
     "en": [
-      "Hello, I'm Rees Poof.",
-      "Take your time.",
-      "You found it.",
-      "Which word goes with the picture?",
-      "Listen, then tap the word you hear.",
-      "You found a treasure chest!",
-      "cat",
-      "dog",
-      "sun",
-      "fox"
+      "Welcome, Hero!",
+      "I'm Professor Rees Poof.",
+      "To defeat the bosses, you need to grow your critter habitat and level up your critters.",
+      "Every reading and maths work makes them stronger!",
+      "Timber!"
     ],
     "nl": []
   },

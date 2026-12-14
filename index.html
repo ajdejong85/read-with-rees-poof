@@ -881,6 +881,9 @@ function mathParts(t,lang){try{const M=MT[lang];if(!M||!/^\d/.test(t))return nul
     if(m){let k=1;return bits.map(b=>/^#[ABC]$/.test(b)?m[k++]:b)}}}catch(e){}return null}
 function say(t,o){if(t==null)return;t=String(t);const lang=L()==='nl'?'nl':'en';loadClips(lang);
   const ix=CLIP.ix[lang],has=x=>ix.has(clipId(lang,x));let parts=clipUnits(t);
+  /* a sentence with the child's hero name uses the recorded "Hero" version, e.g. "Welcome, Hero!" */
+  const heroAlias=x=>{try{const nm=P().avatar&&P().avatar.name;if(!nm||!ix||has(x)||!x.includes(nm))return x;const y=x.split(nm).join('Hero').replace(/Hero\s+Hero/g,'Hero');return has(y)?y:x}catch(e){return x}};
+  if(ix)parts=parts.map(heroAlias);
   if(ix&&parts.length&&!parts.every(has)){const mp=mathParts(t,lang);if(mp&&mp.every(has))parts=mp}
   if(ix&&parts.length&&parts.every(has)){if(canSpeak){try{speechSynthesis.cancel()}catch(e){}}if(playClips(lang,parts,o))return}
   stopClips();deviceSay(t,o)}
