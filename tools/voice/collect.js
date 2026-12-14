@@ -18,7 +18,8 @@ const FIRST=['MT','CHECK','T','G','CTS','AVT','DIGW','C'];
   if(!h.includes(mk))throw new Error('Marker not found in index.html: '+mk);
   h=h.replace(mk,'window.__V={'+names.map(n=>`get ${n}(){try{return ${n}}catch(e){return null}}`).join(',')+'};\n'+mk);
   // Spoken literals in the code: say('...'), bub('...').
-  const lits=[...main.matchAll(/\b(?:say|bub)\(\s*(['"])((?:(?!\1)[^\\]|\\.)*)\1\s*[,)]/g)].map(m=>m[2].replace(/\\(.)/g,'$1'));
+  const extra=(()=>{try{return fs.readFileSync(path.join(__dirname,'extra-lines.txt'),'utf8').split('\n').map(x=>x.trim()).filter(x=>x&&!x.startsWith('//'))}catch(e){return[]}})();
+  const lits=[...extra,...[...main.matchAll(/\b(?:say|bub)\(\s*(['"])((?:(?!\1)[^\\]|\\.)*)\1\s*[,)]/g)].map(m=>m[2].replace(/\\(.)/g,'$1'))];
   const tmp=path.join(path.dirname(src),'.voice-collect.html');fs.writeFileSync(tmp,h);
   const b=await chromium.launch();const p=await b.newPage();
   const lib=n=>path.join(__dirname,'node_modules',n);
@@ -48,12 +49,14 @@ const FIRST=['MT','CHECK','T','G','CTS','AVT','DIGW','C'];
       if(!Array.isArray(o)&&('en' in o||'nl' in o)){for(const l of ['en','nl'])if(o[l])walk(l,o[l],t)}
       else if(Array.isArray(o)&&o.length&&o[0]&&typeof o[0]==='object'&&!Array.isArray(o[0])&&'en' in o[0]){o.forEach(x=>{add('en',x.en,t);add('nl',x.nl,t)})}
       else walk('en',o,t)}
+    if(window.GEO_CONTENT)walk('en',window.GEO_CONTENT,1);
     if(window.READ_EXTRA)walk('en',window.READ_EXTRA,1);
     return res},{FIRST,names,lits});
   await b.close();
   const res={};
   for(const l of Object.keys(raw)){const set=new Set();
     for(const tier of raw[l])tier.forEach(s=>{if(s[0]==='\u0000'){set.add(s.slice(1));return}
+      s=s.replace(/\*/g,'');
       if(!/[a-zA-Z0-9]/.test(s)||/[<>{}$]|^#|^https?:|\.(png|svg|js|mp3|webp)$|^[0-9a-f]{4,6}$|^[a-z0-9]+[_-][a-z0-9_-]+$/i.test(s))return;
       units(s).forEach(u=>{if(u.length===1&&!/\d/.test(u))return;set.add(u)})});  // lone letters stay on the device voice
     res[l]=[...set]}
