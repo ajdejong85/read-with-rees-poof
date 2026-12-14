@@ -408,6 +408,10 @@ button.cccrit{position:relative;cursor:pointer;font:inherit;color:inherit}button
 .ccqword{font:700 clamp(30px,8vw,46px) Andika,sans-serif;color:var(--deep)}.ccqword u{text-decoration-color:#c2185b;text-decoration-thickness:4px;color:#c2185b}
 .ccjoy{animation:btjump .8s ease 3}
 /* ===== critters css: end ===== */
+.welc{position:fixed;inset:0;background:rgba(18,52,58,.35);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.welc .cin{background:#fffaf0;border-radius:24px;padding:16px 18px;max-width:600px;width:100%;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+.welc svg{width:120px;height:120px;align-self:center}.welc p{font-size:21px;margin:0;line-height:1.35}
+.welc .wrow{display:flex;gap:8px;flex-wrap:wrap}.welc .wrow .btn{flex:1 1 120px}
 </style>
 </head>
 <body>
@@ -929,7 +933,7 @@ function home(){
   show('home');
 }
 $('modes').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;
+  const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;try{localStorage.setItem('rp-last',S.mode)}catch(e2){}
   if(b.dataset.lang){P().lang=b.dataset.lang;save();home();return}
   if(b.dataset.go==='hero'){avatarMaker();return}
   const go=()=>({read:()=>{if(needPlace()){S.place=null;S.work='place';start()}else shelf()},math:()=>window.startMath(),world})[b.dataset.go]();
@@ -1437,7 +1441,7 @@ const W3=(()=>{
     return Math.max(0,1+(rs-p.lb.r)+(ms-(p.lb.m||ms))-landP().length)}
   const FLY=new Set(['dragon','reddragon','bluedragon','pinkdragon','golddragon','babydragon','fairy','ghost','balloon','kite','star']);
   const MOVE=new Set(['animals','people','dragons']),MOVEDECO=new Set(['car','train','boat','balloon','kite']);
-  let ok=null,R,sc,cam,el,user,raf=0,clock,ray,ground,movers=[],picks=[],obst=[],rees,reesT=null,chests=[],mode='explore',sel=null,moving=null,ang=Math.PI/4,zoom=1,tgt,spin=[],texC={};
+  let ok=null,R,sc,cam,el,user,raf=0,clock,ray,ground,movers=[],picks=[],obst=[],rees,reesT=null,chests=[],mode='explore',sel=null,moving=null,ang=Math.PI/4,zoom=.55,tgt,spin=[],texC={};
   const V=(x,y,z)=>new THREE.Vector3(x,y,z);
   const mat=c=>new THREE.MeshLambertMaterial({color:c,flatShading:true});
   function mesh(g,c,x,y,z,parent){const m=new THREE.Mesh(g,typeof c==='number'?mat(c):c);m.position.set(x||0,y||0,z||0);m.castShadow=true;m.receiveShadow=true;if(parent)parent.add(m);return m}
@@ -1672,10 +1676,18 @@ const W3=(()=>{
   }
   function buildLand(){
     const L=new THREE.Group();sc.add(L);
-    const sea=new THREE.Mesh(new THREE.PlaneGeometry(260,260),new THREE.MeshLambertMaterial({color:0x37b7f0}));sea.rotation.x=-Math.PI/2;sea.position.y=-.45;L.add(sea);
-    box(67,1,51,0xf2d79a,0,-.53,-8,L).castShadow=false;
-    const top=box(N,1,N,[mat(0x8a5a32),mat(0x8a5a32),mat(0x7ccc4f),mat(0x8a5a32),mat(0x8a5a32),mat(0x8a5a32)],0,-.5,0,L);top.castShadow=false;
-    for(let i=0;i<110;i++){const x=(Math.random()-.5)*(N-1),z=(Math.random()-.5)*(N-1);if(Math.hypot(x-LAKE.x,z-LAKE.z)<LAKE.r+.3||Math.abs(x)<.8||Math.abs(z)<.8)continue;const m=cone(.05,.18,3,0x5fb83a,x,.09,z,L);m.castShadow=false}
+    const sea=new THREE.Mesh(new THREE.PlaneGeometry(300,300),new THREE.MeshLambertMaterial({color:0x2a5a26}));sea.rotation.x=-Math.PI/2;sea.position.y=-.45;L.add(sea);
+    box(66,1,50,0x8a5a32,0,-.53,-8,L).castShadow=false;
+    {/* the deep forest all around the clearing */
+      const pos=[];for(let t=0;t<2600&&pos.length<1500;t++){const x=(Math.random()-.5)*110,z=-8+(Math.random()-.5)*100;
+        if(x>-33.5&&x<33.5&&z>-33.5&&z<17.5)continue;pos.push([x,z,.9+Math.random()*.9,Math.random()*6,Math.random()<.45?1:0])}
+      forestInst(pos,L,false);
+      const rl=[];for(let t=0;t<30;t++){const a=Math.random()*6.28,x=Math.cos(a)*(36+Math.random()*8),z=-8+Math.sin(a)*(28+Math.random()*8);rl.push([Math.max(-54,Math.min(54,x)),z,1+Math.random()])}rocksInst(rl,L)}
+    const top=box(N,1,N,[mat(0x8a5a32),mat(0x8a5a32),mat(0x78ad38),mat(0x8a5a32),mat(0x8a5a32),mat(0x8a5a32)],0,-.5,0,L);top.castShadow=false;
+    dirtInst([[-11,-1,1.3],[3,-12,1.1],[12,-13,1.4],[-13,12,1],[13,5,.9],[-2,11,1.2]],L);
+    {const sp=new THREE.InstancedMesh(new THREE.CircleGeometry(.07,5),new THREE.MeshBasicMaterial({color:0xfff6a8}),160),d=new THREE.Object3D();
+      for(let t=0;t<160;t++){d.position.set((Math.random()-.5)*(N-1),.02,(Math.random()-.5)*(N-1));d.rotation.set(-Math.PI/2,0,0);d.updateMatrix();sp.setMatrixAt(t,d.matrix)}L.add(sp)}
+    for(let i=0;i<110;i++){const x=(Math.random()-.5)*(N-1),z=(Math.random()-.5)*(N-1);if(Math.hypot(x-LAKE.x,z-LAKE.z)<LAKE.r+.3||Math.abs(x)<.8||Math.abs(z)<.8)continue;const m=cone(.05,.18,3,0x6fa832,x,.09,z,L);m.castShadow=false}
     const pm=new THREE.MeshLambertMaterial({color:0xe8cf96});
     const path=(w,d,x,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),pm);m.rotation.x=-Math.PI/2;m.position.set(x,.012,z);m.receiveShadow=true;L.add(m)};
     path(N-.2,1.1,0,0);path(1.1,N-.2,0,0);path(1,8,-8,4.5);path(8,1,4,-4.5);path(1,8,8,4.5);
@@ -1771,26 +1783,48 @@ const W3=(()=>{
 
   /* things from the child's collection */
   let plotsG=null,plotsKey='',woods=[],felling=null;
+  /* style: a sunny clearing inside a deep forest, round and pointed trees in many greens, mossy boulders and dirt patches */
+  const TG={trunk:new THREE.CylinderGeometry(.1,.16,.7,5),pl:new THREE.ConeGeometry(.75,1.3,7),ph:new THREE.ConeGeometry(.52,1.1,7),rb:new THREE.IcosahedronGeometry(.72,1),rock:new THREE.IcosahedronGeometry(.6,0),dirt:new THREE.CircleGeometry(1,9)};
+  const GREENS=[0x1e5a2c,0x2a6e33,0x357f37,0x4a9a3c,0x5fae45,0x23633a],TM=new THREE.MeshLambertMaterial({color:0x7a4a2b,flatShading:true});
+  function forestInst(pos,parent,shadow){
+    /* pos: [x,z,scale,rotY,kind 0 pine | 1 round] */
+    const n=pos.length,mk=(g)=>{const m=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true}),n);m.castShadow=!!shadow;m.receiveShadow=false;parent.add(m);return m};
+    const tr=new THREE.InstancedMesh(TG.trunk,TM,n);parent.add(tr);const pl=mk(TG.pl),ph=mk(TG.ph),rb=mk(TG.rb);
+    const col=new THREE.Color(),dmy=new THREE.Object3D(),Z=new THREE.Matrix4().makeScale(0,0,0);
+    pos.forEach((q,t)=>{col.setHex(GREENS[(t*7+Math.floor(q[0]*3+q[1]))%GREENS.length]);[pl,ph,rb].forEach(m=>m.setColorAt(t,col))});
+    const put=f=>{pos.forEach(([x,z,s0,ry,kind],t)=>{const a=f?f(t):{k:1,r:0};
+      dmy.position.set(x,0,z);dmy.rotation.set(0,ry,a.r);dmy.scale.setScalar(s0*a.k);dmy.updateMatrix();const M=dmy.matrix;
+      const at=(y,sy)=>{const m=M.clone().multiply(new THREE.Matrix4().makeTranslation(0,y,0));if(sy)m.multiply(new THREE.Matrix4().makeScale(1,sy,1));return m};
+      tr.setMatrixAt(t,at(.35));
+      if(kind){pl.setMatrixAt(t,Z);ph.setMatrixAt(t,Z);rb.setMatrixAt(t,at(1.2,.95))}
+      else{pl.setMatrixAt(t,at(1.05));ph.setMatrixAt(t,at(1.75));rb.setMatrixAt(t,Z)}});
+      [tr,pl,ph,rb].forEach(m=>m.instanceMatrix.needsUpdate=true)};
+    put();[pl,ph,rb].forEach(m=>{if(m.instanceColor)m.instanceColor.needsUpdate=true});
+    return {put,meshes:[tr,pl,ph,rb]};
+  }
+  function rocksInst(list,parent){/* mossy boulder clusters: [x,z,scale] */
+    const n=list.length*3,m=new THREE.InstancedMesh(TG.rock,new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true}),n),d=new THREE.Object3D(),c=new THREE.Color();let t=0;
+    list.forEach(([x,z,s0])=>{[[0,0,1],[.55,.3,.7],[-.4,.45,.6]].forEach(([dx,dz,k])=>{d.position.set(x+dx*s0,.2*s0*k,z+dz*s0);d.rotation.set(t,t*2,0);d.scale.set(s0*k*1.1,s0*k*.8,s0*k);d.updateMatrix();m.setMatrixAt(t,d.matrix);c.setHex([0x8f9a6b,0x7d8c5c,0x9aa57a][t%3]);m.setColorAt(t,c);t++})});
+    if(m.instanceColor)m.instanceColor.needsUpdate=true;parent.add(m);return m}
+  function dirtInst(list,parent){/* bare dirt patches: [x,z,r] */
+    const m=new THREE.InstancedMesh(TG.dirt,new THREE.MeshLambertMaterial({color:0xa9794a}),list.length),d=new THREE.Object3D();
+    list.forEach(([x,z,r],t)=>{d.position.set(x,.015,z);d.rotation.set(-Math.PI/2,0,t);d.scale.set(r,r*.8,1);d.updateMatrix();m.setMatrixAt(t,d.matrix)});parent.add(m);return m}
   function drawPlots(force){
     const l=landP(),k=S.mode+':'+l.join(',');if(!force&&k===plotsKey&&plotsG)return;plotsKey=k;
     if(plotsG)sc.remove(plotsG);plotsG=new THREE.Group();sc.add(plotsG);woods=[];obst=obst.filter(o=>!o.plot);picks=picks.filter(o=>!o.userData.pword);
     const side=mat(0x8a5a32),tg=new THREE.CylinderGeometry(.1,.15,.6,5),cg=new THREE.ConeGeometry(.62,1.5,6),cg2=new THREE.ConeGeometry(.5,1.1,6);
     const tm=mat(0x7a4a2b),cm=[mat(0x2f7d32),mat(0x3d8f3a),mat(0x256b2a)],dmy=new THREE.Object3D();
     PLOTS.forEach(([cx,cz],i)=>{const open=l.includes(i);
-      const top=box(PS,1,PS,[side,side,mat(open?0x7ccc4f:0x4a8f34),side,side,side],cx,-.5,cz,plotsG);top.castShadow=false;
+      const top=box(PS,1,PS,[side,side,mat(open?0x78ad38:0x3d7a2e),side,side,side],cx,-.5,cz,plotsG);top.castShadow=false;
       if(!open){
-        /* wild woods: instanced trees keep this light on tablets */
-        const n=70,pos=[];for(let t=0;t<n;t++)pos.push([cx+(Math.random()-.5)*(PS-.8),cz+(Math.random()-.5)*(PS-.8),.8+Math.random()*.7,Math.random()*6]);
-        const tr=new THREE.InstancedMesh(tg,tm,n),cr=new THREE.InstancedMesh(cg,cm[i%3],n),cr2=new THREE.InstancedMesh(cg2,cm[(i+1)%3],n);
-        const put=(f)=>pos.forEach(([x,z,sc0,ry],t)=>{const a=f?f(t):{k:1,r:0};
-          dmy.position.set(x,0,z);dmy.rotation.set(0,ry,a.r);dmy.scale.setScalar(sc0*a.k);dmy.updateMatrix();
-          const M=dmy.matrix.clone();const off=(y)=>{const m=new THREE.Matrix4().makeTranslation(0,y,0);return M.clone().multiply(m)};
-          tr.setMatrixAt(t,off(.3));cr.setMatrixAt(t,off(1.25));cr2.setMatrixAt(t,off(1.85))});
-        put();[tr,cr,cr2].forEach(m=>{m.castShadow=true;plotsG.add(m)});
+        /* wild woods: dense pines and round trees, a few boulders and dirt patches */
+        const pos=[];for(let t=0;t<95;t++)pos.push([cx+(Math.random()-.5)*(PS-.6),cz+(Math.random()-.5)*(PS-.6),.75+Math.random()*.75,Math.random()*6,Math.random()<.45?1:0]);
+        const fo=forestInst(pos,plotsG,false);
+        const rk=rocksInst([[cx+(Math.random()-.5)*10,cz+(Math.random()-.5)*10,1.1],[cx+(Math.random()-.5)*10,cz+(Math.random()-.5)*10,.9]],plotsG);
         const sg=new THREE.Group(),near=[Math.sign(cx)*Math.max(0,Math.abs(cx)-PS/2+.9),Math.sign(cz)*Math.max(0,Math.abs(cz)-PS/2+.9)];
         sg.position.set(Math.abs(cx)===24&&Math.abs(cz)<=8?near[0]:cx,0,Math.abs(cz)===24&&Math.abs(cx)<=8?near[1]:cz);
         cyl(.06,.06,1.2,5,0x7a4a2b,0,.6,0,sg);const s2=sprite(textTex('woods'),1);s2.scale.set(1.8,.68,1);s2.position.y=1;sg.add(s2);plotsG.add(sg);
-        woods.push({i,tr,cr,cr2,put,pos});
+        woods.push({i,put:fo.put,meshes:fo.meshes,rk});
       }else{
         const [w]=PW[i],dec=(id,x,z,o)=>{const m=model(id);if(!m)return;m.position.set(cx+x,0,cz+z);plotsG.add(m);if(o)obst.push({x:cx+x,z:cz+z,r:.35,fixed:1,plot:1})};
         if(w==='orchard')for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b+=2)dec('tree',a*4,b*4.5,1);
@@ -1815,7 +1849,7 @@ const W3=(()=>{
   }
   function fellStep(){
     if(!felling)return;const f=felling,k=Math.min(1,(performance.now()-f.t0)/1400);
-    f.wd.put(t=>{const d=Math.max(0,Math.min(1,k*1.8-(t%10)/10*.8));return {k:1-d*.95,r:d*1.4}});[f.wd.tr,f.wd.cr,f.wd.cr2].forEach(m=>m.instanceMatrix.needsUpdate=true);
+    f.wd.put(t=>{const d=Math.max(0,Math.min(1,k*1.8-(t%10)/10*.8));return {k:1-d*.95,r:d*1.4}});if(f.wd.rk)f.wd.rk.visible=k<.6;
     if(k>=1){felling=null;const l=landP();if(!l.includes(f.i))l.push(f.i);save();drawPlots(true);
       const [w,mean]=PW[f.i],box=$('chestbox');
       box.innerHTML=`<div class="cin"><p class="f" style="font-size:22px;margin:0">Your land grew! You made a new</p><div class="slots">${w.split('').map(ch=>`<span class="tile ${'aeiou'.includes(ch)?'v':'c'}">${esc(ch)}</span>`).join('')}</div><p style="margin:0">${esc(w)}: ${esc(mean)}.</p><button class="btn b1" id="lok2">Hooray!</button></div>`;
@@ -1885,7 +1919,7 @@ const W3=(()=>{
       lowQ=(()=>{try{return localStorage.getItem('rp-lowq')==='1'?1:0}catch(e){return 0}})();
       R.setPixelRatio(lowQ?1:Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=!lowQ;R.shadowMap.type=THREE.PCFSoftShadowMap;
       el.prepend(R.domElement);R.domElement.className='w3c';
-      sc=new THREE.Scene();sc.background=new THREE.Color(0x8fd3ff);
+      sc=new THREE.Scene();sc.background=new THREE.Color(0x2a5a26);
       cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,200);
       sc.add(new THREE.HemisphereLight(0xffffff,0x7a9a5a,.75));
       const d=new THREE.DirectionalLight(0xfff4e0,.75);d.position.set(-8,16,10);d.castShadow=true;
@@ -1903,7 +1937,7 @@ const W3=(()=>{
     const w=el.clientWidth||1,h=el.clientHeight||1,a=w/h,m=6.5/zoom;
     const hw=a<1?m:m*a,hh=a<1?m/a:m;
     Object.assign(cam,{left:-hw,right:hw,top:hh,bottom:-hh});cam.updateProjectionMatrix();
-    cam.position.set(tgt.x+Math.cos(ang)*30,24,tgt.z+Math.sin(ang)*30);cam.lookAt(tgt);
+    cam.position.set(tgt.x+Math.cos(ang)*20,34,tgt.z+Math.sin(ang)*20);cam.lookAt(tgt);
   }
 
   /* touch: drag pans, tap walks or picks, pinch zooms */
@@ -3895,7 +3929,25 @@ function ccEndNews(host,news,sub){
 /* ===== critters: end ===== */
 /* ---------- start ---------- */
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
-function boot(data){restore(data&&data.p?data:load());home()}
+/* the app opens on the hero's forest land, with Professor Rees Poof's mission */
+function welcome(){
+  const old=document.getElementById('welc');if(old)old.remove();
+  const nm=P().avatar&&P().avatar.name,line=`Welcome, ${hx(nm,'Hero')}! I'm Professor Rees Poof. To defeat the bosses, you need to grow your critter habitat and level up your critters. Every reading and maths work makes them stronger!`;
+  const d=document.createElement('div');d.id='welc';d.className='welc';
+  d.innerHTML=`<div class="cin"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#rees"/></svg><p class="f">${esc(line)}</p>
+   <div class="wrow"><button class="btn b1" data-wg="go">Let's go!</button><button class="btn b2" data-wg="read">Read</button><button class="btn b2 bmath" data-wg="math">Maths</button><button class="btn b3" data-wg="home">Switch hero</button></div></div>`;
+  document.body.appendChild(d);mood('help',4000);say(line);
+  d.onclick=e=>{const b=e.target.closest('[data-wg]');if(!b)return;d.remove();const g=b.dataset.wg;
+    if(g==='read'){W3.close();if(needPlace()){S.place=null;S.work='place';start()}else shelf()}
+    else if(g==='math'){W3.close();window.startMath()}
+    else if(g==='home'){W3.close();home()}};
+}
+function openStart(){
+  let m='little';try{if(localStorage.getItem('rp-last')==='big')m='big'}catch(e){}
+  S.mode=m;const go=()=>{world();welcome()};
+  if(needHero(go))return;go();
+}
+function boot(data){restore(data&&data.p?data:load());openStart()}
 window.claude?.hot?.snapshot?.(()=>({v:2,p:S.p}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
